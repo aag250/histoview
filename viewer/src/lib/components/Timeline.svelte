@@ -226,6 +226,23 @@
 						</g>
 					{/each}
 
+					<!-- flows between bands: one polity's territory passing to another (FR-V19) -->
+					{#each lane.flows as f (f.key)}
+						{@const ya = lane.bandsY + f.fromRow * (BAND_H + BAND_GAP) + BAND_H / 2}
+						{@const yb = lane.bandsY + f.toRow * (BAND_H + BAND_GAP) + BAND_H / 2}
+						{@const h = Math.min(44, 14 + Math.abs(f.toRow - f.fromRow) * 9)}
+						<!-- svelte-ignore a11y_click_events_have_key_events -->
+						<g class="bflow" class:partial={f.partial} data-item role="presentation" onclick={() => select('transition', f.transitionId)}>
+							<title>{f.title}</title>
+							<linearGradient id="bf-{lane.region}-{f.key}" gradientUnits="userSpaceOnUse" x1={f.x - h} x2={f.x} y1="0" y2="0">
+								<stop offset="0" stop-color={f.fromColor} />
+								<stop offset="1" stop-color={f.toColor} />
+							</linearGradient>
+							<path class="casing" d="M{f.x - h},{ya}C{f.x - h / 2},{ya} {f.x - h / 2},{yb} {f.x},{yb}" />
+							<path class="ribbon" d="M{f.x - h},{ya}C{f.x - h / 2},{ya} {f.x - h / 2},{yb} {f.x},{yb}" stroke="url(#bf-{lane.region}-{f.key})" />
+						</g>
+					{/each}
+
 					<!-- transition markers (FR-V15) -->
 					{#each lane.transitions as tm (tm.transition.id)}
 						{@const sel = isSel(app.selected, 'transition', tm.transition.id)}
@@ -315,6 +332,30 @@
 </div>
 
 <style>
+	.bflow {
+		cursor: pointer;
+	}
+	.bflow path {
+		fill: none;
+	}
+	.bflow .casing {
+		stroke: var(--bg);
+		stroke-width: 12;
+		opacity: 0.85;
+	}
+	.bflow .ribbon {
+		stroke-width: 9;
+	}
+	.bflow.partial .casing {
+		stroke-width: 7;
+	}
+	.bflow.partial .ribbon {
+		stroke-width: 4;
+		stroke-dasharray: 5 3;
+	}
+	.bflow:hover .ribbon {
+		stroke-width: 11;
+	}
 	.timeline {
 		height: 100%;
 		overflow-y: auto;

@@ -30,6 +30,19 @@ export interface BandItem {
 	label: string;
 }
 
+/** A flow (FR-V19) drawn inside a lane: a curve from one band row to another. */
+export interface BandFlow {
+	key: string;
+	transitionId: string;
+	title: string;
+	x: number;
+	fromRow: number;
+	toRow: number;
+	fromColor: string;
+	toColor: string;
+	partial: boolean;
+}
+
 export interface RecordItem {
 	record: HistoryRecord;
 	x0: number;
@@ -59,6 +72,7 @@ export interface LaneLayout {
 	bandsY: number;
 	bandRows: number;
 	bands: BandItem[];
+	flows: BandFlow[];
 	recordsY: number;
 	records: RecordItem[];
 	hidden: number;
@@ -195,6 +209,7 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 		const derivedRows = pack(derivedBands, (b) => b.x1);
 		for (const b of derivedBands) b.row += manualRows;
 		const bandRows = manualRows + derivedRows;
+		const flows = summary ? [] : bandFlows(index, v.region, manual, t0, t1, scale);
 
 		// records
 		const records: RecordItem[] = [];
@@ -253,6 +268,7 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 			bandsY: y + LANE_PAD,
 			bandRows,
 			bands,
+			flows,
 			recordsY: y + LANE_PAD + bandsH,
 			records: shown,
 			hidden,
@@ -260,6 +276,54 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 			threshold
 		});
 		y += height;
+	}
+	return out;
+}
+
+const FLOW_NEAR = 2 * 366;
+
+/**
+ * Flows between polities whose bands are both in this lane. The source band is
+ * the one that ends at the transition (or, for a cession, the one covering it);
+ * the target band is the one that starts there (or, for a polity that
+ * continues and absorbs, the one covering the moment just after).
+ */
+function bandFlows(
+	index: Index,
+	region: string,
+	bands: BandItem[],
+	t0: number,
+	t1: number,
+	scale: (j: number) => number
+): BandFlow[] {
+	const out: BandFlow[] = [];
+	const near = (a: number, b: number) => Math.abs(a - b) < FLOW_NEAR;
+	const midOf = (d: { earliest: number; latest: number }) => (d.earliest + d.latest) / 2;
+	for (const t of index.ds.transitions) {
+		const at = midOf(t.date);
+		if (at < t0 - FLOW_NEAR || at > t1 + FLOW_NEAR || !t.flows.length) continue;
+		for (const f of t.flows) {
+			if (f.regions.length && !f.regions.includes(region)) continue;
+			const own = (pid: string) => bands.filter((b) => b.control.polity === pid);
+			const src =
+				own(f.source).find((b) => near(midOf(b.control.end), at)) ??
+				(f.partial ? own(f.source).find((b) => b.control.start.earliest <= at && at <= b.control.end.latest) : undefined);
+			const tgt =
+				own(f.target).find((b) => near(midOf(b.control.start), at)) ??
+				own(f.target).find((b) => b.control.start.earliest <= at + FLOW_NEAR && at < b.control.end.latest);
+			if (!src || !tgt || src.row === tgt.row) continue;
+			out.push({
+				key: `${t.id}:${f.source}>${f.target}`,
+				transitionId: t.id,
+				title: `${t.title} (${t.date.text})\n${src.label} → ${tgt.label}${f.partial ? ' · part of its territory' : ''}`,
+				x: scale(at),
+				fromRow: src.row,
+				toRow: tgt.row,
+				fromColor: index.polities.get(f.source)?.color ?? '#888',
+				toColor: index.polities.get(f.target)?.color ?? '#888',
+				partial: f.partial
+			});
+		}
 	}
 	return out;
 }
