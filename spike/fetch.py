@@ -12,7 +12,9 @@ SOURCES = {
     # Public domain, Natural Earth 1:10m admin-0 countries
     "ne_10m_admin_0_countries.zip": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
 }
-HEADERS = {"User-Agent": "histoview-poc/0.1 (personal research prototype)"}
+from histoview.sources import USER_AGENT
+
+HEADERS = {"User-Agent": USER_AGENT}
 
 
 def main() -> None:

@@ -135,6 +135,103 @@
       "title": "Control",
       "type": "object"
     },
+    "Dataset": {
+      "additionalProperties": false,
+      "description": "The index file (T4): everything except records, which come in tiles\nlisted in `tiles`. A single-file build may still carry `records`.",
+      "properties": {
+        "contract": {
+          "default": "0.3.0",
+          "type": "string"
+        },
+        "generated": {
+          "type": "string"
+        },
+        "time_range": {
+          "description": "Default view, JDN",
+          "maxItems": 2,
+          "minItems": 2,
+          "items": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "additionalItems": false,
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/Category"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/Region"
+          },
+          "type": "array"
+        },
+        "polities": {
+          "items": {
+            "$ref": "#/$defs/Polity"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "type": "array"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/$defs/HistoryRecord"
+          },
+          "type": "array"
+        },
+        "control": {
+          "items": {
+            "$ref": "#/$defs/Control"
+          },
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/Transition"
+          },
+          "type": "array"
+        },
+        "continuity": {
+          "items": {
+            "$ref": "#/$defs/Continuity"
+          },
+          "type": "array"
+        },
+        "tiles": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TileRef"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated",
+        "time_range",
+        "categories",
+        "regions",
+        "polities",
+        "sources",
+        "records",
+        "control",
+        "transitions",
+        "continuity"
+      ],
+      "title": "Dataset",
+      "type": "object"
+    },
     "Flow": {
       "additionalProperties": false,
       "description": "Territory or identity passing from one polity to another at a\ntransition; the edges of the lineage view (FR-V19).",
@@ -475,6 +572,10 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "origin": {
+          "$ref": "#/$defs/Origin",
+          "default": "manual"
         }
       },
       "required": [
@@ -629,6 +730,40 @@
       "title": "Role",
       "type": "string"
     },
+    "SearchEntry": {
+      "additionalProperties": false,
+      "description": "Compact entry of the search index (T4): every record, loaded or not.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "importance": {
+          "type": "integer"
+        },
+        "imported": {
+          "type": "boolean"
+        },
+        "tile": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "start",
+        "importance",
+        "imported",
+        "tile"
+      ],
+      "title": "SearchEntry",
+      "type": "object"
+    },
     "Side": {
       "enum": [
         "in",
@@ -685,6 +820,77 @@
         "title"
       ],
       "title": "Source",
+      "type": "object"
+    },
+    "Tile": {
+      "additionalProperties": false,
+      "description": "Contents of a record tile.",
+      "properties": {
+        "contract": {
+          "default": "0.3.0",
+          "type": "string"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/$defs/HistoryRecord"
+          },
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "records",
+        "sources"
+      ],
+      "title": "Tile",
+      "type": "object"
+    },
+    "TileRef": {
+      "additionalProperties": false,
+      "description": "One record tile: the records of one importance band whose dates overlap\none time bucket (T1-T3).",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "path": {
+          "description": "Relative to the index file",
+          "type": "string"
+        },
+        "min_importance": {
+          "description": "Inclusive lower bound of the band",
+          "type": "integer"
+        },
+        "max_importance": {
+          "description": "Exclusive upper bound of the band",
+          "type": "integer"
+        },
+        "start": {
+          "description": "Bucket start, JDN",
+          "type": "integer"
+        },
+        "end": {
+          "description": "Bucket end, JDN (exclusive)",
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "key",
+        "path",
+        "min_importance",
+        "max_importance",
+        "start",
+        "end",
+        "count"
+      ],
+      "title": "TileRef",
       "type": "object"
     },
     "TimedValue": {
@@ -807,92 +1013,26 @@
       "type": "string"
     }
   },
-  "additionalProperties": false,
-  "description": "Everything the Phase 0 viewer needs, in one file. Phase 1 splits this\ninto an index file (T4) plus tiles (T1-T3).",
+  "description": "Root of the viewer data contract: index file, tile file, search index.",
   "properties": {
-    "contract": {
-      "default": "0.2.0",
-      "type": "string"
+    "index": {
+      "$ref": "#/$defs/Dataset"
     },
-    "generated": {
-      "type": "string"
+    "tile": {
+      "$ref": "#/$defs/Tile"
     },
-    "time_range": {
-      "description": "Default view, JDN",
-      "maxItems": 2,
-      "minItems": 2,
-      "items": [
-        {
-          "type": "integer"
-        },
-        {
-          "type": "integer"
-        }
-      ],
-      "additionalItems": false,
-      "type": "array"
-    },
-    "categories": {
+    "search": {
       "items": {
-        "$ref": "#/$defs/Category"
-      },
-      "type": "array"
-    },
-    "regions": {
-      "items": {
-        "$ref": "#/$defs/Region"
-      },
-      "type": "array"
-    },
-    "polities": {
-      "items": {
-        "$ref": "#/$defs/Polity"
-      },
-      "type": "array"
-    },
-    "sources": {
-      "items": {
-        "$ref": "#/$defs/Source"
-      },
-      "type": "array"
-    },
-    "records": {
-      "items": {
-        "$ref": "#/$defs/HistoryRecord"
-      },
-      "type": "array"
-    },
-    "control": {
-      "items": {
-        "$ref": "#/$defs/Control"
-      },
-      "type": "array"
-    },
-    "transitions": {
-      "items": {
-        "$ref": "#/$defs/Transition"
-      },
-      "type": "array"
-    },
-    "continuity": {
-      "items": {
-        "$ref": "#/$defs/Continuity"
+        "$ref": "#/$defs/SearchEntry"
       },
       "type": "array"
     }
   },
   "required": [
-    "generated",
-    "time_range",
-    "categories",
-    "regions",
-    "polities",
-    "sources",
-    "records",
-    "control",
-    "transitions",
-    "continuity"
+    "index",
+    "tile",
+    "search"
   ],
-  "title": "Dataset",
+  "title": "Contract",
   "type": "object"
 }

@@ -17,7 +17,7 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_valida
 
 from . import dates
 
-CONTRACT_VERSION = "0.2.0"
+CONTRACT_VERSION = "0.3.0"
 
 
 # --- enums (shared) ----------------------------------------------------------
@@ -138,6 +138,7 @@ class PolityIn(_In):
     importance: int | None = Field(None, ge=0, le=100)
     sources: list[str] = []
     cliopatria: list[str] = []  # Cliopatria polity names that match (geometry spike)
+    qid: str | None = None  # Wikidata item, where known without a Wikipedia lookup
 
 
 class ControlIn(_In):
@@ -296,6 +297,7 @@ class Polity(_Out):
     color: str
     importance: Importance
     sources: list[str]
+    origin: Origin = Origin.manual
 
 
 class Control(_Out):
@@ -376,9 +378,41 @@ class HistoryRecord(_Out):
     qid: str | None = None
 
 
+class TileRef(_Out):
+    """One record tile: the records of one importance band whose dates overlap
+    one time bucket (T1-T3)."""
+
+    key: str
+    path: str = Field(description="Relative to the index file")
+    min_importance: int = Field(description="Inclusive lower bound of the band")
+    max_importance: int = Field(description="Exclusive upper bound of the band")
+    start: int = Field(description="Bucket start, JDN")
+    end: int = Field(description="Bucket end, JDN (exclusive)")
+    count: int
+
+
+class Tile(_Out):
+    """Contents of a record tile."""
+
+    contract: str = CONTRACT_VERSION
+    records: list[HistoryRecord]
+    sources: list[Source]
+
+
+class SearchEntry(_Out):
+    """Compact entry of the search index (T4): every record, loaded or not."""
+
+    id: str
+    title: str
+    start: int
+    importance: int
+    imported: bool
+    tile: str
+
+
 class Dataset(_Out):
-    """Everything the Phase 0 viewer needs, in one file. Phase 1 splits this
-    into an index file (T4) plus tiles (T1-T3)."""
+    """The index file (T4): everything except records, which come in tiles
+    listed in `tiles`. A single-file build may still carry `records`."""
 
     contract: str = CONTRACT_VERSION
     generated: str
@@ -391,3 +425,4 @@ class Dataset(_Out):
     control: list[Control]
     transitions: list[Transition]
     continuity: list[Continuity]
+    tiles: list[TileRef] = []

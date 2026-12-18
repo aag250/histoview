@@ -185,11 +185,13 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 
 		// polity control bands (leaf lanes only, FR-V6)
 		const bands: BandItem[] = [];
+		const hasCurated = (index.controlByRegion.get(v.region) ?? []).some((c) => c.origin === 'manual');
 		if (!summary) {
 			for (const c of index.controlByRegion.get(v.region) ?? []) {
 				if (c.end.latest < t0 || c.start.earliest > t1) continue;
 				const derived = c.origin === 'derived';
-				if (derived && !inp.showDerived) continue;
+				// computed rows: on request, or by default where nothing is curated
+				if (derived && !inp.showDerived && hasCurated) continue;
 				const x0 = scale(c.start.earliest);
 				const x1 = scale(c.end.latest);
 				const mid = (c.start.latest + c.end.earliest) / 2;

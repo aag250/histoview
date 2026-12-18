@@ -82,10 +82,14 @@ export function ticks(t0: number, t1: number, target: number): Tick[] {
 		const majorStep = step * (step === 25 || step === 250 ? 4 : step >= 5 && String(step)[0] === '5' ? 2 : 5);
 		const [y0] = jdnToCivil(t0);
 		const [y1] = jdnToCivil(t1);
-		for (let y = Math.floor(y0 / step) * step; y <= y1 + step; y += step) {
-			const j = yearStart(y);
+		// v is a round historical year (negative = BCE, so -3000 = 3000 BCE); there is
+		// no year 0, so the tick for v = 0 sits on 1 CE
+		for (let v = Math.floor(y0 / step) * step; v <= y1 + step; v += step) {
+			const astro = v < 0 ? v + 1 : Math.max(v, 1);
+			const j = yearStart(astro);
 			if (j < t0 || j > t1) continue;
-			out.push({ jdn: j, label: formatYear(y), major: y % majorStep === 0 });
+			const label = v < 0 ? `${-v} BCE` : v === 0 ? '1 CE' : `${v}`;
+			out.push({ jdn: j, label, major: v % majorStep === 0 });
 		}
 		return out;
 	}

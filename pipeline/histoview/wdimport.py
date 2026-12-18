@@ -26,7 +26,11 @@ from .load import Bundle
 from .sources import is_wikipedia, wp_title
 from .wikidata import WdDate, best, fetch_entities, save_cache, sparql
 
-YEARS = (1300, 1800)
+YEARS = (-3400, 1980)
+# separate queries per era keep each one well inside the service's time limit
+ERAS = [(-3400, -1), (1, 999), (1000, 1399), (1400, 1599), (1600, 1749), (1750, 1849),
+        (1850, 1913), (1914, 1945), (1946, 1980)]
+POLITY_BATCH = 20
 
 # Wikidata class -> our categories (first is primary). Chosen from the classes
 # that dated 1300-1800 items actually use (see docs/poc-findings.md).
@@ -96,42 +100,59 @@ PARTICIPANT_CLASSES = {
     c for c, cats in CLASSES.items() if cats[0] in ("war", "political", "religious")
 }
 PARTICIPANT_RELATIONS = {"direct", "personal_union"}
-MAX_PARTICIPANT_REGIONS = 4
+MAX_PARTICIPANT_REGIONS = 3
+CORE_SHARE = 0.5
 
 
 def _values(qids: set[str] | list[str]) -> str:
     return " ".join(f"wd:{q}" for q in sorted(qids))
 
 
-def _date_filter() -> str:
-    a, b = YEARS
-    return (f'FILTER(?d >= "{a:04d}-01-01"^^xsd:dateTime && '
-            f'?d < "{b + 1:04d}-01-01"^^xsd:dateTime)')
+def _xsd(y: int, end: bool = False) -> str:
+    """xsd:dateTime literal for 1 Jan of historical year y (negative = BCE)."""
+    astro = y + 1 if y < 0 else y  # SPARQL dates are astronomical (1 BCE = 0)
+    if end:
+        astro += 1
+    sign = "-" if astro < 0 else ""
+    return f'"{sign}{abs(astro):04d}-01-01T00:00:00Z"^^xsd:dateTime'
+
+
+def _date_filter(a: int, b: int) -> str:
+    return f"FILTER(?d >= {_xsd(a)} && ?d < {_xsd(b, end=True)})"
 
 
 def query_located(min_sitelinks: int) -> list[dict]:
-    return sparql(f"""
+    rows: list[dict] = []
+    for a, b in ERAS:
+        part = sparql(f"""
 SELECT ?item ?cls ?sl (SAMPLE(?coord) AS ?c) WHERE {{
   VALUES ?cls {{ {_values(CLASSES)} }}
   ?item wdt:P31 ?cls; (wdt:P585|wdt:P580|wdt:P571) ?d; wikibase:sitelinks ?sl .
-  FILTER(?sl >= {min_sitelinks}) {_date_filter()}
+  FILTER(?sl >= {min_sitelinks}) {_date_filter(a, b)}
   ?item (wdt:P625|wdt:P276/wdt:P625|wdt:P1071/wdt:P625) ?coord .
 }} GROUP BY ?item ?cls ?sl""")
+        print(f"  {a}..{b}: {len(part)}", flush=True)
+        rows.extend(part)
+    return rows
 
 
 def query_participants(polity_qids: set[str], min_sitelinks: int) -> list[dict]:
-    """One small query per polity: the service rate-limits by query time, and a
+    """Small batches of polities: the service rate-limits by query time, and a
     single join over all polities and classes is too expensive."""
     rows: list[dict] = []
-    for pol in sorted(polity_qids):
-        for row in sparql(f"""
-SELECT DISTINCT ?item ?cls ?sl WHERE {{
+    pols = sorted(polity_qids)
+    for i in range(0, len(pols), POLITY_BATCH):
+        batch = pols[i : i + POLITY_BATCH]
+        rows.extend(sparql(f"""
+SELECT DISTINCT ?item ?cls ?sl ?pol WHERE {{
+  VALUES ?pol {{ {_values(batch)} }}
   VALUES ?cls {{ {_values(PARTICIPANT_CLASSES)} }}
-  ?item (wdt:P17|wdt:P710) wd:{pol} .
+  ?item (wdt:P17|wdt:P710) ?pol .
   ?item wdt:P31 ?cls; wikibase:sitelinks ?sl; (wdt:P585|wdt:P580|wdt:P571) ?d .
-  FILTER(?sl >= {min_sitelinks}) {_date_filter()}
-}}"""):
-            rows.append({**row, "pol": pol})
+  FILTER(?sl >= {min_sitelinks}) {_date_filter(*YEARS)}
+}}"""))
+        print(f"  polities {min(i + POLITY_BATCH, len(pols))}/{len(pols)}: {len(rows)} rows",
+              flush=True)
     return rows
 
 
@@ -173,6 +194,17 @@ def _civil_year(j: int) -> int:
     return jdn_to_civil(j)[0]
 
 
+_parsed: dict[str, tuple[int, int]] = {}
+
+
+def _covers(row, j: float) -> bool:
+    for t in (row.start, row.end):
+        if t not in _parsed:
+            f = parse(t)
+            _parsed[t] = (f.earliest, f.latest)
+    return _parsed[row.start][0] <= j <= _parsed[row.end][1]
+
+
 def run(b: Bundle, wp_cache: dict[str, dict], wd_cache: dict[str, dict], wd_cache_path: Path,
         out: Path, rejected_path: Path, *, min_sitelinks: int = 3,
         participants: bool = True) -> dict[str, int]:
@@ -181,7 +213,12 @@ def run(b: Bundle, wp_cache: dict[str, dict], wd_cache: dict[str, dict], wd_cach
     stats: dict[str, int] = defaultdict(int)
     curated_qids = set(_qid_map(b.records, wp_cache).values())
     polity_qid = _qid_map(b.polities, wp_cache)
-    qid_polity = {q: p for p, q in polity_qid.items()}
+    for p in b.derived_polities:
+        if p.qid and p.id not in polity_qid:
+            polity_qid[p.id] = p.qid
+    qid_polity: dict[str, str] = {}
+    for p, q in polity_qid.items():
+        qid_polity.setdefault(q, p)
     rejected = set()
     if rejected_path.exists():
         for line in rejected_path.read_text(encoding="utf-8").splitlines():
@@ -235,7 +272,7 @@ def run(b: Bundle, wp_cache: dict[str, dict], wd_cache: dict[str, dict], wd_cach
     ents = fetch_entities(sorted(cand), wd_cache, wd_cache_path)
 
     control_by_polity = defaultdict(list)
-    for c in b.control:
+    for c in [*b.control, *b.derived_control]:
         if c.relation.value in PARTICIPANT_RELATIONS:
             control_by_polity[c.polity].append(c)
     leaf = {r.id for r in b.regions if r.iso_a3}
@@ -252,24 +289,26 @@ def run(b: Bundle, wp_cache: dict[str, dict], wd_cache: dict[str, dict], wd_cach
             stats["no usable date"] += 1
             continue
         start, end = dates
-        if _civil_year(end.latest) < YEARS[0] or _civil_year(start.earliest) > YEARS[1]:
-            stats["outside 1300–1800"] += 1
+        y_lo, y_hi = (y + 1 if y < 0 else y for y in YEARS)  # astronomical
+        if _civil_year(end.latest) < y_lo or _civil_year(start.earliest) > y_hi:
+            stats["outside date range"] += 1
             continue
         if c["how"] == "located":
             regions = sorted(c["regions"])
         else:
             mid = (start.earliest + end.latest) / 2
-            regions = sorted({
-                row.region for p in c["polities"] for row in control_by_polity[p]
-                if row.region in leaf
-                and parse(row.start).earliest <= mid <= parse(row.end).latest
-            })
-            if not regions:
+            # each participant's core regions then: where it held most of the region
+            held: dict[str, float] = {}
+            for p in c["polities"]:
+                for row in control_by_polity[p]:
+                    if row.region in leaf and _covers(row, mid):
+                        share = row.share if row.share is not None else 1.0
+                        if share >= CORE_SHARE:
+                            held[row.region] = max(held.get(row.region, 0), share)
+            if not held:
                 stats["participant held no region then"] += 1
                 continue
-            if len(regions) > MAX_PARTICIPANT_REGIONS:
-                stats["participant too widespread"] += 1
-                continue
+            regions = sorted(sorted(held, key=lambda r: -held[r])[:MAX_PARTICIPANT_REGIONS])
         cats: list[str] = []
         for cls in [x for x in ent.get("P31", []) if x in CLASSES] or c["classes"]:
             for cat in CLASSES.get(cls, []):

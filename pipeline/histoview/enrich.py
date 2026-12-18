@@ -27,7 +27,9 @@ from .sources import is_wikipedia, wp_title
 
 WP_API = "https://en.wikipedia.org/w/api.php"
 WD_API = "https://www.wikidata.org/w/api.php"
-HEADERS = {"User-Agent": "histoview-poc/0.1 (personal research prototype)"}
+from .sources import USER_AGENT
+
+HEADERS = {"User-Agent": USER_AGENT}
 PAUSE = 1.0  # seconds between requests
 NON_LANGUAGE_WIKIS = {
     "commonswiki", "specieswiki", "metawiki", "wikidatawiki", "mediawikiwiki",

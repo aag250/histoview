@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from .enrich import enrich, load_cache
-from .export import build, write, write_schema
+from .export import build, write_schema, write_tiled
 from .load import load
 from .validate import validate
 
@@ -16,7 +16,7 @@ DATA = ROOT / "data"
 CACHE = DATA / "cache" / "wikipedia.json"
 WD_CACHE = DATA / "cache" / "wikidata.json"
 REPORTS = ROOT / "reports"
-OUT = ROOT / "viewer" / "static" / "data" / "dataset.json"
+OUT = ROOT / "viewer" / "static" / "data"
 SCHEMA = ROOT / "schema" / "dataset.schema.json"
 
 
@@ -46,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--out", type=Path, default=OUT)
     sub.add_parser("schema", help="write the JSON Schema of the dataset contract")
     sub.add_parser("build", help="validate + schema + export")
+    sub.add_parser("regions", help="regenerate data/regions.yaml from Natural Earth")
+    sub.add_parser("overlay", help="derive control rows from Cliopatria for every region")
     sub.add_parser("wd-check", help="cross-check curated dates against Wikidata")
     wi = sub.add_parser("wd-import", help="import candidate events from Wikidata for review")
     wi.add_argument("--min-sitelinks", type=int, default=3,
@@ -58,6 +60,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if _validate(args.quiet_warnings) else 1
     if args.cmd == "enrich":
         enrich(load(DATA), CACHE, refresh=args.refresh)
+        return 0
+    if args.cmd == "regions":
+        from .geo import write_regions
+
+        print(f"wrote {write_regions()} regions")
+        return 0
+    if args.cmd == "overlay":
+        from .overlay import run as run_overlay
+
+        for k, v in run_overlay().items():
+            print(f"  {k:14} {v}")
         return 0
     if args.cmd == "wd-check":
         from . import crosscheck, wikidata
@@ -97,8 +110,10 @@ def main(argv: list[str] | None = None) -> int:
         out = getattr(args, "out", OUT)
         from .wikidata import load_cache as load_wd
 
-        write(build(load(DATA), load_cache(CACHE), load_wd(WD_CACHE)), out)
-        print(f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
+        stats = write_tiled(build(load(DATA), load_cache(CACHE), load_wd(WD_CACHE)), out)
+        where = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+        print(f"wrote {where}/index.json, {stats['tiles']} tiles, search.json "
+              f"({stats['records']} records)")
         return 0
     return 2
 

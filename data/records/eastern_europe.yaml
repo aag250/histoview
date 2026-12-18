@@ -28,7 +28,7 @@
 - {id: prussian_homage, title: "Prussian Homage", date: 1525-04-10, regions: [pl], categories: [political, religious], importance: 52, location: [50.06, 19.94], sources: [wp:Prussian_Homage]}
 - {id: first_lithuanian_statute, title: "First Statute of Lithuania", date: "1529", regions: [lt, by], categories: [political], importance: 48, sources: [wp:Statutes_of_Lithuania]}
 - {id: de_revolutionibus, title: "Copernicus publishes De revolutionibus", date: "1543", regions: [pl], categories: [science], importance: 86, sources: [wp:De_revolutionibus_orbium_coelestium], part_of: copernican_revolution}
-- {id: livonian_war, title: "Livonian War", start: "1558", end: "1583", regions: [lt, by, central_eastern_europe], categories: [war], importance: 55, sources: [wp:Livonian_War]}
+- {id: livonian_war, title: "Livonian War", start: "1558", end: "1583", regions: [lt, by, eastern_europe], categories: [war], importance: 55, sources: [wp:Livonian_War]}
 - {id: siege_of_polotsk_1563, title: "Siege of Polotsk", date: 1563-02, regions: [by], categories: [war], importance: 40, location: [55.49, 28.78], part_of: livonian_war, sources: [wp:Siege_of_Polotsk_(1563)]}
 - {id: union_of_lublin, title: "Union of Lublin", date: 1569-07-01, regions: [pl, lt, by], categories: [political], importance: 86, location: [51.25, 22.57], sources: [wp:Union_of_Lublin]}
 - {id: warsaw_confederation, title: "Warsaw Confederation: religious toleration", date: 1573-01-28, regions: [pl, lt], categories: [religious, political], importance: 58, sources: [wp:Warsaw_Confederation]}
@@ -39,15 +39,15 @@
 - {id: union_of_brest, title: "Union of Brest", date: "1596", regions: [by, pl], categories: [religious], importance: 50, location: [52.09, 23.69], sources: [wp:Union_of_Brest]}
 - {id: polish_muscovite_war, title: "Polish–Muscovite War", start: "1605", end: "1618", regions: [pl, lt, by], categories: [war], importance: 52, sources: [wp:Polish–Russian_War_(1605–1618)]}
 - {id: battle_of_klushino, title: "Battle of Klushino", date: 1610-07-04, regions: [pl], categories: [war], importance: 45, part_of: polish_muscovite_war, sources: [wp:Battle_of_Klushino]}
-- {id: khmelnytsky_uprising, title: "Khmelnytsky Uprising", start: "1648", end: "1657", regions: [pl, by, central_eastern_europe], categories: [war, religious], importance: 70, sources: [wp:Khmelnytsky_Uprising]}
+- {id: khmelnytsky_uprising, title: "Khmelnytsky Uprising", start: "1648", end: "1657", regions: [pl, by, eastern_europe], categories: [war, religious], importance: 70, sources: [wp:Khmelnytsky_Uprising]}
 - {id: liberum_veto, title: "Liberum veto first used to break a Sejm", date: "1652", regions: [pl, lt], categories: [political], importance: 45, sources: [wp:Liberum_veto]}
 - {id: russo_polish_war_1654, title: "Russo-Polish War", start: "1654", end: 1667-01-30, regions: [by, lt, pl], categories: [war], importance: 60, sources: [wp:Russo-Polish_War_(1654–1667)]}
 - {id: the_deluge, title: "The Deluge (Swedish invasion)", start: "1655", end: "1660", regions: [pl, lt], categories: [war], importance: 74, sources: [wp:Deluge_(history)]}
 - {id: treaty_of_oliva, title: "Treaty of Oliva", date: 1660-05-03, regions: [pl], categories: [political], importance: 45, part_of: the_deluge, sources: [wp:Treaty_of_Oliva]}
 - {id: truce_of_andrusovo, title: "Truce of Andrusovo", date: 1667-01-30, regions: [pl, lt, by], categories: [political], importance: 50, part_of: russo_polish_war_1654, sources: [wp:Truce_of_Andrusovo]}
 - {id: battle_of_vienna, title: "Battle of Vienna", date: 1683-09-12, regions: [pl, europe], categories: [war], importance: 70, location: [48.26, 16.32], sources: [wp:Battle_of_Vienna]}
-- {id: great_northern_war, title: "Great Northern War", start: "1700", end: "1721", regions: [pl, lt, by, central_eastern_europe], categories: [war], importance: 66, sources: [wp:Great_Northern_War]}
-- {id: poltava, title: "Battle of Poltava", date: 1709-07-08, regions: [central_eastern_europe], categories: [war], importance: 60, location: [49.59, 34.55], part_of: great_northern_war, sources: [wp:Battle_of_Poltava]}
+- {id: great_northern_war, title: "Great Northern War", start: "1700", end: "1721", regions: [pl, lt, by, eastern_europe], categories: [war], importance: 66, sources: [wp:Great_Northern_War]}
+- {id: poltava, title: "Battle of Poltava", date: 1709-07-08, regions: [eastern_europe], categories: [war], importance: 60, location: [49.59, 34.55], part_of: great_northern_war, sources: [wp:Battle_of_Poltava]}
 - {id: plague_1708, title: "Great Northern War plague outbreak", start: "1708", end: "1712", regions: [pl, lt], categories: [disaster], importance: 45, sources: [wp:Great_Northern_War_plague_outbreak]}
 - {id: bar_confederation, title: "Bar Confederation", start: 1768-02-29, end: "1772", regions: [pl, lt], categories: [war, political], importance: 45, sources: [wp:Bar_Confederation]}
 - {id: first_partition, title: "First Partition of Poland", date: 1772-08-05, regions: [pl, lt, by], categories: [political], importance: 80, sources: [wp:First_Partition_of_Poland]}

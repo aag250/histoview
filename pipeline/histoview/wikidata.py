@@ -35,7 +35,9 @@ from .dates import (
 
 API = "https://www.wikidata.org/w/api.php"
 SPARQL = "https://query.wikidata.org/sparql"
-HEADERS = {"User-Agent": "histoview-poc/0.1 (personal research prototype)"}
+from .sources import USER_AGENT
+
+HEADERS = {"User-Agent": USER_AGENT}
 PAUSE = 1.0
 MAX_WAIT = 120  # seconds; longer rate-limit waits abort instead
 
@@ -227,18 +229,18 @@ def _ymd(t: str) -> tuple[int, int, int]:
     return sign * int(y), int(m), int(d)
 
 
-def _ce(y: int) -> bool:
-    return y >= 1
-
-
 def convert(v: dict) -> WdDate | None:
-    """Wikidata time value (as stored by _compact) -> WdDate. None if too vague
-    (millennium or coarser) or BCE (not needed for this project yet)."""
+    """Wikidata time value (as stored by _compact) -> WdDate, or None if too vague
+    (millennium or coarser). Wikidata BCE years are negative with no year 0."""
     y, m, d = _ymd(v["time"])
     p = v["precision"]
-    if not _ce(y):
+    if y < 0:
+        out = _convert_bce(-y, m, d, p)
+        if out is None:
+            return None
+    elif y == 0:
         return None
-    if p >= 11:
+    elif p >= 11:
         if (y, m, d) < (1582, 10, 15):
             # Before the Gregorian reform the numerals are read as Julian whatever the
             # calendar model says: on Wikidata most such dates are tagged Gregorian but
@@ -280,12 +282,41 @@ def convert(v: dict) -> WdDate | None:
         e = a.earliest if a else out.earliest
         l_ = b.latest if b else out.latest
         ya, yb = _year_of(e), _year_of(l_)
-        if ya != yb:
-            return WdDate(min(e, out.earliest), max(l_, out.latest), Precision.year, f"{ya}/{yb}")
+        if ya != yb and (ya > 0) == (yb > 0):
+            text = f"{ya}/{yb}" if ya > 0 else f"{1 - ya}/{1 - yb} BCE"
+            f = parse(text)
+            return WdDate(min(f.earliest, out.earliest), max(f.latest, out.latest),
+                          Precision.year, text)
     if v.get("circa"):
         yy = _year_of((out.earliest + out.latest) // 2)
-        return WdDate(year_start(yy - 10), year_end(yy + 10), Precision.circa, f"c. {yy}")
+        text = f"c. {yy}" if yy > 0 else f"c. {1 - yy} BCE"
+        f = parse(text)
+        return WdDate(f.earliest, f.latest, Precision.circa, text)
     return out
+
+
+def _convert_bce(y: int, m: int, d: int, p: int) -> WdDate | None:
+    """y is the BCE year (480 = 480 BCE)."""
+    if p >= 11:
+        text = f"{y}-{m:02d}-{d:02d} BCE"
+    elif p == 10:
+        text = f"{y}-{m:02d} BCE"
+    elif p == 9:
+        text = f"{y} BCE"
+    elif p == 8:
+        y0 = (y + 9) // 10 * 10  # 480s BCE = 489..480
+        text = f"{y0 + 9}/{y0} BCE" if y0 else f"{y} BCE"
+    elif p == 7:
+        n = (y - 1) // 100 + 1
+        suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        text = f"{n}{suffix} century BCE"
+    else:
+        return None
+    try:
+        f = parse(text)
+    except ValueError:
+        return None
+    return WdDate(f.earliest, f.latest, f.precision, text)
 
 
 def _year_of(j: int) -> int:

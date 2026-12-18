@@ -39,3 +39,23 @@ def test_qualifiers():
                   earliest=v("+1438-00-00T00:00:00Z", 9), latest=v("+1471-00-00T00:00:00Z", 9)))
     assert r.text == "1438/1471"
     assert parse(r.text).earliest == r.earliest
+
+
+def test_bce():
+    d = convert(v("-0480-09-20T00:00:00Z"))  # Salamis
+    assert d.text == "480-09-20 BCE" and d.precision == Precision.day
+    assert convert(v("-0480-00-00T00:00:00Z", 9)).text == "480 BCE"
+    assert convert(v("-0500-00-00T00:00:00Z", 7)).text == "5th century BCE"
+    c = convert(v("-2334-00-00T00:00:00Z", 9, circa=True))
+    assert c.text == "c. 2334 BCE"
+    assert parse(c.text).earliest == c.earliest
+    assert convert(v("-3000-00-00T00:00:00Z", 6)) is None
+
+
+def test_xsd_literals():
+    from histoview.wdimport import _xsd
+
+    assert _xsd(1300) == '"1300-01-01T00:00:00Z"^^xsd:dateTime'
+    assert _xsd(-1) == '"0000-01-01T00:00:00Z"^^xsd:dateTime'  # 1 BCE = year 0
+    assert _xsd(-480) == '"-0479-01-01T00:00:00Z"^^xsd:dateTime'
+    assert _xsd(1980, end=True) == '"1981-01-01T00:00:00Z"^^xsd:dateTime'

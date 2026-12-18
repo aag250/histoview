@@ -180,6 +180,7 @@ def build(b: Bundle, cache: dict[str, dict], wd_cache: dict[str, dict] | None = 
                         license=WP_LICENSE, wikidata=c.get("qid"),
                     )
 
+    derived_ids = {p.id for p in b.derived_polities}
     polities = [
         Polity(
             id=p.id,
@@ -198,6 +199,7 @@ def build(b: Bundle, cache: dict[str, dict], wd_cache: dict[str, dict] | None = 
             color=colors[p.id],
             importance=importance(p.importance, p.sources),
             sources=p.sources,
+            origin=Origin.derived if p.id in derived_ids else Origin.manual,
         )
         for p in [*b.polities, *b.derived_polities]
     ]
@@ -305,6 +307,82 @@ def write(ds: Dataset, out: Path) -> None:
     out.write_text(ds.model_dump_json(), encoding="utf-8")
 
 
+# Importance bands and their time-bucket sizes (years; None = one bucket for all
+# time). Wide zoom levels need only the top bands, which have few records, so
+# their buckets can be long; detail bands are only needed for narrow windows.
+BANDS: list[tuple[int, int, int | None]] = [
+    (70, 101, None),
+    (50, 70, 500),
+    (35, 50, 100),
+    (0, 35, 25),
+]
+
+
+def write_tiled(ds: Dataset, out_dir: Path) -> dict[str, int]:
+    """Write index.json, tiles/<band>/<bucket>.json and search.json (T1-T5)."""
+    import shutil
+
+    from .models import SearchEntry, Tile, TileRef
+
+    tiles_dir = out_dir / "tiles"
+    if tiles_dir.exists():
+        shutil.rmtree(tiles_dir)
+    tiles_dir.mkdir(parents=True)
+    src_by_id = {s.id: s for s in ds.sources}
+    record_src = {r for rec in ds.records for r in rec.sources}
+    other_src = set()
+    for group in (ds.polities, ds.control, ds.transitions, ds.continuity):
+        for item in group:
+            other_src.update(item.sources)
+
+    def year(j: int) -> int:
+        return dates.jdn_to_civil(j)[0]
+
+    refs: list[TileRef] = []
+    search: list[SearchEntry] = []
+    for b_lo, b_hi, size in BANDS:
+        band = [r for r in ds.records if b_lo <= r.importance.effective < b_hi]
+        buckets: dict[int, list] = {}
+        for r in band:
+            if size is None:
+                keys = [0]
+            else:
+                k0, k1 = year(r.start.earliest) // size, year(r.end.latest) // size
+                keys = list(range(k0, k1 + 1))
+            for k in keys:
+                buckets.setdefault(k, []).append(r)
+        for k, recs in sorted(buckets.items()):
+            if size is None:
+                key, start, end = f"b{b_lo}", -(10**9), 10**9
+            else:
+                y0 = k * size
+                key = f"b{b_lo}_{y0}"
+                start, end = dates.year_start(y0), dates.year_start(y0 + size)
+            rel = f"tiles/{key}.json"
+            used = {s for r in recs for s in r.sources}
+            tile = Tile(records=recs, sources=[src_by_id[s] for s in sorted(used) if s in src_by_id])
+            (out_dir / rel).write_text(tile.model_dump_json(), encoding="utf-8")
+            refs.append(TileRef(key=key, path=rel, min_importance=b_lo, max_importance=b_hi,
+                                start=start, end=end, count=len(recs)))
+            for r in recs:
+                if size is None or k == year(r.start.earliest) // size:
+                    search.append(SearchEntry(id=r.id, title=r.title, start=r.start.earliest,
+                                              importance=r.importance.effective,
+                                              imported=r.status == "imported", tile=key))
+    index = ds.model_copy(update={
+        "records": [],
+        "tiles": refs,
+        "sources": [s for s in ds.sources if s.id in other_src or s.id not in record_src],
+    })
+    write(index, out_dir / "index.json")
+    (out_dir / "search.json").write_text(
+        "[" + ",".join(e.model_dump_json() for e in search) + "]", encoding="utf-8")
+    old = out_dir / "dataset.json"
+    if old.exists():
+        old.unlink()
+    return {"records": len(ds.records), "tiles": len(refs)}
+
+
 def _tidy_schema(node: object, *, in_properties: bool = False) -> object:
     """Make the Pydantic schema friendlier to TypeScript generators: drop
     per-field titles (which become noisy type aliases) and express tuples as
@@ -330,5 +408,16 @@ def _tidy_schema(node: object, *, in_properties: bool = False) -> object:
 
 def write_schema(out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
-    schema = _tidy_schema(Dataset.model_json_schema(mode="serialization"))
+    from pydantic import BaseModel
+
+    from .models import SearchEntry, Tile
+
+    class Contract(BaseModel):
+        """Root of the viewer data contract: index file, tile file, search index."""
+
+        index: Dataset
+        tile: Tile
+        search: list[SearchEntry]
+
+    schema = _tidy_schema(Contract.model_json_schema(mode="serialization"))
     out.write_text(json.dumps(schema, indent=2) + "\n", encoding="utf-8")

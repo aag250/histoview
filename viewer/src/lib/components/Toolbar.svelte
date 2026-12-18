@@ -1,4 +1,6 @@
 <script lang="ts">
+	import type { TileLoader } from '#lib/tiles.svelte.ts';
+	import { formatJdn } from '#lib/dates.ts';
 	import type { Index } from '#lib/data.ts';
 	import { jumpTo } from '#lib/navigate.ts';
 	import { PRESETS, type AppState, type Selection } from '#lib/state.svelte.ts';
@@ -7,8 +9,9 @@
 	interface Props {
 		index: Index;
 		app: AppState;
+		loader: TileLoader | null;
 	}
-	let { index, app }: Props = $props();
+	let { index, app, loader }: Props = $props();
 
 	// ---------- categories (FR-V16, global) ----------
 	function toggleCat(id: string) {
@@ -52,7 +55,7 @@
 		sel.value = '';
 	}
 
-	const importedCount = $derived(index.ds.records.filter((r) => r.status === 'imported').length);
+	const importedCount = $derived(loader ? loader.search.filter((e) => e.imported).length : 0);
 
 	// ---------- search (FR-V17) ----------
 	let query = $state('');
@@ -71,10 +74,17 @@
 			const i = s.toLowerCase().indexOf(q);
 			return i < 0 ? -1 : i === 0 ? 2 : 1;
 		};
-		for (const r of index.ds.records) {
-			if (r.status === 'imported' && !app.showImported) continue;
+		// every record, loaded or not, via the search index (T4)
+		for (const r of loader?.search ?? []) {
+			if (r.imported && !app.showImported) continue;
 			const s = score(r.title);
-			if (s >= 0) out.push({ sel: { kind: 'record', id: r.id }, label: r.title, detail: r.start.text, _s: s * 100 + r.importance.effective } as Hit & { _s: number });
+			if (s >= 0)
+				out.push({
+					sel: { kind: 'record', id: r.id },
+					label: r.title,
+					detail: formatJdn(r.start, 365 * 50),
+					_s: s * 100 + r.importance
+				} as Hit & { _s: number });
 		}
 		for (const p of index.ds.polities) {
 			const s = Math.max(score(p.name), ...p.names.map((n) => score(n.value)));
@@ -86,7 +96,8 @@
 		}
 		return (out as (Hit & { _s: number })[]).sort((a, b) => b._s - a._s).slice(0, 12);
 	});
-	function choose(h: Hit) {
+	async function choose(h: Hit) {
+		if (h.sel.kind === 'record' && loader) await loader.ensureRecord(h.sel.id);
 		jumpTo(index, app, h.sel);
 		query = '';
 		open = false;

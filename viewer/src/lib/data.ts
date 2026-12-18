@@ -5,6 +5,7 @@ import type {
 	Polity,
 	Region,
 	Source,
+	Tile,
 	Transition
 } from './types/dataset';
 
@@ -46,17 +47,28 @@ export class Index {
 			this.control.set(c.id, c);
 			push(this.controlByRegion, c.region, c);
 		}
-		for (const r of ds.records) {
-			this.records.set(r.id, r);
-			for (const reg of r.regions) push(this.recordsByRegion, reg, r);
-			for (const rel of r.relations) push(this.backlinks, rel.target, { type: rel.type, source: r.id });
-		}
+		this.addRecords(ds.records);
 		const collect = (id: string): Set<string> => {
 			const s = new Set([id]);
 			for (const c of this.regions.get(id)?.children ?? []) for (const x of collect(c)) s.add(x);
 			return s;
 		};
 		for (const r of ds.regions) this.subtree.set(r.id, collect(r.id));
+	}
+
+	/** Merge records (and their sources) from a tile; records already known are skipped. */
+	addTile(tile: Tile) {
+		for (const s of tile.sources) if (!this.sources.has(s.id)) this.sources.set(s.id, s);
+		this.addRecords(tile.records);
+	}
+
+	private addRecords(records: HistoryRecord[]) {
+		for (const r of records) {
+			if (this.records.has(r.id)) continue;
+			this.records.set(r.id, r);
+			for (const reg of r.regions) push(this.recordsByRegion, reg, r);
+			for (const rel of r.relations) push(this.backlinks, rel.target, { type: rel.type, source: r.id });
+		}
 	}
 
 	/** Ancestors from the root down to (excluding) the region. */
@@ -104,7 +116,7 @@ function push<K, V>(m: Map<K, V[]>, k: K, v: V) {
 	else m.set(k, [v]);
 }
 
-export async function loadDataset(fetchFn: typeof fetch, url: string): Promise<Index> {
+export async function loadIndex(fetchFn: typeof fetch, url: string): Promise<Index> {
 	const res = await fetchFn(url);
 	if (!res.ok) throw new Error(`Could not load data (${res.status}). Run "npm run data".`);
 	return new Index((await res.json()) as Dataset);

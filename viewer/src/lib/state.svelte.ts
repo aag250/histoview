@@ -20,21 +20,33 @@ const yr = (y: number) => civilToJdn(y, 1, 1);
 
 export const PRESETS: ViewConfig[] = [
 	{
-		name: 'World overview, 1300–1800',
-		lanes: ['western_europe', 'central_eastern_europe', 'south_america', 'east_asia'],
-		expanded: ['central_eastern_europe', 'south_america', 'east_asia'],
-		domain: [yr(1290), yr(1810)]
+		name: 'The world by continent, 3400 BCE–1980',
+		lanes: ['europe', 'asia', 'africa', 'americas', 'oceania'],
+		expanded: [],
+		domain: [yr(-3500), yr(1990)]
+	},
+	{
+		name: 'Ancient Near East, 3400–300 BCE',
+		lanes: ['iq', 'eg', 'ir', 'sy', 'tr', 'il'],
+		expanded: [],
+		domain: [yr(-3450), yr(-250)]
+	},
+	{
+		name: 'Mediterranean, 800 BCE–800 CE',
+		lanes: ['it', 'gr', 'tr', 'eg', 'tn', 'es', 'fr'],
+		expanded: [],
+		domain: [yr(-850), yr(850)]
 	},
 	{
 		name: 'Western Europe vs the Andes, 1450–1650',
-		lanes: ['western_europe', 'south_america'],
-		expanded: ['western_europe', 'south_america'],
+		lanes: ['fr', 'es', 'pt', 'gb', 'pe', 'bo', 'ec', 'cl'],
+		expanded: [],
 		domain: [yr(1450), yr(1650)]
 	},
 	{
 		name: 'Poland–Lithuania, 1300–1800',
-		lanes: ['central_eastern_europe'],
-		expanded: ['central_eastern_europe'],
+		lanes: ['pl', 'lt', 'by'],
+		expanded: [],
 		domain: [yr(1300), yr(1800)]
 	},
 	{
@@ -44,10 +56,22 @@ export const PRESETS: ViewConfig[] = [
 		domain: [yr(1600), yr(1700)]
 	},
 	{
-		name: 'Everything, every lane',
-		lanes: ['europe', 'south_america', 'east_asia'],
-		expanded: ['europe', 'western_europe', 'central_eastern_europe', 'south_america', 'east_asia'],
-		domain: [yr(1290), yr(1810)]
+		name: 'East and South Asia, 500–1900',
+		lanes: ['cn', 'jp', 'kr', 'in', 'vn', 'mn'],
+		expanded: [],
+		domain: [yr(450), yr(1950)]
+	},
+	{
+		name: 'The Americas, 1400–1980',
+		lanes: ['mx', 'us', 'pe', 'br', 'ar', 'cu'],
+		expanded: [],
+		domain: [yr(1380), yr(1990)]
+	},
+	{
+		name: 'Twentieth century, 1900–1980',
+		lanes: ['europe', 'asia', 'africa', 'americas'],
+		expanded: ['europe'],
+		domain: [yr(1895), yr(1985)]
 	}
 ];
 
