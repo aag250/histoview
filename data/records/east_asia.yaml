@@ -41,7 +41,7 @@
 - {id: siege_of_zeelandia, title: "Koxinga takes Taiwan from the Dutch", start: 1661-04-30, end: 1662-02-01, regions: [east_asia], categories: [war], importance: 50, location: [23.0, 120.16], part_of: ming_qing_transition, sources: [wp:Siege_of_Fort_Zeelandia]}
 - {id: kangxi, title: "Reign of the Kangxi Emperor", start: 1661-02-05, end: 1722-12-20, regions: [cn], categories: [political], importance: 76, sources: [wp:Kangxi_Emperor]}
 - {id: three_feudatories, title: "Revolt of the Three Feudatories", start: "1673", end: "1681", regions: [cn], categories: [war], importance: 56, part_of: ming_qing_transition, sources: [wp:Revolt_of_the_Three_Feudatories]}
-- {id: treaty_of_nerchinsk, title: "Treaty of Nerchinsk with Russia", date: 1689-08-27, regions: [cn], categories: [political], importance: 56, sources: [wp:Treaty_of_Nerchinsk]}
+- {id: treaty_of_nerchinsk, title: "Treaty of Nerchinsk with Russia", date: 1689-08-27 OS, regions: [cn], categories: [political], importance: 56, sources: [wp:Treaty_of_Nerchinsk]}
 - {id: kangxi_dictionary, title: "Kangxi Dictionary published", date: "1716", regions: [cn], categories: [cultural], importance: 45, sources: [wp:Kangxi_Dictionary]}
 - {id: chinese_expedition_to_tibet, title: "Qing expedition to Tibet", date: "1720", regions: [cn], categories: [war, political], importance: 46, sources: [wp:Chinese_expedition_to_Tibet_(1720)]}
 - {id: qianlong, title: "Reign of the Qianlong Emperor", start: 1735-10-18, end: 1796-02-08, regions: [cn], categories: [political], importance: 72, sources: [wp:Qianlong_Emperor]}

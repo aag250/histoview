@@ -12,8 +12,8 @@
 - {polity: kingdom_of_england, region: fr, relation: direct, start: "1300", end: 1453-10-19, share: 0.08, note: "Gascony (Guyenne), held as a fief of the French crown until 1337", sources: [wp:Gascony, poc-estimate]}
 - {polity: kingdom_of_england, region: fr, relation: direct, start: 1347-08-03, end: 1558-01-07, share: 0.002, note: "Pale of Calais", sources: [wp:Pale_of_Calais]}
 - {polity: kingdom_of_england, region: fr, relation: occupied, start: 1420-05-21, end: 1450-08-12, share: 0.25, note: "Lancastrian Normandy and northern France after the Treaty of Troyes", sources: [wp:Treaty_of_Troyes, poc-estimate]}
-- {polity: kingdom_of_england, region: fr, relation: claimed, start: 1340-01-26, end: 1707-04-30, note: "English monarchs claimed the French throne from Edward III", sources: [wp:English_claims_to_the_French_throne]}
-- {polity: kingdom_of_great_britain, region: fr, relation: claimed, start: 1707-05-01, end: "1800", note: "The claim was dropped on 1 January 1801", sources: [wp:English_claims_to_the_French_throne]}
+- {polity: kingdom_of_england, region: fr, relation: claimed, start: 1340-01-26, end: 1707-04-30 OS, note: "English monarchs claimed the French throne from Edward III", sources: [wp:English_claims_to_the_French_throne]}
+- {polity: kingdom_of_great_britain, region: fr, relation: claimed, start: 1707-05-01 OS, end: "1800", note: "The claim was dropped on 1 January 1801", sources: [wp:English_claims_to_the_French_throne]}
 
 # --- Spain --------------------------------------------------------------------
 - {polity: crown_of_castile, region: es, relation: direct, start: "1300", end: 1492-01-02, share: 0.6, sources: [wp:Crown_of_Castile, poc-estimate]}
@@ -32,11 +32,11 @@
 # --- United Kingdom -------------------------------------------------------------
 - {polity: kingdom_of_england, region: gb, relation: direct, start: "1300", end: 1649-01-30 OS, share: 0.6, note: "England and Wales", sources: [wp:Kingdom_of_England, poc-estimate]}
 - {polity: kingdom_of_england, region: gb, relation: occupied, start: "1300", end: 1314-06-24, share: 0.1, note: "English garrisons in Scotland during the First War of Scottish Independence", sources: [wp:First_War_of_Scottish_Independence, poc-estimate]}
-- {polity: commonwealth_of_england, region: gb, relation: direct, start: 1649-05-19, end: 1660-05-29, share: 0.6, sources: [wp:Commonwealth_of_England, poc-estimate]}
-- {polity: commonwealth_of_england, region: gb, relation: occupied, start: "1651", end: 1660-05-29, share: 0.32, note: "Cromwellian conquest and occupation of Scotland", sources: [wp:Scotland_under_the_Commonwealth]}
-- {polity: kingdom_of_england, region: gb, relation: direct, start: 1660-05-29, end: 1707-04-30, share: 0.6, sources: [wp:Kingdom_of_England, poc-estimate]}
-- {polity: kingdom_of_scotland, region: gb, relation: direct, start: "1300", end: 1707-04-30, share: 0.32, sources: [wp:Kingdom_of_Scotland, poc-estimate]}
-- {polity: kingdom_of_great_britain, region: gb, relation: direct, start: 1707-05-01, end: "1800", share: 0.94, sources: [wp:Kingdom_of_Great_Britain, poc-estimate]}
+- {polity: commonwealth_of_england, region: gb, relation: direct, start: 1649-05-19 OS, end: 1660-05-29 OS, share: 0.6, sources: [wp:Commonwealth_of_England, poc-estimate]}
+- {polity: commonwealth_of_england, region: gb, relation: occupied, start: "1651", end: 1660-05-29 OS, share: 0.32, note: "Cromwellian conquest and occupation of Scotland", sources: [wp:Scotland_under_the_Commonwealth]}
+- {polity: kingdom_of_england, region: gb, relation: direct, start: 1660-05-29 OS, end: 1707-04-30 OS, share: 0.6, sources: [wp:Kingdom_of_England, poc-estimate]}
+- {polity: kingdom_of_scotland, region: gb, relation: direct, start: "1300", end: 1707-04-30 OS, share: 0.32, sources: [wp:Kingdom_of_Scotland, poc-estimate]}
+- {polity: kingdom_of_great_britain, region: gb, relation: direct, start: 1707-05-01 OS, end: "1800", share: 0.94, sources: [wp:Kingdom_of_Great_Britain, poc-estimate]}
 
 # --- Poland ---------------------------------------------------------------------
 - {polity: kingdom_of_poland, region: pl, relation: direct, start: 1320-01-20, end: 1466-10-19, share: 0.5, note: "Before 1320 Poland was fragmented among Piast dukes", sources: [wp:Kingdom_of_Poland_(1385–1569), poc-estimate]}

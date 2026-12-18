@@ -243,7 +243,7 @@
 
 - id: t_interregnum
   type: succession
-  date: 1649-05-19
+  date: 1649-05-19 OS
   title: England declared a Commonwealth after the execution of Charles I
   record: execution_of_charles_i
   participants:
@@ -253,7 +253,7 @@
 
 - id: t_restoration_1660
   type: restoration
-  date: 1660-05-29
+  date: 1660-05-29 OS
   title: Restoration of the English monarchy
   participants:
     - {polity: commonwealth_of_england, side: out, role: ends, regions: [gb]}
@@ -289,7 +289,7 @@
 
 - id: t_acts_of_union
   type: union
-  date: 1707-05-01
+  date: 1707-05-01 OS
   title: Acts of Union create the Kingdom of Great Britain
   record: acts_of_union_1707
   participants:

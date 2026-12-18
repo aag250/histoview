@@ -29,29 +29,29 @@
 - id: kingdom_of_england
   name: Kingdom of England
   start: "927"
-  end: 1707-04-30
+  end: 1707-04-30 OS
   government: monarchy
   capitals: [{name: London}]
   importance: 80
   sources: [wp:Kingdom_of_England]
 - id: commonwealth_of_england
   name: Commonwealth of England
-  start: 1649-05-19
-  end: 1660-05-29
+  start: 1649-05-19 OS
+  end: 1660-05-29 OS
   government: republic / protectorate
   capitals: [{name: London}]
   sources: [wp:Commonwealth_of_England]
 - id: kingdom_of_scotland
   name: Kingdom of Scotland
   start: "843"
-  end: 1707-04-30
+  end: 1707-04-30 OS
   government: monarchy
   capitals: [{name: Edinburgh}]
   importance: 65
   sources: [wp:Kingdom_of_Scotland]
 - id: kingdom_of_great_britain
   name: Kingdom of Great Britain
-  start: 1707-05-01
+  start: 1707-05-01 OS
   end: 1800-12-31
   government: constitutional monarchy
   capitals: [{name: London}]

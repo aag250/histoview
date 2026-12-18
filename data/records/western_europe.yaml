@@ -79,7 +79,7 @@
 - {id: bosworth, title: "Battle of Bosworth Field", date: 1485-08-22, regions: [gb], categories: [war], importance: 60, location: [52.59, -1.41], part_of: wars_of_the_roses, sources: [wp:Battle_of_Bosworth_Field]}
 - {id: act_of_supremacy, title: "Act of Supremacy: English Reformation", date: "1534", regions: [gb], categories: [religious, political], importance: 66, sources: [wp:Acts_of_Supremacy], related: [reformation]}
 - {id: shakespeare, title: "Shakespeare's plays", start: c. 1589, end: "1613", regions: [gb], categories: [cultural], importance: 82, sources: [wp:William_Shakespeare]}
-- {id: east_india_company, title: "East India Company chartered", date: 1600-12-31, regions: [gb], categories: [economic, exploration], importance: 68, sources: [wp:East_India_Company]}
+- {id: east_india_company, title: "East India Company chartered", date: 1600-12-31 OS, regions: [gb], categories: [economic, exploration], importance: 68, sources: [wp:East_India_Company]}
 - {id: union_of_the_crowns, title: "Union of the Crowns", date: 1603-03-24 OS, regions: [gb], categories: [political], importance: 55, sources: [wp:Union_of_the_Crowns]}
 - {id: english_civil_war, title: "Wars of the Three Kingdoms", start: "1639", end: "1653", regions: [gb], categories: [war, political, religious], importance: 76, sources: [wp:Wars_of_the_Three_Kingdoms]}
 - {id: execution_of_charles_i, title: "Execution of Charles I", date: 1649-01-30 OS, regions: [gb], categories: [political], importance: 62, location: [51.504, -0.126], part_of: english_civil_war, sources: [wp:Execution_of_Charles_I]}
@@ -89,7 +89,7 @@
 - {id: principia, title: "Newton's Principia published", date: 1687-07-05 OS, regions: [gb], categories: [science], importance: 82, sources: [wp:Philosophiæ_Naturalis_Principia_Mathematica], part_of: copernican_revolution}
 - {id: glorious_revolution, title: "Glorious Revolution", start: "1688", end: "1689", regions: [gb], categories: [political], importance: 68, sources: [wp:Glorious_Revolution]}
 - {id: bank_of_england, title: "Bank of England founded", date: 1694-07-27 OS, regions: [gb], categories: [economic], importance: 50, sources: [wp:Bank_of_England]}
-- {id: acts_of_union_1707, title: "Acts of Union", date: 1707-05-01, regions: [gb], categories: [political], importance: 70, sources: [wp:Acts_of_Union_1707]}
+- {id: acts_of_union_1707, title: "Acts of Union", date: 1707-05-01 OS, regions: [gb], categories: [political], importance: 70, sources: [wp:Acts_of_Union_1707]}
 - {id: industrial_revolution, title: "Industrial Revolution", start: c. 1760, end: c. 1840, regions: [gb], categories: [economic, science], importance: 90, sources: [wp:Industrial_Revolution]}
 - {id: watt_steam_engine, title: "Watt steam engine patented", date: "1769", regions: [gb], categories: [science, economic], importance: 70, sources: [wp:Watt_steam_engine], part_of: industrial_revolution}
 - {id: wealth_of_nations, title: "Adam Smith's The Wealth of Nations", date: 1776-03-09, regions: [gb], categories: [economic, cultural], importance: 65, sources: [wp:The_Wealth_of_Nations], related: [enlightenment]}
