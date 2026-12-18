@@ -1,0 +1,40 @@
+{
+	"name": "histoview-viewer",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"gen:types": "json2ts -i ../schema/dataset.schema.json -o src/lib/types/dataset.ts --additionalProperties false --bannerComment \"/* Generated from schema/dataset.schema.json by json-schema-to-typescript. Do not edit; run npm run gen:types. */\"",
+		"data": "cd .. && uv run histoview build && cd viewer && npm run gen:types"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/d3-array": "^3.2.2",
+		"@types/d3-scale": "^4.0.9",
+		"@types/d3-selection": "^3.0.14",
+		"@types/d3-zoom": "^3.0.9",
+		"json-schema-to-typescript": "^16.0.0",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8"
+	},
+	"dependencies": {
+		"d3-array": "^3.2.5",
+		"d3-scale": "^4.0.3",
+		"d3-selection": "^3.0.1",
+		"d3-zoom": "^3.0.1"
+	}
+}

@@ -16,12 +16,12 @@ from .models import (
     Control,
     Dataset,
     FuzzyDate,
+    HistoryRecord,
     Importance,
     Origin,
     Participant,
     Polity,
     PolityMembership,
-    Record,
     RecordLink,
     RecordRelation,
     Region,
@@ -42,9 +42,44 @@ POLITY_PALETTE = [
 ]
 
 
-def _color_for(pid: str) -> str:
-    h = int(hashlib.sha1(pid.encode()).hexdigest(), 16)
-    return POLITY_PALETTE[h % len(POLITY_PALETTE)]
+def assign_colors(b: Bundle) -> dict[str, str]:
+    """Give polities that appear in the same region at overlapping times
+    different colors (greedy graph coloring), so bands in a lane stay apart."""
+    spans: dict[str, list[tuple[str, int, int]]] = {}
+    for c in b.control:
+        s, e = dates.parse(c.start), dates.parse(c.end)
+        spans.setdefault(c.polity, []).append((c.region, s.earliest, e.latest))
+    margin = 50 * 366
+    conflicts: dict[str, set[str]] = {p.id: set() for p in b.polities}
+    ids = list(spans)
+    for i, a in enumerate(ids):
+        for bb in ids[i + 1 :]:
+            if any(
+                ra == rb and sa - margin <= eb and sb - margin <= ea
+                for ra, sa, ea in spans[a]
+                for rb, sb, eb in spans[bb]
+            ):
+                conflicts[a].add(bb)
+                conflicts[bb].add(a)
+    for p in b.polities:  # members and their composite parent should differ too
+        for m in p.member_of:
+            conflicts[p.id].add(m.parent)
+            conflicts.setdefault(m.parent, set()).add(p.id)
+    colors: dict[str, str] = {p.id: p.color for p in b.polities if p.color}
+    order = sorted(conflicts, key=lambda pid: (-len(conflicts[pid]), pid))
+    for pid in order:
+        if pid in colors:
+            continue
+        used = {colors[o] for o in conflicts[pid] if o in colors}
+        start = int(hashlib.sha1(pid.encode()).hexdigest(), 16) % len(POLITY_PALETTE)
+        for k in range(len(POLITY_PALETTE)):
+            cand = POLITY_PALETTE[(start + k) % len(POLITY_PALETTE)]
+            if cand not in used:
+                colors[pid] = cand
+                break
+        else:
+            colors[pid] = POLITY_PALETTE[start]
+    return colors
 
 
 def _fd(text: str | None) -> FuzzyDate | None:
@@ -66,6 +101,7 @@ def computed_importance(cache: dict[str, dict], refs: list[str], max_links: int)
 
 def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
     max_links = max((v["sitelinks"] or 0 for v in cache.values()), default=0)
+    colors = assign_colors(b)
 
     def importance(override: int | None, refs: list[str]) -> Importance:
         computed = computed_importance(cache, refs, max_links)
@@ -131,7 +167,7 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
                 PolityMembership(parent=m.parent, start=_fd(m.start), end=_fd(m.end))
                 for m in p.member_of
             ],
-            color=p.color or _color_for(p.id),
+            color=colors[p.id],
             importance=importance(p.importance, p.sources),
             sources=p.sources,
         )
@@ -192,7 +228,7 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
         rel += [RecordRelation(type=RecordLink.caused_by, target=x) for x in r.caused_by]
         rel += [RecordRelation(type=RecordLink.related_to, target=x) for x in r.related]
         records.append(
-            Record(
+            HistoryRecord(
                 id=r.id, kind=kind, title=r.title, description=r.description,
                 summary=summary(r.sources), start=start, end=end, regions=r.regions,
                 categories=r.categories, primary_category=r.categories[0],
@@ -221,10 +257,33 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
 
 def write(ds: Dataset, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ds.model_dump_json(exclude_none=True), encoding="utf-8")
+    out.write_text(ds.model_dump_json(), encoding="utf-8")
+
+
+def _tidy_schema(node: object, *, in_properties: bool = False) -> object:
+    """Make the Pydantic schema friendlier to TypeScript generators: drop
+    per-field titles (which become noisy type aliases) and express tuples as
+    draft-07 ``items`` arrays."""
+    if isinstance(node, list):
+        return [_tidy_schema(x) for x in node]
+    if not isinstance(node, dict):
+        return node
+    out = {}
+    for k, v in node.items():
+        if k == "title" and in_properties:
+            continue
+        if k == "prefixItems":
+            out["items"] = [_tidy_schema(x) for x in v]
+            out["additionalItems"] = False
+            continue
+        if k == "properties":
+            out[k] = {name: _tidy_schema(sub, in_properties=True) for name, sub in v.items()}
+            continue
+        out[k] = _tidy_schema(v, in_properties=in_properties and k in ("anyOf", "items"))
+    return out
 
 
 def write_schema(out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
-    schema = Dataset.model_json_schema(mode="serialization")
+    schema = _tidy_schema(Dataset.model_json_schema(mode="serialization"))
     out.write_text(json.dumps(schema, indent=2) + "\n", encoding="utf-8")

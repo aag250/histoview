@@ -328,7 +328,7 @@ class RecordRelation(_Out):
     target: str
 
 
-class Record(_Out):
+class HistoryRecord(_Out):
     id: str
     kind: Literal["event", "span"]
     title: str
@@ -356,7 +356,7 @@ class Dataset(_Out):
     regions: list[Region]
     polities: list[Polity]
     sources: list[Source]
-    records: list[Record]
+    records: list[HistoryRecord]
     control: list[Control]
     transitions: list[Transition]
     continuity: list[Continuity]

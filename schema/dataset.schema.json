@@ -4,15 +4,12 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "label": {
-          "title": "Label",
           "type": "string"
         },
         "color": {
-          "title": "Color",
           "type": "string"
         }
       },
@@ -28,11 +25,9 @@
       "additionalProperties": false,
       "properties": {
         "source": {
-          "title": "Source",
           "type": "string"
         },
         "target": {
-          "title": "Target",
           "type": "string"
         },
         "type": {
@@ -42,7 +37,6 @@
           "items": {
             "type": "string"
           },
-          "title": "Sources",
           "type": "array"
         }
       },
@@ -68,15 +62,12 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "polity": {
-          "title": "Polity",
           "type": "string"
         },
         "region": {
-          "title": "Region",
           "type": "string"
         },
         "relation": {
@@ -97,8 +88,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Overlord"
+          "default": null
         },
         "share": {
           "anyOf": [
@@ -109,8 +99,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Share"
+          "default": null
         },
         "origin": {
           "$ref": "#/$defs/Origin"
@@ -119,7 +108,6 @@
           "items": {
             "type": "string"
           },
-          "title": "Sources",
           "type": "array"
         },
         "note": {
@@ -131,8 +119,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Note"
+          "default": null
         }
       },
       "required": [
@@ -153,19 +140,16 @@
       "properties": {
         "earliest": {
           "description": "Julian Day Number, inclusive",
-          "title": "Earliest",
           "type": "integer"
         },
         "latest": {
           "description": "Julian Day Number, inclusive",
-          "title": "Latest",
           "type": "integer"
         },
         "precision": {
           "$ref": "#/$defs/Precision"
         },
         "text": {
-          "title": "Text",
           "type": "string"
         }
       },
@@ -176,6 +160,120 @@
         "text"
       ],
       "title": "FuzzyDate",
+      "type": "object"
+    },
+    "HistoryRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "event",
+            "span"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lead text fetched from Wikipedia"
+        },
+        "start": {
+          "$ref": "#/$defs/FuzzyDate"
+        },
+        "end": {
+          "$ref": "#/$defs/FuzzyDate"
+        },
+        "regions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "primary_category": {
+          "type": "string"
+        },
+        "importance": {
+          "$ref": "#/$defs/Importance"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "additionalItems": false,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/RecordRelation"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "start",
+        "end",
+        "regions",
+        "categories",
+        "primary_category",
+        "importance",
+        "sources",
+        "relations"
+      ],
+      "title": "HistoryRecord",
       "type": "object"
     },
     "Importance": {
@@ -190,8 +288,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Computed"
+          "default": null
         },
         "override": {
           "anyOf": [
@@ -202,11 +299,9 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Override"
+          "default": null
         },
         "effective": {
-          "title": "Effective",
           "type": "integer"
         }
       },
@@ -228,7 +323,6 @@
       "additionalProperties": false,
       "properties": {
         "polity": {
-          "title": "Polity",
           "type": "string"
         },
         "side": {
@@ -241,7 +335,6 @@
           "items": {
             "type": "string"
           },
-          "title": "Regions",
           "type": "array"
         }
       },
@@ -258,18 +351,15 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "name": {
-          "title": "Name",
           "type": "string"
         },
         "names": {
           "items": {
             "$ref": "#/$defs/TimedValue"
           },
-          "title": "Names",
           "type": "array"
         },
         "start": {
@@ -294,25 +384,21 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Government"
+          "default": null
         },
         "capitals": {
           "items": {
             "$ref": "#/$defs/TimedValue"
           },
-          "title": "Capitals",
           "type": "array"
         },
         "member_of": {
           "items": {
             "$ref": "#/$defs/PolityMembership"
           },
-          "title": "Member Of",
           "type": "array"
         },
         "color": {
-          "title": "Color",
           "type": "string"
         },
         "importance": {
@@ -322,7 +408,6 @@
           "items": {
             "type": "string"
           },
-          "title": "Sources",
           "type": "array"
         }
       },
@@ -345,7 +430,6 @@
       "additionalProperties": false,
       "properties": {
         "parent": {
-          "title": "Parent",
           "type": "string"
         },
         "start": {
@@ -389,130 +473,6 @@
       "title": "Precision",
       "type": "string"
     },
-    "Record": {
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "title": "Id",
-          "type": "string"
-        },
-        "kind": {
-          "enum": [
-            "event",
-            "span"
-          ],
-          "title": "Kind",
-          "type": "string"
-        },
-        "title": {
-          "title": "Title",
-          "type": "string"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Description"
-        },
-        "summary": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Lead text fetched from Wikipedia",
-          "title": "Summary"
-        },
-        "start": {
-          "$ref": "#/$defs/FuzzyDate"
-        },
-        "end": {
-          "$ref": "#/$defs/FuzzyDate"
-        },
-        "regions": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Regions",
-          "type": "array"
-        },
-        "categories": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Categories",
-          "type": "array"
-        },
-        "primary_category": {
-          "title": "Primary Category",
-          "type": "string"
-        },
-        "importance": {
-          "$ref": "#/$defs/Importance"
-        },
-        "sources": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Sources",
-          "type": "array"
-        },
-        "location": {
-          "anyOf": [
-            {
-              "maxItems": 2,
-              "minItems": 2,
-              "prefixItems": [
-                {
-                  "type": "number"
-                },
-                {
-                  "type": "number"
-                }
-              ],
-              "type": "array"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Location"
-        },
-        "relations": {
-          "items": {
-            "$ref": "#/$defs/RecordRelation"
-          },
-          "title": "Relations",
-          "type": "array"
-        }
-      },
-      "required": [
-        "id",
-        "kind",
-        "title",
-        "start",
-        "end",
-        "regions",
-        "categories",
-        "primary_category",
-        "importance",
-        "sources",
-        "relations"
-      ],
-      "title": "Record",
-      "type": "object"
-    },
     "RecordLink": {
       "enum": [
         "part_of",
@@ -529,7 +489,6 @@
           "$ref": "#/$defs/RecordLink"
         },
         "target": {
-          "title": "Target",
           "type": "string"
         }
       },
@@ -544,11 +503,9 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "name": {
-          "title": "Name",
           "type": "string"
         },
         "parent": {
@@ -559,18 +516,15 @@
             {
               "type": "null"
             }
-          ],
-          "title": "Parent"
+          ]
         },
         "children": {
           "items": {
             "type": "string"
           },
-          "title": "Children",
           "type": "array"
         },
         "depth": {
-          "title": "Depth",
           "type": "integer"
         }
       },
@@ -621,11 +575,9 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "title": {
-          "title": "Title",
           "type": "string"
         },
         "url": {
@@ -637,8 +589,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Url"
+          "default": null
         },
         "license": {
           "anyOf": [
@@ -649,8 +600,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "License"
+          "default": null
         },
         "wikidata": {
           "anyOf": [
@@ -661,8 +611,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Wikidata"
+          "default": null
         }
       },
       "required": [
@@ -676,7 +625,6 @@
       "additionalProperties": false,
       "properties": {
         "value": {
-          "title": "Value",
           "type": "string"
         },
         "start": {
@@ -712,7 +660,6 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "title": "Id",
           "type": "string"
         },
         "type": {
@@ -722,14 +669,12 @@
           "$ref": "#/$defs/FuzzyDate"
         },
         "title": {
-          "title": "Title",
           "type": "string"
         },
         "participants": {
           "items": {
             "$ref": "#/$defs/Participant"
           },
-          "title": "Participants",
           "type": "array"
         },
         "regions": {
@@ -737,7 +682,6 @@
           "items": {
             "type": "string"
           },
-          "title": "Regions",
           "type": "array"
         },
         "record": {
@@ -749,8 +693,7 @@
               "type": "null"
             }
           ],
-          "default": null,
-          "title": "Record"
+          "default": null
         },
         "importance": {
           "$ref": "#/$defs/Importance"
@@ -759,7 +702,6 @@
           "items": {
             "type": "string"
           },
-          "title": "Sources",
           "type": "array"
         }
       },
@@ -797,18 +739,16 @@
   "properties": {
     "contract": {
       "default": "0.1.0",
-      "title": "Contract",
       "type": "string"
     },
     "generated": {
-      "title": "Generated",
       "type": "string"
     },
     "time_range": {
       "description": "Default view, JDN",
       "maxItems": 2,
       "minItems": 2,
-      "prefixItems": [
+      "items": [
         {
           "type": "integer"
         },
@@ -816,63 +756,55 @@
           "type": "integer"
         }
       ],
-      "title": "Time Range",
+      "additionalItems": false,
       "type": "array"
     },
     "categories": {
       "items": {
         "$ref": "#/$defs/Category"
       },
-      "title": "Categories",
       "type": "array"
     },
     "regions": {
       "items": {
         "$ref": "#/$defs/Region"
       },
-      "title": "Regions",
       "type": "array"
     },
     "polities": {
       "items": {
         "$ref": "#/$defs/Polity"
       },
-      "title": "Polities",
       "type": "array"
     },
     "sources": {
       "items": {
         "$ref": "#/$defs/Source"
       },
-      "title": "Sources",
       "type": "array"
     },
     "records": {
       "items": {
-        "$ref": "#/$defs/Record"
+        "$ref": "#/$defs/HistoryRecord"
       },
-      "title": "Records",
       "type": "array"
     },
     "control": {
       "items": {
         "$ref": "#/$defs/Control"
       },
-      "title": "Control",
       "type": "array"
     },
     "transitions": {
       "items": {
         "$ref": "#/$defs/Transition"
       },
-      "title": "Transitions",
       "type": "array"
     },
     "continuity": {
       "items": {
         "$ref": "#/$defs/Continuity"
       },
-      "title": "Continuity",
       "type": "array"
     }
   },
