@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.svelte-kit/
+viewer/build/
+
+# Generated data (rebuilt by the pipeline)
+viewer/static/data/
+
+# Downloaded third-party datasets (fetched by spike/fetch.py; licenses unconfirmed)
+spike/downloads/
+spike/out/
+
+.DS_Store
