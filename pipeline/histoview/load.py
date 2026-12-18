@@ -33,6 +33,9 @@ class Bundle:
     transitions: list[TransitionIn] = field(default_factory=list)
     continuity: list[ContinuityIn] = field(default_factory=list)
     records: list[RecordIn] = field(default_factory=list)
+    # computed data (FR-P10): polities and control rows derived from geometry
+    derived_polities: list[PolityIn] = field(default_factory=list)
+    derived_control: list[ControlIn] = field(default_factory=list)
     # where each item came from, for error messages: id(obj) -> "file#index"
     origin: dict[int, str] = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
@@ -77,4 +80,27 @@ def load(data_dir: Path) -> Bundle:
     b.continuity = _load_list(data_dir / "continuity.yaml", ContinuityIn, b)
     for path in sorted((data_dir / "records").glob("*.yaml")):
         b.records.extend(_load_list(path, RecordIn, b))
+    for path in sorted((data_dir / "derived").glob("*.yaml")):
+        _load_derived(path, b)
     return b
+
+
+def _load_derived(path: Path, b: Bundle) -> None:
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as e:
+        b.errors.append(f"{path.name}: YAML error: {e}")
+        return
+    for key, model, target in (
+        ("polities", PolityIn, b.derived_polities),
+        ("control", ControlIn, b.derived_control),
+    ):
+        for i, item in enumerate(raw.get(key, [])):
+            where = f"derived/{path.name}:{key}#{i}"
+            try:
+                obj = model.model_validate(item)
+            except ValidationError as e:
+                b.errors.extend(f"{where}: {err['loc']}: {err['msg']}" for err in e.errors())
+                continue
+            b.origin[id(obj)] = where
+            target.append(obj)

@@ -204,6 +204,22 @@ def validate(b: Bundle) -> list[Issue]:
                 err(c, f"unknown polity {pid!r}")
         check_sources(c, c.sources)
 
+    # derived rows: references only (overlaps between sources are expected, FR-G2)
+    derived_ids = {p.id for p in b.derived_polities}
+    for p in b.derived_polities:
+        if p.id in polities:
+            err(p, f"derived polity id {p.id!r} clashes with a curated polity")
+        check_sources(p, p.sources)
+    for c in b.derived_control:
+        if c.polity not in polities and c.polity not in derived_ids:
+            err(c, f"unknown polity {c.polity!r}")
+        if c.region not in regions:
+            err(c, f"unknown region {c.region!r}")
+        check_sources(c, c.sources)
+        s, e = parse(c, c.start, "start"), parse(c, c.end, "end")
+        if s and e and s.earliest > e.latest:
+            err(c, "start is after end")
+
     # records
     for r in b.records:
         for reg in r.regions:

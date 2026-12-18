@@ -47,7 +47,9 @@
 			}
 			const control = lane.summary
 				? []
-				: (index.controlByRegion.get(lane.region) ?? []).filter((c) => c.start.earliest <= t && t <= c.end.latest);
+				: (index.controlByRegion.get(lane.region) ?? []).filter(
+						(c) => (app.showDerived || c.origin !== 'derived') && c.start.earliest <= t && t <= c.end.latest
+					);
 			if (control.length || spans.length || events.length) {
 				spans.sort((a, b) => b.importance.effective - a.importance.effective);
 				control.sort((a, b) => (b.share ?? 0) - (a.share ?? 0));
@@ -182,7 +184,7 @@
 					<h2>{index.polityName(ctl.polity, ctl.start.latest)} <small>in {regionName(ctl.region)}</small></h2>
 					<p class="when">{ctl.start.text} – {ctl.end.text}</p>
 					<dl>
-						{#if ctl.share}<dt>Share</dt><dd>{pct(ctl.share)} of modern {regionName(ctl.region)} <small>(estimate)</small></dd>{/if}
+						{#if ctl.share}<dt>Share</dt><dd>{pct(ctl.share)} of modern {regionName(ctl.region)} <small>({ctl.origin === 'derived' ? 'polygon overlay' : 'hand estimate'})</small></dd>{/if}
 						{#if ctl.overlord}<dt>Overlord</dt><dd><button class="link" onclick={() => sel('polity', ctl.overlord!)}>{index.polityName(ctl.overlord, ctl.start.latest)}</button></dd>{/if}
 						{#each index.memberOf(ctl.polity, (ctl.start.latest + ctl.end.earliest) / 2) as parent}
 							<dt>Part of</dt><dd><button class="link" onclick={() => sel('polity', parent)}>{index.polityName(parent)}</button></dd>
@@ -257,7 +259,7 @@
 						<button class="row ctl" onclick={() => sel('control', c.id)}>
 							<span class="swatch" style:background={index.polities.get(c.polity)?.color}></span>
 							<span class="t">{index.polityName(c.polity, t)}</span>
-							<small>{relLabel(c.relation)}{c.share ? ` ${pct(c.share)}` : ''}</small>
+							<small>{c.origin === 'derived' ? 'Cliopatria ' : ''}{relLabel(c.relation)}{c.share ? ` ${pct(c.share)}` : ''}</small>
 						</button>
 					{/each}
 					{#each l.events as r (r.id)}

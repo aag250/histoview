@@ -20,6 +20,7 @@ export type Scale = (jdn: number) => number;
 
 export interface BandItem {
 	control: Control;
+	derived: boolean;
 	/** core = certain part, [x0, x1] = including uncertainty */
 	x0: number;
 	x1: number;
@@ -71,6 +72,7 @@ export interface LayoutInput {
 	expanded: Set<string>;
 	categories: Set<string>;
 	detail: number;
+	showDerived: boolean;
 	domain: [number, number];
 	width: number;
 	scale: Scale;
@@ -169,11 +171,14 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 		if (!summary) {
 			for (const c of index.controlByRegion.get(v.region) ?? []) {
 				if (c.end.latest < t0 || c.start.earliest > t1) continue;
+				const derived = c.origin === 'derived';
+				if (derived && !inp.showDerived) continue;
 				const x0 = scale(c.start.earliest);
 				const x1 = scale(c.end.latest);
 				const mid = (c.start.latest + c.end.earliest) / 2;
 				bands.push({
 					control: c,
+					derived,
 					x0,
 					x1,
 					core0: scale(c.start.latest),
@@ -183,8 +188,13 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 				});
 			}
 		}
-		bands.sort((a, b) => a.x0 - b.x0);
-		const bandRows = pack(bands, (b) => b.x1);
+		// curated bands first; derived (computed) bands in their own rows below
+		const manual = bands.filter((b) => !b.derived).sort((a, b) => a.x0 - b.x0);
+		const derivedBands = bands.filter((b) => b.derived).sort((a, b) => a.x0 - b.x0);
+		const manualRows = pack(manual, (b) => b.x1);
+		const derivedRows = pack(derivedBands, (b) => b.x1);
+		for (const b of derivedBands) b.row += manualRows;
+		const bandRows = manualRows + derivedRows;
 
 		// records
 		const records: RecordItem[] = [];

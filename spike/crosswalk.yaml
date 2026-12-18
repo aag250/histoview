@@ -1,0 +1,50 @@
+# Cliopatria polity name -> histoview polity ids it stands for.
+# Many-to-many on purpose: Cliopatria models some unions as their own entity
+# (House of Jagiellon, Iberian Union, Spanish Empire), where histoview keeps
+# the member polities. Names in parentheses in Cliopatria (composites and
+# relations) are excluded from the overlay so territory isn't counted twice.
+
+Kingdom of France: [kingdom_of_france]
+French First Republic: [french_first_republic]
+Duchy of Brittany: [duchy_of_brittany]
+Kingdom of England: [kingdom_of_england]
+Commonwealth of England: [commonwealth_of_england]
+Kingdom of Scotland: [kingdom_of_scotland]
+Kingdom of Great Britain: [kingdom_of_great_britain]
+Crown of Castile: [crown_of_castile]
+Crown of Aragon: [crown_of_aragon]
+Emirate of Granada: [emirate_of_granada]
+Kingdom of Navarre: [kingdom_of_navarre]
+Kingdom of Spain: [spanish_monarchy, crown_of_castile, crown_of_aragon]
+Pro-Habsburg Spain: [spanish_monarchy, crown_of_castile, crown_of_aragon]
+Iberian Union: [spanish_monarchy, kingdom_of_portugal, crown_of_castile, crown_of_aragon]
+Spanish Empire: [governorate_of_new_castile, viceroyalty_of_peru, viceroyalty_of_new_granada, viceroyalty_of_rio_de_la_plata, captaincy_general_of_chile, crown_of_castile, spanish_monarchy]
+Kingdom of Portugal: [kingdom_of_portugal]
+
+Kingdom of Poland: [kingdom_of_poland]
+House of Jagiellon: [kingdom_of_poland, grand_duchy_of_lithuania]
+Polish-Lithuanian Commonwealth: [polish_lithuanian_commonwealth, kingdom_of_poland, grand_duchy_of_lithuania]
+Grand Duchy of Lithuania: [grand_duchy_of_lithuania]
+Teutonic Order: [teutonic_order_state]
+Duchy of Prussia: [duchy_of_prussia]
+Brandenburg-Prussia: [duchy_of_prussia]
+Kingdom of Prussia: [kingdom_of_prussia]
+Kingdom of Bohemia: [kingdom_of_bohemia]
+Habsburg Monarchy: [habsburg_monarchy, kingdom_of_bohemia]
+Grand Principality of Moscow: [grand_duchy_of_moscow]
+Tsardom of Russia: [tsardom_of_russia]
+Russian Empire: [russian_empire]
+
+Cuzco: [kingdom_of_cusco]
+Chimu Empire: [chimu]
+Inca Empire: [inca_empire, neo_inca_state]
+
+Yuan Dynasty: [yuan_dynasty]
+Northern Yuan: [northern_yuan]
+Ming Dynasty: [ming_dynasty]
+Shun Dynasty: [shun_dynasty]
+Southern Ming: [southern_ming]
+Later Jin Dynasty: [later_jin]
+Qing Dynasty: [qing_dynasty]
+Dzungar Khanate: [dzungar_khanate]
+Tibet: [phagmodrupa, tsangpa, ganden_phodrang]

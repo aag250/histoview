@@ -159,6 +159,11 @@
 		<input type="range" min="-30" max="40" step="5" bind:value={app.detail} />
 	</label>
 
+	<label class="detail" title="Also show control rows derived by overlaying Cliopatria polygons on the regions (FR-P10)">
+		<input type="checkbox" bind:checked={app.showDerived} />
+		Cliopatria overlay
+	</label>
+
 	<div class="spacer"></div>
 
 	<select aria-label="Add lane" onchange={onAddLane}>
@@ -208,6 +213,7 @@
 					</g>
 				{/each}
 			</svg>
+			<p>Thin outlined bands below: control derived from Cliopatria polygons (when the overlay is on).</p>
 			<h3>Records</h3>
 			<p><span class="ev">◆</span> event &nbsp; <span class="sp"></span> span &nbsp; faded ends = uncertain date</p>
 			<p>▼ polity transition (union, partition, conquest…)</p>
@@ -321,12 +327,16 @@
 	.detail {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 5px;
 		font-size: 12px;
 		color: var(--muted);
+		white-space: nowrap;
 	}
-	.detail input {
+	.detail input[type='range'] {
 		width: 90px;
+	}
+	.detail input[type='checkbox'] {
+		margin: 0;
 	}
 	.spacer {
 		flex: 1;

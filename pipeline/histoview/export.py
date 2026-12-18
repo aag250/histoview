@@ -46,11 +46,11 @@ def assign_colors(b: Bundle) -> dict[str, str]:
     """Give polities that appear in the same region at overlapping times
     different colors (greedy graph coloring), so bands in a lane stay apart."""
     spans: dict[str, list[tuple[str, int, int]]] = {}
-    for c in b.control:
+    for c in [*b.control, *b.derived_control]:
         s, e = dates.parse(c.start), dates.parse(c.end)
         spans.setdefault(c.polity, []).append((c.region, s.earliest, e.latest))
     margin = 50 * 366
-    conflicts: dict[str, set[str]] = {p.id: set() for p in b.polities}
+    conflicts: dict[str, set[str]] = {p.id: set() for p in [*b.polities, *b.derived_polities]}
     ids = list(spans)
     for i, a in enumerate(ids):
         for bb in ids[i + 1 :]:
@@ -61,11 +61,11 @@ def assign_colors(b: Bundle) -> dict[str, str]:
             ):
                 conflicts[a].add(bb)
                 conflicts[bb].add(a)
-    for p in b.polities:  # members and their composite parent should differ too
+    for p in [*b.polities, *b.derived_polities]:  # members and their parent should differ too
         for m in p.member_of:
             conflicts[p.id].add(m.parent)
             conflicts.setdefault(m.parent, set()).add(p.id)
-    colors: dict[str, str] = {p.id: p.color for p in b.polities if p.color}
+    colors: dict[str, str] = {p.id: p.color for p in [*b.polities, *b.derived_polities] if p.color}
     order = sorted(conflicts, key=lambda pid: (-len(conflicts[pid]), pid))
     for pid in order:
         if pid in colors:
@@ -140,7 +140,9 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
     srcs = {
         s.id: Source(id=s.id, title=s.title, url=s.url, license=s.license) for s in b.sources
     }
-    for group in (b.records, b.polities, b.control, b.transitions, b.continuity):
+    groups = (b.records, b.polities, b.control, b.transitions, b.continuity,
+              b.derived_polities, b.derived_control)
+    for group in groups:
         for item in group:
             for ref in item.sources:
                 if is_wikipedia(ref) and ref not in srcs:
@@ -171,7 +173,7 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
             importance=importance(p.importance, p.sources),
             sources=p.sources,
         )
-        for p in b.polities
+        for p in [*b.polities, *b.derived_polities]
     ]
 
     control = [
@@ -189,6 +191,21 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
             note=c.note,
         )
         for i, c in enumerate(b.control)
+    ] + [
+        Control(
+            id=f"d{i}",
+            polity=c.polity,
+            region=c.region,
+            relation=c.relation,
+            start=FuzzyDate.of(c.start),
+            end=FuzzyDate.of(c.end),
+            overlord=c.overlord,
+            share=c.share,
+            origin=Origin.derived,
+            sources=c.sources,
+            note=c.note,
+        )
+        for i, c in enumerate(b.derived_control)
     ]
 
     # Draw each transition in the regions it names, plus regions where any
@@ -201,7 +218,7 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
             regs.extend(p.regions)
         pids = {p.polity for p in t.participants}
         for c in control:
-            if c.polity in pids and c.start.earliest <= d.latest and d.earliest <= c.end.latest:
+            if c.origin == Origin.manual and c.polity in pids and c.start.earliest <= d.latest and d.earliest <= c.end.latest:
                 regs.append(c.region)
         transitions.append(
             Transition(

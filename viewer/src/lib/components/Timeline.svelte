@@ -290,6 +290,7 @@
 						{@const vx1 = Math.min(b.x1, width + 2)}
 						<g
 							class="band"
+							class:derived={b.derived}
 							data-item
 							role="button"
 							tabindex="0"
@@ -299,7 +300,7 @@
 							onpointerenter={() => (app.hovered = { kind: 'control', id: b.control.id })}
 							onpointerleave={() => (app.hovered = null)}
 						>
-							<title>{b.label} — {b.control.relation.replace('_', ' ')}{fmtShare(b.control.share)}
+							<title>{b.derived ? '[derived from Cliopatria] ' : ''}{b.label} — {b.control.relation.replace('_', ' ')}{fmtShare(b.control.share)}
 {b.control.start.text} – {b.control.end.text}{b.control.note ? `\n${b.control.note}` : ''}</title>
 							{#each [['fade-in', b.x0, b.core0], ['', b.core0, b.core1], ['fade-out', b.core1, b.x1]] as [mask, a, z]}
 								{#if (z as number) - (a as number) > 0.5}
@@ -317,6 +318,9 @@
 									{/if}
 								{/if}
 							{/each}
+							{#if b.derived}
+								<rect x={vx0} y={y + 0.5} width={Math.max(vx1 - vx0, 0)} height={BAND_H - 1} fill="none" stroke={color} stroke-width="1.5" />
+							{/if}
 							{#if st.dash}
 								<rect x={vx0} y={y + 0.5} width={Math.max(vx1 - vx0, 0)} height={BAND_H - 1} fill="none" stroke={color} stroke-width="1.3" stroke-dasharray={st.dash} />
 							{/if}
@@ -562,6 +566,16 @@
 	}
 	.grid-line.major {
 		stroke: var(--line);
+	}
+	.band.derived rect {
+		fill-opacity: 0.22;
+	}
+	.band.derived {
+		outline: none;
+	}
+	.band.derived .band-label {
+		fill: var(--fg);
+		font-style: italic;
 	}
 	.band,
 	.record,

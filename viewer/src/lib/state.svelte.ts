@@ -60,6 +60,7 @@ export class AppState {
 	categories = new SvelteSet<string>();
 	allCategories: string[] = [];
 	detail = $state(0); // level-of-detail offset; positive shows more
+	showDerived = $state(false); // control rows computed from geometry (FR-P10)
 	cursor = $state<number | null>(null);
 	pinned = $state(false);
 	selected = $state<Selection | null>(null);
@@ -164,6 +165,7 @@ export class AppState {
 		p.set('t', this.domain.map((j) => fmtUrlDate(j)).join(','));
 		if (this.categories.size !== this.allCategories.length) p.set('c', [...this.categories].join(','));
 		if (this.detail) p.set('d', String(this.detail));
+		if (this.showDerived) p.set('g', '1');
 		if (this.selected) p.set('s', `${this.selected.kind}:${this.selected.id}`);
 		return p.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
 	}
@@ -181,6 +183,7 @@ export class AppState {
 			for (const c of p.get('c')!.split(',').filter(Boolean)) this.categories.add(c);
 		}
 		this.detail = Number(p.get('d') ?? 0) || 0;
+		this.showDerived = p.get('g') === '1';
 		const s = p.get('s');
 		if (s && s.includes(':')) {
 			const [kind, id] = s.split(':', 2);

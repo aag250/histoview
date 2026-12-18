@@ -36,6 +36,7 @@
 					expanded: new Set(app.expanded),
 					categories: new Set(app.categories),
 					detail: app.detail,
+					showDerived: app.showDerived,
 					domain: app.domain,
 					width,
 					scale
