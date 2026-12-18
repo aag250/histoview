@@ -30,7 +30,17 @@ from .models import (
     TimedValue,
     Transition,
 )
-from .sources import WP_LICENSE, is_wikipedia, wp_title, wp_url
+from .sources import (
+    WD_LICENSE,
+    WP_LICENSE,
+    is_wikidata,
+    is_wikipedia,
+    wd_qid,
+    wd_url,
+    wp_title,
+    wp_url,
+)
+from .wikidata import sitelinks_importance
 
 DEFAULT_IMPORTANCE = 30
 DEFAULT_RANGE = ("1300", "1800")
@@ -100,7 +110,8 @@ def computed_importance(cache: dict[str, dict], refs: list[str], max_links: int)
     return round(100 * math.log1p(max(links)) / math.log1p(max_links))
 
 
-def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
+def build(b: Bundle, cache: dict[str, dict], wd_cache: dict[str, dict] | None = None) -> Dataset:
+    wd_cache = wd_cache or {}
     max_links = max((v["sitelinks"] or 0 for v in cache.values()), default=0)
     colors = assign_colors(b)
 
@@ -112,6 +123,15 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
             override=override,
             effective=eff if eff is not None else DEFAULT_IMPORTANCE,
         )
+
+    def record_importance(r) -> Importance:
+        imp = importance(r.importance, r.sources)
+        if imp.computed is None and r.qid and (e := wd_cache.get(r.qid)):
+            computed = sitelinks_importance(e.get("sitelinks") or 0, max_links)
+            eff = r.importance if r.importance is not None else computed
+            imp = Importance(computed=computed, override=r.importance,
+                             effective=eff if eff is not None else DEFAULT_IMPORTANCE)
+        return imp
 
     def summary(refs: list[str]) -> str | None:
         for r in refs:
@@ -146,6 +166,11 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
     for group in groups:
         for item in group:
             for ref in item.sources:
+                if is_wikidata(ref) and ref not in srcs:
+                    q = wd_qid(ref)
+                    label = (wd_cache.get(q) or {}).get("label") or q
+                    srcs[ref] = Source(id=ref, title=f"Wikidata: {label}", url=wd_url(q),
+                                       license=WD_LICENSE, wikidata=q)
                 if is_wikipedia(ref) and ref not in srcs:
                     title = wp_title(ref)
                     c = cache.get(title, {})
@@ -249,10 +274,11 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
         records.append(
             HistoryRecord(
                 id=r.id, kind=kind, title=r.title, description=r.description,
-                summary=summary(r.sources), start=start, end=end, regions=r.regions,
+                summary=summary(r.sources),
+                start=start, end=end, regions=r.regions,
                 categories=r.categories, primary_category=r.categories[0],
-                importance=importance(r.importance, r.sources), sources=r.sources,
-                location=r.location, relations=rel,
+                importance=record_importance(r), sources=r.sources,
+                location=r.location, relations=rel, status=r.status, qid=r.qid,
             )
         )
 

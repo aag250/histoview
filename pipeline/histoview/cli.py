@@ -14,6 +14,8 @@ from .validate import validate
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 CACHE = DATA / "cache" / "wikipedia.json"
+WD_CACHE = DATA / "cache" / "wikidata.json"
+REPORTS = ROOT / "reports"
 OUT = ROOT / "viewer" / "static" / "data" / "dataset.json"
 SCHEMA = ROOT / "schema" / "dataset.schema.json"
 
@@ -44,12 +46,43 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--out", type=Path, default=OUT)
     sub.add_parser("schema", help="write the JSON Schema of the dataset contract")
     sub.add_parser("build", help="validate + schema + export")
+    sub.add_parser("wd-check", help="cross-check curated dates against Wikidata")
+    wi = sub.add_parser("wd-import", help="import candidate events from Wikidata for review")
+    wi.add_argument("--min-sitelinks", type=int, default=3,
+                    help="skip items with fewer language Wikipedias (default 3)")
+    wi.add_argument("--located-only", action="store_true",
+                    help="skip the per-polity participant queries")
     args = ap.parse_args(argv)
 
     if args.cmd == "validate":
         return 0 if _validate(args.quiet_warnings) else 1
     if args.cmd == "enrich":
         enrich(load(DATA), CACHE, refresh=args.refresh)
+        return 0
+    if args.cmd == "wd-check":
+        from . import crosscheck, wikidata
+
+        wd = wikidata.load_cache(WD_CACHE)
+        rep = crosscheck.check(load(DATA), load_cache(CACHE), wd, WD_CACHE)
+        REPORTS.mkdir(exist_ok=True)
+        out = REPORTS / "wikidata-crosscheck.md"
+        out.write_text(crosscheck.to_markdown(rep), encoding="utf-8")
+        for k in crosscheck.KINDS:
+            print(f"{k:10} {len(rep.of(k))}")
+        print(f"wrote {out.relative_to(ROOT)}")
+        return 0
+    if args.cmd == "wd-import":
+        from . import wdimport, wikidata
+
+        b = load(DATA)
+        b.records = [r for r in b.records if r.status == "curated"]
+        stats = wdimport.run(
+            b, load_cache(CACHE), wikidata.load_cache(WD_CACHE), WD_CACHE,
+            DATA / "imported" / "wikidata.yaml", DATA / "imported" / "rejected.txt",
+            min_sitelinks=args.min_sitelinks, participants=not args.located_only,
+        )
+        for k, v in sorted(stats.items()):
+            print(f"  {k:34} {v}")
         return 0
     if args.cmd == "schema":
         write_schema(SCHEMA)
@@ -62,7 +95,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "build":
             write_schema(SCHEMA)
         out = getattr(args, "out", OUT)
-        write(build(load(DATA), load_cache(CACHE)), out)
+        from .wikidata import load_cache as load_wd
+
+        write(build(load(DATA), load_cache(CACHE), load_wd(WD_CACHE)), out)
         print(f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
         return 0
     return 2

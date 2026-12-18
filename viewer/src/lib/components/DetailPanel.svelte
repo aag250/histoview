@@ -40,6 +40,7 @@
 				if (reg !== lane.region && visible.has(reg)) continue;
 				for (const r of index.recordsByRegion.get(reg) ?? []) {
 					if (seen.has(r.id) || !r.categories.some((c) => app.categories.has(c))) continue;
+					if (r.status === 'imported' && !app.showImported) continue;
 					seen.add(r.id);
 					if (r.kind === 'span' && r.start.earliest <= t && t <= r.end.latest) spans.push(r);
 					else if (r.kind === 'event' && r.start.earliest - tol <= t && t <= r.end.latest + tol) events.push(r);
@@ -106,6 +107,12 @@
 					{/each}
 				</div>
 				<h2>{rec.title}</h2>
+				{#if rec.status === 'imported'}
+					<p class="imported-note">
+						Imported from Wikidata, not yet reviewed. Dates, place and category come straight from
+						<a href="https://www.wikidata.org/wiki/{rec.qid}" target="_blank" rel="noopener">{rec.qid}</a>.
+					</p>
+				{/if}
 				<p class="when">
 					{#if rec.kind === 'span'}{rec.start.text} – {rec.end.text}{:else}{rec.start.text}{/if}
 				</p>
@@ -373,6 +380,13 @@
 		display: flex;
 		gap: 4px;
 		flex-wrap: wrap;
+	}
+	.imported-note {
+		font-size: 12px;
+		color: var(--muted);
+		border-left: 3px dashed var(--line);
+		padding-left: 8px;
+		margin: 4px 0 8px;
 	}
 	.chip {
 		font-size: 10.5px;

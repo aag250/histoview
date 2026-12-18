@@ -52,6 +52,8 @@
 		sel.value = '';
 	}
 
+	const importedCount = $derived(index.ds.records.filter((r) => r.status === 'imported').length);
+
 	// ---------- search (FR-V17) ----------
 	let query = $state('');
 	let active = $state(0);
@@ -70,6 +72,7 @@
 			return i < 0 ? -1 : i === 0 ? 2 : 1;
 		};
 		for (const r of index.ds.records) {
+			if (r.status === 'imported' && !app.showImported) continue;
 			const s = score(r.title);
 			if (s >= 0) out.push({ sel: { kind: 'record', id: r.id }, label: r.title, detail: r.start.text, _s: s * 100 + r.importance.effective } as Hit & { _s: number });
 		}
@@ -172,7 +175,12 @@
 
 	<label class="detail" title="Also show control rows derived by overlaying Cliopatria polygons on the regions (FR-P10)">
 		<input type="checkbox" bind:checked={app.showDerived} />
-		Cliopatria overlay
+		Cliopatria
+	</label>
+
+	<label class="detail" title="Also show events imported from Wikidata that have not been reviewed yet">
+		<input type="checkbox" bind:checked={app.showImported} />
+		Wikidata{#if importedCount}&nbsp;<small>({importedCount})</small>{/if}
 	</label>
 	{/if}
 
@@ -278,7 +286,7 @@
 		position: relative;
 	}
 	.search input {
-		width: 160px;
+		width: 130px;
 	}
 	select {
 		max-width: 150px;

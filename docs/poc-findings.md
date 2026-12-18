@@ -234,6 +234,90 @@ coloured from the source polity to the target polity.
   Central Europe group still has crossings. The view has no level of detail,
   which is fine at 44 polities but not at thousands.
 
+## Wikidata cross-check and import
+
+### Cross-check (`histoview wd-check`, report in `reports/wikidata-crosscheck.md`)
+
+Each curated record and polity is matched to Wikidata through the Wikipedia
+article it cites (273 items). Its dates are compared with point in time,
+start/end time, or inception/dissolution, as appropriate.
+
+- **139 agree, 22 where Wikidata is more precise** (e.g. we have "1558" for
+  the start of the Livonian War; Wikidata has 7 January 1558).
+- **Real errors in the curated data, now fixed:** the Old Style calendar.
+  Britain and Russia used the Julian calendar after 1582, but the Acts of
+  Union (1 May 1707), the Commonwealth of England and the Restoration
+  (1649, 1660), the East India Company charter (1600) and the Treaty of
+  Nerchinsk (1689) were entered as Gregorian. That's 20 dates across
+  records, polities, control rows and transitions, now marked `OS`.
+- **19 mismatches of two years or more, none of them errors.** They are
+  differences of convention:
+  - the Habsburg Monarchy ending in 1804 or in 1918
+  - the Crown of Aragon dating from 1137 or 1162
+  - the Spanish Monarchy dating from 1479 or 1516
+  - Wikidata items that cover a narrower period than our polity, such as
+    "Kingdom of Poland (1385–1569)"
+
+  One looks like a Wikidata error: "Siege of La Paz" carries an 1847 date.
+- **74 items can't be compared** because the cited article is about a
+  person, a place or a broader topic. Examples: *Versailles* for "court
+  moves to Versailles", *Watt steam engine* for the 1769 patent, *Voyages
+  of Christopher Columbus* for the first voyage. These are the same
+  records whose computed importance is skewed (see Other findings). Both
+  problems point to an explicit "about" link per record.
+- **Wikidata's calendar tags before 1582 are unreliable.** In all 14
+  pre-1582 day-date differences, Wikidata's numerals were identical to ours
+  (the Julian dates the sources give), but tagged Gregorian, so taken at
+  face value they shift by 8–10 days. The importer therefore reads pre-1582
+  day numerals as Julian whatever the tag. After 1582 the tag is used. Six
+  English dates are tagged Gregorian with Julian numerals there as well, so
+  the reform year is not a perfect cut-off.
+
+### Import (`histoview wd-import`, output in `data/imported/wikidata.yaml`)
+
+- **Which classes:** the importer queries the event classes that dated
+  1300–1800 items actually use. These are mostly battle, siege and naval
+  battle, then earthquake, conclave, massacre, treaty, city fire,
+  rebellion and about 50 others. Guessing class IDs failed: 3 of the
+  first 10 guesses were wrong (one was a person, one a film festival).
+- **Placing events:** by the coordinates of the item, its location (P276)
+  or its place of signing (P1071), matched against the leaf-region
+  polygons. Points within ~60 km of a country, such as sea battles, go to
+  the nearest one.
+- **Result:** 1,623 candidate events at ≥3 language Wikipedias.
+  - 62 were skipped because they are already curated, and 3,701 because
+    they lie outside our regions.
+  - By region: France 663, UK 290, Spain 248, Poland 188, Belarus 55,
+    China 59, Portugal 43, Lithuania 38, Chile 20, Peru 13, Ecuador 5,
+    Bolivia 1.
+  - By category: 83% war, 13% political, 2% disaster, 1% religious.
+  - The coverage bias is stark. Wikidata's located events are
+    overwhelmingly European battles. China and the Andes get very little,
+    and cultural, scientific and economic events (which have no
+    coordinates) are absent. Imports can thicken the war and politics
+    layer but cannot replace curation elsewhere.
+- **Imports are marked `status: imported`** and appear only with the
+  "Wikidata" toggle (URL `w=1`), drawn as hollow, dashed markers with
+  italic labels.
+  - Wikidata's "part of" (P361) links them to curated parents
+    automatically (e.g. Battle of Patay → Hundred Years' War).
+  - Computed importance from sitelinks keeps most of them out of the wide
+    zoom levels. At the full 500-year view, only well-known battles show.
+- **Review workflow:** to accept a record, move its line into
+  `data/records/`. To reject one, add its QID to
+  `data/imported/rejected.txt`. The file is regenerated on each run.
+- **Not yet run: placing events without coordinates by participant**
+  (wars and treaties with our polities as country or participant). The
+  query service's front end returns HTTP 429 to our GET queries while
+  the entity API works. The likely cause is Wikimedia's User-Agent policy,
+  which expects contact details (a URL or email) from automated clients.
+  To fix: set a User-Agent with a contact URL or email, then run
+  `histoview wd-import` without `--located-only`. Query results are cached
+  for a week in `data/cache/sparql/`.
+- **Size:** with imports, `dataset.json` is 1.9 MB (288 KB gzipped). That
+  is still fine for one file, but it is the first sign of the tiling need
+  (T1–T5).
+
 ## Decisions taken for the POC (to confirm or revisit)
 
 | Item | POC choice |

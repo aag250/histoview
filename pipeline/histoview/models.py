@@ -203,6 +203,10 @@ class RecordIn(_In):
     part_of: str | None = None
     caused_by: list[str] = []
     related: list[str] = []
+    # imported records (data/imported/): not yet reviewed by a curator
+    status: Literal["curated", "imported"] = "curated"
+    qid: str | None = None
+    placed: Literal["located", "participant"] | None = None
 
     @model_validator(mode="after")
     def _event_or_span(self) -> RecordIn:
@@ -367,6 +371,9 @@ class HistoryRecord(_Out):
     sources: list[str]
     location: tuple[float, float] | None = None
     relations: list[RecordRelation]
+    status: Literal["curated", "imported"] = Field(
+        "curated", description="imported = from Wikidata, not yet reviewed")
+    qid: str | None = None
 
 
 class Dataset(_Out):

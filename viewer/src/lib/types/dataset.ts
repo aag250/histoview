@@ -111,6 +111,11 @@ export interface HistoryRecord {
   sources: string[];
   location?: [number, number] | null;
   relations: RecordRelation[];
+  /**
+   * imported = from Wikidata, not yet reviewed
+   */
+  status?: "curated" | "imported";
+  qid?: string | null;
 }
 export interface RecordRelation {
   type: RecordLink;

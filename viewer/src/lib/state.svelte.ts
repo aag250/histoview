@@ -62,6 +62,7 @@ export class AppState {
 	detail = $state(0); // level-of-detail offset; positive shows more
 	showDerived = $state(false); // control rows computed from geometry (FR-P10)
 	view = $state<'lanes' | 'lineage'>('lanes'); // FR-V19
+	showImported = $state(false); // unreviewed records imported from Wikidata
 	cursor = $state<number | null>(null);
 	pinned = $state(false);
 	selected = $state<Selection | null>(null);
@@ -168,6 +169,7 @@ export class AppState {
 		if (this.detail) p.set('d', String(this.detail));
 		if (this.showDerived) p.set('g', '1');
 		if (this.view === 'lineage') p.set('v', 'lineage');
+		if (this.showImported) p.set('w', '1');
 		if (this.selected) p.set('s', `${this.selected.kind}:${this.selected.id}`);
 		return p.toString().replace(/%2C/g, ',').replace(/%3A/g, ':');
 	}
@@ -187,6 +189,7 @@ export class AppState {
 		this.detail = Number(p.get('d') ?? 0) || 0;
 		this.showDerived = p.get('g') === '1';
 		this.view = p.get('v') === 'lineage' ? 'lineage' : 'lanes';
+		this.showImported = p.get('w') === '1';
 		const s = p.get('s');
 		if (s && s.includes(':')) {
 			const [kind, id] = s.split(':', 2);

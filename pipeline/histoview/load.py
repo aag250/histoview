@@ -80,6 +80,9 @@ def load(data_dir: Path) -> Bundle:
     b.continuity = _load_list(data_dir / "continuity.yaml", ContinuityIn, b)
     for path in sorted((data_dir / "records").glob("*.yaml")):
         b.records.extend(_load_list(path, RecordIn, b))
+    # candidate records imported from Wikidata, pending review
+    for path in sorted((data_dir / "imported").glob("*.yaml")):
+        b.records.extend(_load_list(path, RecordIn, b))
     for path in sorted((data_dir / "derived").glob("*.yaml")):
         _load_derived(path, b)
     return b

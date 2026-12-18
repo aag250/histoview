@@ -87,6 +87,7 @@ export interface LayoutInput {
 	categories: Set<string>;
 	detail: number;
 	showDerived: boolean;
+	showImported: boolean;
 	domain: [number, number];
 	width: number;
 	scale: Scale;
@@ -160,8 +161,10 @@ export function recordVisible(
 	summary: boolean,
 	expanded: boolean,
 	threshold: number,
-	categories: Set<string>
+	categories: Set<string>,
+	showImported = true
 ): boolean {
+	if (r.status === 'imported' && !showImported) return false;
 	if (!r.categories.some((c) => categories.has(c))) return false; // FR-D20
 	// An expanded parent shows only its own records; its children have lanes.
 	if (summary && expanded && !own) return false;
@@ -214,7 +217,8 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 		// records
 		const records: RecordItem[] = [];
 		for (const { record: r, own } of laneRecords(index, v.region)) {
-			if (!recordVisible(r, own, summary, inp.expanded.has(v.region), threshold, inp.categories)) continue;
+			if (!recordVisible(r, own, summary, inp.expanded.has(v.region), threshold, inp.categories, inp.showImported))
+				continue;
 			const x0 = scale(r.start.earliest);
 			const x1 = scale(r.end.latest);
 			const lw = labelWidth(r.title);

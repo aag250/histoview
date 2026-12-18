@@ -304,6 +304,26 @@
             "$ref": "#/$defs/RecordRelation"
           },
           "type": "array"
+        },
+        "status": {
+          "default": "curated",
+          "description": "imported = from Wikidata, not yet reviewed",
+          "enum": [
+            "curated",
+            "imported"
+          ],
+          "type": "string"
+        },
+        "qid": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [

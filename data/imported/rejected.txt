@@ -1,0 +1,1 @@
+# Wikidata items never to import, one QID per line (comments after #).

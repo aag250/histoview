@@ -272,6 +272,7 @@
 						{@const hov = app.hovered?.kind === 'record' && app.hovered.id === r.id}
 						<g
 							class="record"
+							class:imported={r.status === 'imported'}
 							class:sel
 							class:hov
 							data-item
@@ -283,7 +284,7 @@
 							onpointerenter={() => (app.hovered = { kind: 'record', id: r.id })}
 							onpointerleave={() => (app.hovered = null)}
 						>
-							<title>{r.title}
+							<title>{r.status === 'imported' ? '[Wikidata import, unreviewed] ' : ''}{r.title}
 {r.kind === 'span' ? `${r.start.text} – ${r.end.text}` : r.start.text}</title>
 							{#if r.kind === 'span'}
 								{#each [['fade-in', it.x0, it.core0], ['', it.core0, it.core1], ['fade-out', it.core1, it.x1]] as [mask, a, z]}
@@ -307,6 +308,7 @@
 								<path
 									d="M{cx} {y} L{cx + 6} {y + h / 2} L{cx} {y + h} L{cx - 6} {y + h / 2} Z"
 									fill={it.color}
+									style:color={it.color}
 									class="diamond"
 								/>
 								<text class="rec-label" x={Math.max(it.x1, cx + 6) + 3} y={y + h - 4}>{r.title}</text>
@@ -511,6 +513,20 @@
 	.diamond {
 		stroke: var(--bg);
 		stroke-width: 1;
+	}
+	/* unreviewed imports: hollow markers, washed-out spans, muted labels */
+	.record.imported .diamond {
+		fill-opacity: 0.15;
+		stroke: currentColor;
+		stroke-width: 1.3;
+		stroke-dasharray: 2 1.5;
+	}
+	.record.imported > rect {
+		opacity: 0.45;
+	}
+	.record.imported .rec-label {
+		font-style: italic;
+		opacity: 0.8;
 	}
 	.record.sel .diamond,
 	.record.hov .diamond {

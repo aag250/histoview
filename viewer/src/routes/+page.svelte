@@ -39,6 +39,7 @@
 					categories: new Set(app.categories),
 					detail: app.detail,
 					showDerived: app.showDerived,
+					showImported: app.showImported,
 					domain: app.domain,
 					width,
 					scale

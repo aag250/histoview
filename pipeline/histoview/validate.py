@@ -10,7 +10,7 @@ from typing import Literal
 from . import dates
 from .load import Bundle
 from .models import Relation, Role
-from .sources import is_wikipedia
+from .sources import is_wikidata, is_wikipedia
 
 YEAR = 366
 SHARE_TOLERANCE = 0.05
@@ -72,7 +72,7 @@ def validate(b: Bundle) -> list[Issue]:
         if not refs:
             err(obj, "no source (FR-D11: at least one source is required)")
         for r in refs:
-            if not is_wikipedia(r) and r not in sources:
+            if not is_wikipedia(r) and not is_wikidata(r) and r not in sources:
                 err(obj, f"unknown source {r!r}")
 
     # regions: parents exist, no cycles
