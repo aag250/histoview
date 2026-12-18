@@ -206,17 +206,25 @@ coloured from the source polity to the target polity.
   transitions in the POC produce sensible flows this way, including the three
   partitions. None needed curated flows. Explicit flows will matter once
   shares are known (e.g. Lithuania → Russia 1795 was most of the territory).
-- **Styling:** a full flow (the source ends) is a solid 4 px curve. A partial
+- **Styling:** a full flow (the source ends) is a curve as wide as the
+  strands. The source strand is cut back where the curve leaves and the
+  target strand starts where it arrives, so a merge reads as one line
+  bending into another. Curves are drawn above the strands with a
+  background-coloured casing, so they read as bridges where they pass over
+  unrelated strands. A partial
   flow (a cession; the source continues) is thinner and dashed. Continuity
   links without a matching flow are grey dotted lines. `member_of` is a
   vertical dotted tie in the parent's colour. Transitions with no flows
   (personal unions such as Krewo and Lublin's predecessors) are a grey dashed
   tie. Each transition has a clickable junction bar.
 - **Layout:** polities are grouped under the top-level lane where most of
-  their controlled territory lies. A successor that starts when its
+  their controlled territory lies. Rows are ordered to minimise the number
+  of live strands each curve crosses (a barycentre start, then moving
+  single rows while the cost falls). The first version used barycentre
+  ordering alone, drew curves under the strands and capped them at
+  ~60 px. Merges were drawn but couldn't be seen. A successor that starts when its
   predecessor ends continues on the same row (Cusco → Inca Empire,
-  Later Jin → Qing, Muscovy → Tsardom → Russian Empire). Rows are ordered by
-  barycentre sweeps to keep connected strands close together.
+  Later Jin → Qing, Muscovy → Tsardom → Russian Empire).
 - **Focus:** hovering or selecting a polity highlights its whole ancestry and
   descent along flows and continuity links. Selecting a transition highlights
   its participants.

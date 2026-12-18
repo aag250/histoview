@@ -203,31 +203,94 @@ export function buildLineage(index: Index, lanes: LaneSpec[]): LineageLayout {
 		strands.set(p.id, s);
 	}
 
-	// --- order rows within groups (barycenter sweeps) ---
+	// --- order rows within groups ---
+	// Cost of an ordering: every link pays for each live strand it has to cross
+	// on its way from source row to target row (the main visual confusion), plus
+	// a little for plain distance. Start from a barycenter ordering, then improve
+	// by moving single rows while the cost goes down.
 	const nRows = rowEnd.length;
-	const neighbors: { other: number; w: number }[][] = Array.from({ length: nRows }, () => []);
+	const aliveAt = (r: number, t: number) => rowStrands[r].some((x) => x.start <= t && t <= x.end);
+	interface Edge {
+		a: number;
+		b: number;
+		t: number;
+		w: number;
+	}
+	const edges: Edge[] = [];
 	for (const l of links) {
 		const a = strands.get(l.source)?.row;
 		const b = strands.get(l.target)?.row;
-		if (a === undefined || b === undefined || a === b) continue;
-		const w = l.kind === 'member' ? 3 : l.kind === 'bond' ? 0.5 : 1;
-		neighbors[a].push({ other: b, w });
-		neighbors[b].push({ other: a, w });
+		if (a === undefined || b === undefined || a === b || rowGroup[a] !== rowGroup[b]) continue;
+		const w =
+			l.kind === 'flow' ? (l.flow!.partial ? 1.5 : 4) : l.kind === 'continuity' ? 2 : l.kind === 'member' ? 1.5 : 0.7;
+		edges.push({ a, b, t: l.at, w });
 	}
 	const firstStart = (r: number) => rowStrands[r][0].start;
 	let order = [...Array(nRows).keys()].sort(
 		(a, b) => rowGroup[a] - rowGroup[b] || firstStart(a) - firstStart(b)
 	);
-	for (let iter = 0; iter < 12; iter++) {
-		const pos = new Map(order.map((r, i) => [r, i]));
-		const key = new Map<number, number>();
-		for (const r of order) {
-			const ns = neighbors[r].filter((n) => rowGroup[n.other] === rowGroup[r]);
-			const wsum = ns.reduce((s, n) => s + n.w, 0);
-			const bary = wsum ? ns.reduce((s, n) => s + n.w * pos.get(n.other)!, 0) / wsum : pos.get(r)!;
-			key.set(r, 0.5 * pos.get(r)! + 0.5 * bary);
+
+	const cost = (ord: number[]) => {
+		const pos = new Array<number>(nRows);
+		ord.forEach((r, i) => (pos[r] = i));
+		let c = 0;
+		for (const e of edges) {
+			const lo = Math.min(pos[e.a], pos[e.b]);
+			const hi = Math.max(pos[e.a], pos[e.b]);
+			let crossed = 0;
+			for (let i = lo + 1; i < hi; i++) if (aliveAt(ord[i], e.t)) crossed++;
+			c += e.w * (crossed + 0.15 * (hi - lo));
 		}
-		order = [...order].sort((a, b) => rowGroup[a] - rowGroup[b] || key.get(a)! - key.get(b)!);
+		return c;
+	};
+
+	// barycenter warm start
+	for (let iter = 0; iter < 8; iter++) {
+		const pos = new Map(order.map((r, i) => [r, i]));
+		const sum = new Map<number, [number, number]>();
+		for (const e of edges) {
+			for (const [x, y] of [
+				[e.a, e.b],
+				[e.b, e.a]
+			]) {
+				const v = sum.get(x) ?? [0, 0];
+				sum.set(x, [v[0] + e.w * pos.get(y)!, v[1] + e.w]);
+			}
+		}
+		const key = (r: number) => {
+			const v = sum.get(r);
+			return v ? 0.5 * pos.get(r)! + (0.5 * v[0]) / v[1] : pos.get(r)!;
+		};
+		order = [...order].sort((a, b) => rowGroup[a] - rowGroup[b] || key(a) - key(b));
+	}
+
+	// local search: move one row to its best position within its group
+	let best = cost(order);
+	for (let pass = 0; pass < 6; pass++) {
+		let improved = false;
+		for (const r of [...order]) {
+			const without = order.filter((x) => x !== r);
+			let bestOrd: number[] | null = null;
+			for (let i = 0; i <= without.length; i++) {
+				// stay inside the group block
+				const prev = without[i - 1];
+				const next = without[i];
+				const okPrev = prev === undefined || rowGroup[prev] <= rowGroup[r];
+				const okNext = next === undefined || rowGroup[next] >= rowGroup[r];
+				if (!okPrev || !okNext) continue;
+				const cand = [...without.slice(0, i), r, ...without.slice(i)];
+				const c = cost(cand);
+				if (c < best - 1e-9) {
+					best = c;
+					bestOrd = cand;
+				}
+			}
+			if (bestOrd) {
+				order = bestOrd;
+				improved = true;
+			}
+		}
+		if (!improved) break;
 	}
 
 	// --- vertical positions ---

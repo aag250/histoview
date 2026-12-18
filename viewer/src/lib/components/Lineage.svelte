@@ -101,12 +101,18 @@
 		link: LineageLink;
 		d: string;
 		x: number;
+		x0: number;
+		x1: number;
 		y0: number;
 		y1: number;
 		c0: string;
 		c1: string;
 		gid: string;
 	}
+
+	/** Half-width of a flow curve: wide enough to read as a bend, not a tick. */
+	const halfSpan = (rows: number) => Math.min(90, 22 + rows * 14);
+	const NEAR = 366 * 2;
 
 	const linkGeoms = $derived.by(() => {
 		const out: LinkGeom[] = [];
@@ -118,19 +124,46 @@
 			if (x < -200 || x > width + 200) return;
 			const y0 = yOf(l.source);
 			const y1 = yOf(l.target);
-			const dx = Math.min(60, Math.max(10, Math.abs(y1 - y0) * 0.4));
 			let d: string;
+			let x0 = x;
+			let x1 = x;
 			if (l.kind === 'member' || l.kind === 'bond') {
 				d = `M${x},${y0}L${x},${y1}`;
-			} else if (y0 === y1) {
-				d = `M${x - dx},${y0}L${x + dx},${y1}`;
 			} else {
-				// leave the source just before the transition, join the target just after
-				d = `M${x - dx},${y0}C${x},${y0} ${x},${y1} ${x + dx},${y1}`;
+				const h = halfSpan(Math.abs(layout.strands.get(l.source)!.row - layout.strands.get(l.target)!.row));
+				x0 = x - h;
+				x1 = x + h;
+				d =
+					y0 === y1
+						? `M${x0},${y0}L${x1},${y1}`
+						: `M${x0},${y0}C${x},${y0} ${x},${y1} ${x1},${y1}`;
 			}
-			out.push({ link: l, d, x, y0, y1, c0: a.polity.color, c1: b.polity.color, gid: `lg${i}` });
+			out.push({ link: l, d, x, x0, x1, y0, y1, c0: a.polity.color, c1: b.polity.color, gid: `lg${i}` });
 		});
 		return out;
+	});
+
+	/**
+	 * Where strands are cut back so flows read as one continuous line: a polity
+	 * that ends at a full flow stops where its curve leaves; a polity that
+	 * starts at a flow begins where the curve arrives.
+	 */
+	const trims = $derived.by(() => {
+		const endAt = new Map<string, number>();
+		const startAt = new Map<string, number>();
+		for (const g of linkGeoms) {
+			const l = g.link;
+			if (l.kind !== 'flow' && l.kind !== 'continuity') continue;
+			const a = layout.strands.get(l.source)!;
+			const b = layout.strands.get(l.target)!;
+			if (l.kind === 'flow' && !l.flow!.partial && Math.abs(a.end - l.at) < NEAR) {
+				endAt.set(l.source, Math.min(endAt.get(l.source) ?? Infinity, g.x0));
+			}
+			if (Math.abs(b.start - l.at) < NEAR) {
+				startAt.set(l.target, Math.max(startAt.get(l.target) ?? -Infinity, g.x1));
+			}
+		}
+		return { endAt, startAt };
 	});
 
 	/** Transition junctions: one clickable marker per transition, at its centre. */
@@ -161,11 +194,11 @@
 	const strandGeoms = $derived.by(() => {
 		const out: StrandGeom[] = [];
 		for (const s of layout.strands.values()) {
-			const x0 = xc(s.start);
-			const x1 = xc(s.end);
+			const x0 = trims.startAt.get(s.polity.id) ?? xc(s.start);
+			const x1 = trims.endAt.get(s.polity.id) ?? xc(s.end);
 			if (x1 < 0 || x0 > width) continue;
-			const c0 = Math.min(xc(s.startCore), x1);
-			const c1 = Math.max(xc(s.endCore), c0);
+			const c0 = Math.min(Math.max(xc(s.startCore), x0), x1);
+			const c1 = Math.max(Math.min(xc(s.endCore), x1), c0);
 			const lx = Math.max(x0, 0) + 4;
 			const room = Math.min(x1, width) - lx - 4;
 			const n = Math.floor(room / 6.3);
@@ -234,7 +267,7 @@
 			<defs>
 				{#each linkGeoms as g (g.gid)}
 					{#if g.link.kind === 'flow'}
-						<linearGradient id={g.gid} gradientUnits="userSpaceOnUse" x1={g.x - 20} x2={g.x + 20} y1="0" y2="0">
+						<linearGradient id={g.gid} gradientUnits="userSpaceOnUse" x1={g.x0} x2={g.x1} y1="0" y2="0">
 							<stop offset="0" stop-color={g.c0} />
 							<stop offset="1" stop-color={g.c1} />
 						</linearGradient>
@@ -260,18 +293,24 @@
 					<line class="grid-line" class:major={t.major} x1={scale(t.jdn)} x2={scale(t.jdn)} y1="0" y2={layout.height} />
 				{/each}
 
-				<!-- links under strands -->
-				{#each linkGeoms as g (g.gid)}
-					{@const l = g.link}
-					<path
-						class="link {l.kind}"
-						class:dim={dimLink(l)}
-						class:partial={l.flow?.partial}
-						d={g.d}
-						stroke={l.kind === 'flow' ? `url(#${g.gid})` : l.kind === 'member' ? g.c1 : undefined}
+				<!-- transition junctions -->
+				{#each junctions as j (j.id)}
+					<g
+						class="junction"
+						class:dim={dimJunction(j.id)}
+						class:selected={isSel(app.selected, 'transition', j.id)}
+						data-item
+						role="button"
+						tabindex="0"
+						aria-label={j.title}
+						onclick={() => select('transition', j.id)}
+						onkeydown={(e) => itemKey(e, 'transition', j.id)}
+						onpointerenter={() => (app.hovered = { kind: 'transition', id: j.id })}
+						onpointerleave={() => (app.hovered = null)}
 					>
-						<title>{linkTitle(l)}</title>
-					</path>
+						<title>{j.title}</title>
+						<rect class="jbar" x={j.x - 2.5} y={j.y0 - 5} width="5" height={j.y1 - j.y0 + 10} rx="2.5" />
+					</g>
 				{/each}
 
 				<!-- strands -->
@@ -301,30 +340,31 @@
 							stroke="url(#sg-{id})"
 							stroke-width={STROKE}
 						/>
-						{#if g.label}
-							<text x={g.lx} y={g.y - 6} class="slabel">{g.label}</text>
-						{/if}
 					</g>
 				{/each}
 
-				<!-- transition junctions -->
-				{#each junctions as j (j.id)}
-					<g
-						class="junction"
-						class:dim={dimJunction(j.id)}
-						class:selected={isSel(app.selected, 'transition', j.id)}
-						data-item
-						role="button"
-						tabindex="0"
-						aria-label={j.title}
-						onclick={() => select('transition', j.id)}
-						onkeydown={(e) => itemKey(e, 'transition', j.id)}
-						onpointerenter={() => (app.hovered = { kind: 'transition', id: j.id })}
-						onpointerleave={() => (app.hovered = null)}
+				<!-- links over strands, with a casing so they read as bridges over unrelated strands -->
+				{#each linkGeoms as g (g.gid)}
+					{@const l = g.link}
+					{#if l.kind === 'flow'}
+						<path class="casing" class:dim={dimLink(l)} d={g.d} stroke-width={l.flow?.partial ? 6 : 9} />
+					{/if}
+					<path
+						class="link {l.kind}"
+						class:dim={dimLink(l)}
+						class:partial={l.flow?.partial}
+						d={g.d}
+						stroke={l.kind === 'flow' ? `url(#${g.gid})` : l.kind === 'member' ? g.c1 : undefined}
 					>
-						<title>{j.title}</title>
-						<rect class="jbar" x={j.x - 2.5} y={j.y0 - 5} width="5" height={j.y1 - j.y0 + 10} rx="2.5" />
-					</g>
+						<title>{linkTitle(l)}</title>
+					</path>
+				{/each}
+
+				<!-- names on top of everything -->
+				{#each strandGeoms as g (g.s.polity.id)}
+					{#if g.label}
+						<text x={g.lx} y={g.y - 6} class="slabel" class:dim={dim(g.s.polity.id)}>{g.label}</text>
+					{/if}
 				{/each}
 
 				{#if app.cursor !== null}
@@ -410,12 +450,19 @@
 		transition: opacity 0.12s;
 	}
 	.link.flow {
-		stroke-width: 4;
-		stroke-linecap: round;
+		stroke-width: 6;
 	}
 	.link.flow.partial {
-		stroke-width: 2.5;
-		stroke-dasharray: 5 2;
+		stroke-width: 3;
+		stroke-dasharray: 6 3;
+	}
+	.casing {
+		fill: none;
+		stroke: var(--bg);
+		opacity: 0.9;
+	}
+	.casing.dim {
+		opacity: 0;
 	}
 	.link.continuity {
 		stroke: var(--muted);
@@ -433,6 +480,7 @@
 		stroke-dasharray: 4 3;
 	}
 	.link.dim,
+	.slabel.dim,
 	.strand.dim,
 	.junction.dim {
 		opacity: 0.15;
@@ -447,9 +495,8 @@
 		fill: transparent;
 	}
 	.strand .halo {
-		stroke: var(--bg);
-		stroke-width: 9;
-		opacity: 0.8;
+		stroke: transparent;
+		stroke-width: 10;
 	}
 	.strand .body {
 		stroke-linecap: butt;
@@ -477,7 +524,7 @@
 	}
 	.jbar {
 		fill: var(--fg);
-		opacity: 0.18;
+		opacity: 0.07;
 	}
 	.junction:hover .jbar,
 	.junction.selected .jbar,
