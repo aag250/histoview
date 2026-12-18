@@ -52,6 +52,9 @@ uv run python spike/overlay.py   # derived control rows + spike/REPORT.md
 - Sources: `wp:Article_Title` for Wikipedia, or an id from `data/sources.yaml`.
   At least one per record, polity, control row, transition and continuity link.
 - Control `share` is a fraction of the *modern* region's area.
+- Transitions may list `flows` (`{from, to, regions, share}`) to say which
+  polity's territory went to which. When they're left out, flows are inferred
+  from participant roles and regions, for the Lineage view.
 
 ## Data licenses
 

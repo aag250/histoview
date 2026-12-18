@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Index } from '#lib/data.ts';
-	import { formatJdn, ticks as makeTicks } from '#lib/dates.ts';
+	import { ticks as makeTicks } from '#lib/dates.ts';
+	import { createInteraction } from '#lib/interaction.ts';
+	import Axis from './Axis.svelte';
 	import {
 		AXIS_H,
 		BAND_GAP,
@@ -25,7 +27,6 @@
 
 	const LABEL_W = 210;
 	const totalH = $derived(lanes.length ? lanes.at(-1)!.y + lanes.at(-1)!.height : 0);
-	const span = $derived(app.domain[1] - app.domain[0]);
 	const axisTicks = $derived(width > 0 ? makeTicks(app.domain[0], app.domain[1], Math.max(4, width / 110)) : []);
 
 	const relStyle = REL_STYLE;
@@ -59,102 +60,11 @@
 		return it.record.kind === 'event' ? (it.core0 + it.core1) / 2 : (Math.max(it.x0, 0) + Math.min(it.x1, width)) / 2;
 	}
 
-	// ---------- pointer: pan, cursor, click ----------
+	// ---------- pointer, wheel, keyboard ----------
 	let svgEl: SVGSVGElement | undefined = $state();
-	let drag: { x: number; domain: [number, number]; moved: boolean } | null = null;
-
-	function localX(e: PointerEvent | WheelEvent) {
-		const r = svgEl!.getBoundingClientRect();
-		return e.clientX - r.left;
-	}
-
-	function onPointerDown(e: PointerEvent) {
-		if (e.button !== 0) return;
-		drag = { x: e.clientX, domain: [...app.domain] as [number, number], moved: false };
-	}
-
-	function onPointerMove(e: PointerEvent) {
-		if (drag) {
-			const dx = e.clientX - drag.x;
-			if (!drag.moved && Math.abs(dx) > 3) {
-				drag.moved = true;
-				// capture only once dragging, so plain clicks still reach items
-				(e.currentTarget as Element).setPointerCapture(e.pointerId);
-			}
-			if (drag.moved) {
-				const days = (-dx * (drag.domain[1] - drag.domain[0])) / width;
-				app.domain = [drag.domain[0] + days, drag.domain[1] + days];
-			}
-		}
-		if (!app.pinned) app.cursor = invert(localX(e));
-	}
-
-	function onPointerUp(e: PointerEvent) {
-		const wasDrag = drag?.moved;
-		drag = null;
-		if (wasDrag) return;
-		// click on empty space: pin/unpin the cursor
-		const target = e.target as Element;
-		if (target.closest('[data-item]')) return;
-		if (app.pinned) {
-			app.pinned = false;
-			app.cursor = invert(localX(e));
-		} else {
-			app.pinned = true;
-			app.cursor = invert(localX(e));
-		}
-	}
-
-	function onPointerLeave() {
-		if (!app.pinned && !drag) app.cursor = null;
-	}
-
-	function wheel(node: SVGSVGElement) {
-		const handler = (e: WheelEvent) => {
-			if (e.shiftKey) return; // let the page scroll vertically
-			e.preventDefault();
-			const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1;
-			const dx = e.deltaX * unit;
-			const dy = e.deltaY * unit;
-			if (Math.abs(dx) > Math.abs(dy)) {
-				app.pan((dx * span) / width);
-			} else {
-				app.zoom(Math.exp(dy * 0.0016), invert(localX(e)));
-			}
-		};
-		node.addEventListener('wheel', handler, { passive: false });
-		return { destroy: () => node.removeEventListener('wheel', handler) };
-	}
-
-	// ---------- keyboard (NFR6) ----------
-	function onKey(e: KeyboardEvent) {
-		if ((e.target as HTMLElement).closest('input, select, button')) return;
-		const center = (app.domain[0] + app.domain[1]) / 2;
-		const step = e.shiftKey ? 0.5 : 0.12;
-		switch (e.key) {
-			case 'ArrowLeft':
-				app.pan(-span * step);
-				break;
-			case 'ArrowRight':
-				app.pan(span * step);
-				break;
-			case '+':
-			case '=':
-				app.zoom(0.8, app.cursor ?? center);
-				break;
-			case '-':
-			case '_':
-				app.zoom(1.25, app.cursor ?? center);
-				break;
-			case 'Escape':
-				if (app.selected) app.selected = null;
-				else app.pinned = false;
-				break;
-			default:
-				return;
-		}
-		e.preventDefault();
-	}
+	// svelte-ignore state_referenced_locally
+	const ix = createInteraction(app, { width: () => width, invert: (x) => invert(x), svg: () => svgEl });
+	const wheel = ix.wheel;
 
 	/** Dark or light text, whichever reads better on the band color. */
 	function textOn(hex: string): string {
@@ -174,7 +84,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-<div class="timeline" tabindex="0" onkeydown={onKey} role="region" aria-label="Timeline. Arrow keys pan, plus and minus zoom.">
+<div class="timeline" tabindex="0" onkeydown={ix.onKey} role="region" aria-label="Timeline. Arrow keys pan, plus and minus zoom.">
 	<div class="grid" style:grid-template-columns="{LABEL_W}px 1fr">
 		<!-- corner -->
 		<div class="corner sticky" style:height="{AXIS_H}px">
@@ -184,24 +94,7 @@
 		</div>
 
 		<!-- axis -->
-		<div class="axis-wrap sticky" bind:clientWidth={width}>
-			<svg class="axis" width={width} height={AXIS_H} aria-hidden="true">
-				{#each axisTicks as t (t.jdn)}
-					<g transform="translate({scale(t.jdn)},0)">
-						<line y1={t.major ? 16 : 22} y2={AXIS_H} class:major={t.major} />
-						<text x="3" y="13" class:major={t.major}>{t.label}</text>
-					</g>
-				{/each}
-				{#if app.cursor !== null}
-					{@const cx = scale(app.cursor)}
-					<line class="cursor" x1={cx} x2={cx} y1="0" y2={AXIS_H} />
-					<g transform="translate({Math.min(Math.max(cx, 50), width - 50)},{AXIS_H - 2})">
-						<rect x="-48" y="-15" width="96" height="15" rx="3" class="cursor-tag" class:pinned={app.pinned} />
-						<text text-anchor="middle" y="-4" class="cursor-text">{formatJdn(app.cursor, span)}</text>
-					</g>
-				{/if}
-			</svg>
-		</div>
+		<Axis {app} ticks={axisTicks} {scale} bind:width />
 
 		<!-- lane labels -->
 		<div class="labels" style:height="{totalH}px">
@@ -248,10 +141,10 @@
 			width={width}
 			height={totalH}
 			use:wheel
-			onpointerdown={onPointerDown}
-			onpointermove={onPointerMove}
-			onpointerup={onPointerUp}
-			onpointerleave={onPointerLeave}
+			onpointerdown={ix.onPointerDown}
+			onpointermove={ix.onPointerMove}
+			onpointerup={ix.onPointerUp}
+			onpointerleave={ix.onPointerLeave}
 		>
 			<defs>
 				<!-- fuzzy edges (FR-V10): fade from transparent to opaque -->
@@ -451,36 +344,6 @@
 		font-size: 11px;
 		color: var(--muted);
 		border-right: 1px solid var(--line);
-	}
-	.axis-wrap {
-		min-width: 0;
-	}
-	.axis {
-		display: block;
-		user-select: none;
-	}
-	.axis line {
-		stroke: var(--muted);
-		stroke-width: 1;
-	}
-	.axis text {
-		font-size: 11px;
-		fill: var(--muted);
-	}
-	.axis text.major {
-		fill: var(--fg);
-		font-weight: 600;
-	}
-	.cursor-tag {
-		fill: var(--fg);
-	}
-	.cursor-tag.pinned {
-		fill: var(--accent);
-	}
-	.cursor-text {
-		fill: var(--bg);
-		font-size: 11px;
-		font-weight: 600;
 	}
 	.labels {
 		position: relative;

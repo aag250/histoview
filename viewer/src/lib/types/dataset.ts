@@ -135,6 +135,7 @@ export interface Transition {
   date: FuzzyDate;
   title: string;
   participants: Participant[];
+  flows: Flow[];
   /**
    * Regions where the transition is drawn
    */
@@ -148,6 +149,24 @@ export interface Participant {
   side: Side;
   role: Role;
   regions: string[];
+}
+/**
+ * Territory or identity passing from one polity to another at a
+ * transition; the edges of the lineage view (FR-V19).
+ */
+export interface Flow {
+  source: string;
+  target: string;
+  regions: string[];
+  share?: number | null;
+  /**
+   * True if the source continues after the transition
+   */
+  partial: boolean;
+  /**
+   * Inferred from roles and regions, not curated
+   */
+  inferred: boolean;
 }
 export interface Continuity {
   source: string;

@@ -135,6 +135,52 @@
       "title": "Control",
       "type": "object"
     },
+    "Flow": {
+      "additionalProperties": false,
+      "description": "Territory or identity passing from one polity to another at a\ntransition; the edges of the lineage view (FR-V19).",
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "partial": {
+          "description": "True if the source continues after the transition",
+          "type": "boolean"
+        },
+        "inferred": {
+          "description": "Inferred from roles and regions, not curated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "regions",
+        "partial",
+        "inferred"
+      ],
+      "title": "Flow",
+      "type": "object"
+    },
     "FuzzyDate": {
       "additionalProperties": false,
       "properties": {
@@ -677,6 +723,12 @@
           },
           "type": "array"
         },
+        "flows": {
+          "items": {
+            "$ref": "#/$defs/Flow"
+          },
+          "type": "array"
+        },
         "regions": {
           "description": "Regions where the transition is drawn",
           "items": {
@@ -711,6 +763,7 @@
         "date",
         "title",
         "participants",
+        "flows",
         "regions",
         "importance",
         "sources"
@@ -738,7 +791,7 @@
   "description": "Everything the Phase 0 viewer needs, in one file. Phase 1 splits this\ninto an index file (T4) plus tiles (T1-T3).",
   "properties": {
     "contract": {
-      "default": "0.1.0",
+      "default": "0.2.0",
       "type": "string"
     },
     "generated": {

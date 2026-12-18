@@ -17,7 +17,7 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_valida
 
 from . import dates
 
-CONTRACT_VERSION = "0.1.0"
+CONTRACT_VERSION = "0.2.0"
 
 
 # --- enums (shared) ----------------------------------------------------------
@@ -159,12 +159,23 @@ class ParticipantIn(_In):
     regions: list[str] = []
 
 
+class FlowIn(_In):
+    """Explicit territory flow between two participants of a transition.
+    Optional: when a transition has none, flows are inferred (lineage.py)."""
+
+    source: str = Field(alias="from")
+    target: str = Field(alias="to")
+    regions: list[str] = []
+    share: float | None = Field(None, gt=0, le=1)
+
+
 class TransitionIn(_In):
     id: str
     type: TransitionType
     date: DateText
     title: str
     participants: list[ParticipantIn]
+    flows: list[FlowIn] = []
     record: str | None = None
     importance: int | None = Field(None, ge=0, le=100)
     sources: list[str] = []
@@ -304,12 +315,25 @@ class Participant(_Out):
     regions: list[str]
 
 
+class Flow(_Out):
+    """Territory or identity passing from one polity to another at a
+    transition; the edges of the lineage view (FR-V19)."""
+
+    source: str
+    target: str
+    regions: list[str]
+    share: float | None = None
+    partial: bool = Field(description="True if the source continues after the transition")
+    inferred: bool = Field(description="Inferred from roles and regions, not curated")
+
+
 class Transition(_Out):
     id: str
     type: TransitionType
     date: FuzzyDate
     title: str
     participants: list[Participant]
+    flows: list[Flow]
     regions: list[str] = Field(description="Regions where the transition is drawn")
     record: str | None = None
     importance: Importance

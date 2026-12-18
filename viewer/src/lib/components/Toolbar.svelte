@@ -154,6 +154,17 @@
 		{/if}
 	</div>
 
+	<div class="seg" role="group" aria-label="View">
+		<button class:on={app.view === 'lanes'} aria-pressed={app.view === 'lanes'} onclick={() => (app.view = 'lanes')}>Lanes</button>
+		<button
+			class:on={app.view === 'lineage'}
+			aria-pressed={app.view === 'lineage'}
+			title="Polities as strands that fork and merge at transitions (FR-V19)"
+			onclick={() => (app.view = 'lineage')}>Lineage</button
+		>
+	</div>
+
+	{#if app.view === 'lanes'}
 	<label class="detail" title="Level of detail: show more or fewer items than the default for this zoom">
 		Detail
 		<input type="range" min="-30" max="40" step="5" bind:value={app.detail} />
@@ -163,6 +174,7 @@
 		<input type="checkbox" bind:checked={app.showDerived} />
 		Cliopatria overlay
 	</label>
+	{/if}
 
 	<div class="spacer"></div>
 
@@ -223,6 +235,25 @@
 </header>
 
 <style>
+	.seg {
+		display: flex;
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		overflow: hidden;
+	}
+	.seg button {
+		border: none;
+		background: none;
+		color: var(--muted);
+		font: inherit;
+		font-size: 12px;
+		padding: 3px 9px;
+		cursor: pointer;
+	}
+	.seg button.on {
+		background: var(--fg);
+		color: var(--bg);
+	}
 	.toolbar {
 		display: flex;
 		align-items: center;
@@ -247,7 +278,7 @@
 		position: relative;
 	}
 	.search input {
-		width: 200px;
+		width: 160px;
 	}
 	select {
 		max-width: 150px;
@@ -299,7 +330,7 @@
 		border: 1px solid var(--line);
 		background: var(--bg);
 		border-radius: 12px;
-		padding: 2px 8px 2px 6px;
+		padding: 2px 7px 2px 5px;
 		font-size: 12px;
 		cursor: pointer;
 		color: var(--fg);

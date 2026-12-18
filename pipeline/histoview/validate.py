@@ -179,6 +179,11 @@ def validate(b: Bundle) -> list[Issue]:
             err(t, f"unknown record {t.record!r}")
         if not t.participants:
             err(t, "transition has no participants")
+        names = {p.polity for p in t.participants}
+        for f in t.flows:
+            for pid in (f.source, f.target):
+                if pid not in names:
+                    err(t, f"flow refers to {pid!r}, which is not a participant")
         for part in t.participants:
             if part.polity not in polities:
                 err(t, f"unknown participant {part.polity!r}")

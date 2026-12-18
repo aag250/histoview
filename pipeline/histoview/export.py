@@ -9,6 +9,7 @@ import math
 from pathlib import Path
 
 from . import dates
+from .lineage import flows_for
 from .load import Bundle
 from .models import (
     Category,
@@ -227,6 +228,7 @@ def build(b: Bundle, cache: dict[str, dict]) -> Dataset:
                     Participant(polity=p.polity, side=p.side, role=p.role, regions=p.regions)
                     for p in t.participants
                 ],
+                flows=flows_for(t),
                 regions=sorted(set(regs)),
                 record=t.record,
                 importance=importance(t.importance, t.sources),

@@ -190,6 +190,42 @@ Lessons for FR-P8/P10/P13:
 - **Stack notes:** this is SvelteKit 3 / Svelte 5 / Vite 8. `$lib` is gone;
   imports use the `#lib/…` package import map with explicit `.ts` extensions.
 
+## Lineage view (FR-V19, built after the first findings pass)
+
+The "Lineage" toggle in the toolbar (URL `v=lineage`) draws each polity as a
+horizontal strand. At each transition, strands fork and merge with curves
+coloured from the source polity to the target polity.
+
+- **Edges:** transitions gained an optional `flows: [{from, to, regions,
+  share}]` field. When it's missing, flows are inferred
+  (`pipeline/histoview/lineage.py`): each participant that ends or cedes links
+  to each participant that is new or gains, wherever their regions overlap. If
+  nothing ends or cedes, participants on the "out" side that continue are the
+  sources. If nothing is new or gains, participants on the "in" side that
+  continue are the targets (Castile + Aragon → Spain, 1716). All 41
+  transitions in the POC produce sensible flows this way, including the three
+  partitions. None needed curated flows. Explicit flows will matter once
+  shares are known (e.g. Lithuania → Russia 1795 was most of the territory).
+- **Styling:** a full flow (the source ends) is a solid 4 px curve. A partial
+  flow (a cession; the source continues) is thinner and dashed. Continuity
+  links without a matching flow are grey dotted lines. `member_of` is a
+  vertical dotted tie in the parent's colour. Transitions with no flows
+  (personal unions such as Krewo and Lublin's predecessors) are a grey dashed
+  tie. Each transition has a clickable junction bar.
+- **Layout:** polities are grouped under the top-level lane where most of
+  their controlled territory lies. A successor that starts when its
+  predecessor ends continues on the same row (Cusco → Inca Empire,
+  Later Jin → Qing, Muscovy → Tsardom → Russian Empire). Rows are ordered by
+  barycentre sweeps to keep connected strands close together.
+- **Focus:** hovering or selecting a polity highlights its whole ancestry and
+  descent along flows and continuity links. Selecting a transition highlights
+  its participants.
+- **Not done yet:** strand thickness is constant. Weighting it by territory
+  (the sum of control shares over time) would show the Commonwealth shrinking
+  across 1772–95. Crossing minimisation is heuristic, so the late-18th-century
+  Central Europe group still has crossings. The view has no level of detail,
+  which is fine at 44 polities but not at thousands.
+
 ## Decisions taken for the POC (to confirm or revisit)
 
 | Item | POC choice |

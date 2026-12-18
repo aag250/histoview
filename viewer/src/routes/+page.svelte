@@ -6,7 +6,9 @@
 	import { Index, loadDataset } from '#lib/data.ts';
 	import { computeLayout } from '#lib/layout.ts';
 	import { AppState } from '#lib/state.svelte.ts';
+	import { buildLineage } from '#lib/lineage.ts';
 	import Timeline from '#lib/components/Timeline.svelte';
+	import Lineage from '#lib/components/Lineage.svelte';
 	import DetailPanel from '#lib/components/DetailPanel.svelte';
 	import Toolbar from '#lib/components/Toolbar.svelte';
 
@@ -44,6 +46,10 @@
 			: []
 	);
 
+	// Lineage depends only on which lanes are open, not on zoom
+	const laneSpec = $derived(JSON.stringify(lanes.map((l) => ({ region: l.region, name: l.name, isRoot: l.isRoot }))));
+	const lineage = $derived(index && app.view === 'lineage' ? buildLineage(index, JSON.parse(laneSpec)) : null);
+
 	// Keep the URL in step with the view (FR-V18), throttled.
 	let urlTimer: ReturnType<typeof setTimeout> | undefined;
 	$effect(() => {
@@ -65,7 +71,11 @@
 		<Toolbar {index} {app} />
 		<main>
 			<div class="tl">
-				<Timeline {index} {app} {lanes} scale={(j) => scale(j)} invert={(x) => scale.invert(x)} bind:width />
+				{#if lineage}
+					<Lineage {index} {app} layout={lineage} scale={(j) => scale(j)} invert={(x) => scale.invert(x)} bind:width />
+				{:else}
+					<Timeline {index} {app} {lanes} scale={(j) => scale(j)} invert={(x) => scale.invert(x)} bind:width />
+				{/if}
 			</div>
 			<DetailPanel {index} {app} {lanes} />
 		</main>
