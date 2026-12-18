@@ -1,0 +1,417 @@
+# FR-D8 transitions. role: ends | continues | new | gains | cedes; side: in | out.
+# record: optional link to the record that describes the event in the timeline.
+
+- id: t_ming_founding
+  type: conquest
+  date: "1368"
+  title: Ming dynasty expels the Yuan from China proper
+  record: fall_of_dadu
+  participants:
+    - {polity: ming_dynasty, side: in, role: new, regions: [cn]}
+    - {polity: yuan_dynasty, side: out, role: ends, regions: [cn]}
+    - {polity: northern_yuan, side: out, role: new}
+  sources: [wp:Ming_dynasty, wp:Northern_Yuan]
+
+- id: t_krewo
+  type: union
+  date: 1385-08-14
+  title: Union of Krewo (personal union of Poland and Lithuania)
+  record: union_of_krewo
+  participants:
+    - {polity: kingdom_of_poland, side: in, role: continues}
+    - {polity: grand_duchy_of_lithuania, side: in, role: continues}
+  sources: [wp:Union_of_Krewo]
+
+- id: t_salynas
+  type: cession
+  date: 1398-10-12
+  title: Treaty of Salynas cedes Samogitia to the Teutonic Order
+  participants:
+    - {polity: grand_duchy_of_lithuania, side: out, role: cedes, regions: [lt]}
+    - {polity: teutonic_order_state, side: in, role: gains, regions: [lt]}
+  sources: [wp:Treaty_of_Salynas]
+
+- id: t_thorn_1411
+  type: cession
+  date: 1411-02-01
+  title: Peace of Thorn returns Samogitia to Lithuania
+  record: first_peace_of_thorn
+  participants:
+    - {polity: teutonic_order_state, side: out, role: cedes, regions: [lt]}
+    - {polity: grand_duchy_of_lithuania, side: in, role: gains, regions: [lt]}
+  sources: [wp:Peace_of_Thorn_(1411)]
+
+- id: t_hundred_years_end
+  type: conquest
+  date: 1453-10-19
+  title: France takes Gascony; England keeps only Calais
+  record: battle_of_castillon
+  participants:
+    - {polity: kingdom_of_england, side: out, role: cedes, regions: [fr]}
+    - {polity: kingdom_of_france, side: in, role: gains, regions: [fr]}
+  sources: [wp:Hundred_Years'_War]
+
+- id: t_thorn_1466
+  type: cession
+  date: 1466-10-19
+  title: "Second Peace of Thorn: Royal Prussia to Poland, the Order becomes a Polish fief"
+  record: second_peace_of_thorn
+  participants:
+    - {polity: teutonic_order_state, side: out, role: cedes, regions: [pl]}
+    - {polity: kingdom_of_poland, side: in, role: gains, regions: [pl]}
+  sources: [wp:Second_Peace_of_Thorn_(1466)]
+
+- id: t_catholic_monarchs
+  type: union
+  date: 1479-01-20
+  title: Dynastic union of Castile and Aragon
+  record: marriage_catholic_monarchs
+  participants:
+    - {polity: crown_of_castile, side: in, role: continues}
+    - {polity: crown_of_aragon, side: in, role: continues}
+    - {polity: spanish_monarchy, side: in, role: new}
+  sources: [wp:Catholic_Monarchs]
+
+- id: t_granada
+  type: conquest
+  date: 1492-01-02
+  title: Castile conquers the Emirate of Granada
+  record: fall_of_granada
+  participants:
+    - {polity: emirate_of_granada, side: out, role: ends, regions: [es]}
+    - {polity: crown_of_castile, side: in, role: gains, regions: [es]}
+  sources: [wp:Fall_of_Granada]
+
+- id: t_navarre
+  type: conquest
+  date: 1512-07-25
+  title: Castile conquers Upper Navarre
+  participants:
+    - {polity: kingdom_of_navarre, side: out, role: cedes, regions: [es]}
+    - {polity: crown_of_castile, side: in, role: gains, regions: [es]}
+  sources: [wp:Spanish_conquest_of_Iberian_Navarre]
+
+- id: t_prussian_homage
+  type: succession
+  date: 1525-04-10
+  title: Teutonic Prussia becomes the secular Duchy of Prussia, a Polish fief
+  record: prussian_homage
+  participants:
+    - {polity: teutonic_order_state, side: out, role: ends}
+    - {polity: duchy_of_prussia, side: in, role: new, regions: [pl]}
+    - {polity: kingdom_of_poland, side: in, role: continues}
+  sources: [wp:Prussian_Homage]
+
+- id: t_brittany
+  type: annexation
+  date: "1532"
+  title: Union of Brittany and France
+  participants:
+    - {polity: duchy_of_brittany, side: out, role: ends, regions: [fr]}
+    - {polity: kingdom_of_france, side: in, role: gains, regions: [fr]}
+  sources: [wp:Union_of_Brittany_and_France]
+
+- id: t_cajamarca
+  type: conquest
+  date: 1533-11-15
+  title: Spanish conquest of the Inca Empire (capture of Cusco)
+  record: spanish_capture_of_cusco
+  participants:
+    - {polity: inca_empire, side: out, role: ends, regions: [pe, bo, ec, cl]}
+    - {polity: governorate_of_new_castile, side: in, role: gains, regions: [pe]}
+  sources: [wp:Spanish_conquest_of_the_Inca_Empire]
+
+- id: t_vilcabamba
+  type: restoration
+  date: "1537"
+  title: Manco Inca establishes the Neo-Inca State at Vilcabamba
+  participants:
+    - {polity: neo_inca_state, side: in, role: new, regions: [pe]}
+    - {polity: governorate_of_new_castile, side: out, role: cedes, regions: [pe]}
+  sources: [wp:Neo-Inca_State]
+
+- id: t_viceroyalty_peru
+  type: succession
+  date: 1542-11-20
+  title: New Laws create the Viceroyalty of Peru
+  record: new_laws
+  participants:
+    - {polity: governorate_of_new_castile, side: out, role: ends}
+    - {polity: viceroyalty_of_peru, side: in, role: new, regions: [pe, bo, ec]}
+  sources: [wp:Viceroyalty_of_Peru]
+
+- id: t_tsardom
+  type: succession
+  date: 1547-01-16
+  title: Ivan IV crowned Tsar; the Grand Duchy of Moscow becomes the Tsardom of Russia
+  participants:
+    - {polity: grand_duchy_of_moscow, side: out, role: ends}
+    - {polity: tsardom_of_russia, side: in, role: new}
+  sources: [wp:Tsardom_of_Russia]
+
+- id: t_lublin
+  type: union
+  date: 1569-07-01
+  title: Union of Lublin creates the Polish–Lithuanian Commonwealth
+  record: union_of_lublin
+  participants:
+    - {polity: kingdom_of_poland, side: in, role: continues, regions: [pl]}
+    - {polity: grand_duchy_of_lithuania, side: in, role: continues, regions: [lt, by]}
+    - {polity: polish_lithuanian_commonwealth, side: in, role: new, regions: [pl, lt, by]}
+  sources: [wp:Union_of_Lublin]
+
+- id: t_vilcabamba_fall
+  type: conquest
+  date: 1572-09-24
+  title: Spain conquers Vilcabamba and executes Túpac Amaru
+  record: execution_tupac_amaru
+  participants:
+    - {polity: neo_inca_state, side: out, role: ends, regions: [pe]}
+    - {polity: viceroyalty_of_peru, side: in, role: gains, regions: [pe]}
+  sources: [wp:Neo-Inca_State]
+
+- id: t_iberian_union
+  type: union
+  date: "1580"
+  title: Iberian Union (Philip II becomes king of Portugal)
+  record: iberian_union
+  participants:
+    - {polity: kingdom_of_portugal, side: in, role: continues, regions: [pt]}
+    - {polity: spanish_monarchy, side: in, role: continues, regions: [pt]}
+  sources: [wp:Iberian_Union]
+
+- id: t_union_of_crowns
+  type: union
+  date: 1603-03-24 OS
+  title: Union of the Crowns of England and Scotland
+  record: union_of_the_crowns
+  participants:
+    - {polity: kingdom_of_england, side: in, role: continues}
+    - {polity: kingdom_of_scotland, side: in, role: continues}
+  sources: [wp:Union_of_the_Crowns]
+
+- id: t_later_jin
+  type: secession
+  date: "1616"
+  title: Nurhaci proclaims the Later Jin
+  record: nurhaci_later_jin
+  participants:
+    - {polity: later_jin, side: out, role: new, regions: [cn]}
+    - {polity: ming_dynasty, side: out, role: cedes, regions: [cn]}
+  sources: [wp:Later_Jin_(1616–1636)]
+
+- id: t_qing_rename
+  type: succession
+  date: "1636"
+  title: Hong Taiji renames the Later Jin as the Qing
+  record: qing_proclaimed
+  participants:
+    - {polity: later_jin, side: out, role: ends}
+    - {polity: qing_dynasty, side: in, role: new, regions: [cn]}
+  sources: [wp:Qing_dynasty]
+
+- id: t_portuguese_restoration
+  type: secession
+  date: 1640-12-01
+  title: Portugal restores its independence from the Spanish Habsburgs
+  record: portuguese_restoration_war
+  participants:
+    - {polity: kingdom_of_portugal, side: out, role: continues, regions: [pt]}
+    - {polity: spanish_monarchy, side: out, role: cedes, regions: [pt]}
+  sources: [wp:Portuguese_Restoration_War]
+
+- id: t_shun_beijing
+  type: conquest
+  date: 1644-04-25
+  title: Li Zicheng's Shun army takes Beijing; end of the Ming
+  record: fall_of_beijing
+  participants:
+    - {polity: ming_dynasty, side: out, role: ends, regions: [cn]}
+    - {polity: shun_dynasty, side: in, role: gains, regions: [cn]}
+    - {polity: southern_ming, side: in, role: new, regions: [cn]}
+  sources: [wp:Transition_from_Ming_to_Qing]
+
+- id: t_qing_beijing
+  type: conquest
+  date: 1644-06-06
+  title: Qing forces enter Beijing
+  record: battle_of_shanhai_pass
+  participants:
+    - {polity: shun_dynasty, side: out, role: cedes, regions: [cn]}
+    - {polity: qing_dynasty, side: in, role: gains, regions: [cn]}
+  sources: [wp:Transition_from_Ming_to_Qing]
+
+- id: t_interregnum
+  type: succession
+  date: 1649-05-19
+  title: England declared a Commonwealth after the execution of Charles I
+  record: execution_of_charles_i
+  participants:
+    - {polity: kingdom_of_england, side: out, role: continues, regions: [gb]}
+    - {polity: commonwealth_of_england, side: in, role: new, regions: [gb]}
+  sources: [wp:Commonwealth_of_England]
+
+- id: t_restoration_1660
+  type: restoration
+  date: 1660-05-29
+  title: Restoration of the English monarchy
+  participants:
+    - {polity: commonwealth_of_england, side: out, role: ends, regions: [gb]}
+    - {polity: kingdom_of_england, side: in, role: continues, regions: [gb]}
+  sources: [wp:Stuart_Restoration]
+
+- id: t_wehlau
+  type: secession
+  date: 1657-09-19
+  title: Treaty of Wehlau ends Polish suzerainty over Ducal Prussia
+  participants:
+    - {polity: duchy_of_prussia, side: out, role: continues, regions: [pl]}
+    - {polity: kingdom_of_poland, side: out, role: continues}
+  sources: [wp:Treaty_of_Wehlau]
+
+- id: t_southern_ming_end
+  type: conquest
+  date: "1662"
+  title: Qing destroys the last Southern Ming court
+  participants:
+    - {polity: southern_ming, side: out, role: ends, regions: [cn]}
+    - {polity: qing_dynasty, side: in, role: gains, regions: [cn]}
+  sources: [wp:Southern_Ming]
+
+- id: t_prussia_kingdom
+  type: succession
+  date: 1701-01-18
+  title: Frederick I crowned King in Prussia
+  participants:
+    - {polity: duchy_of_prussia, side: out, role: ends}
+    - {polity: kingdom_of_prussia, side: in, role: new, regions: [pl]}
+  sources: [wp:Kingdom_of_Prussia]
+
+- id: t_acts_of_union
+  type: union
+  date: 1707-05-01
+  title: Acts of Union create the Kingdom of Great Britain
+  record: acts_of_union_1707
+  participants:
+    - {polity: kingdom_of_england, side: in, role: ends, regions: [gb]}
+    - {polity: kingdom_of_scotland, side: in, role: ends, regions: [gb]}
+    - {polity: kingdom_of_great_britain, side: in, role: new, regions: [gb]}
+  sources: [wp:Acts_of_Union_1707]
+
+- id: t_nueva_planta
+  type: union
+  date: 1716-01-16
+  title: Nueva Planta decrees merge the Crowns of Castile and Aragon into a unitary Spain
+  record: nueva_planta
+  participants:
+    - {polity: crown_of_castile, side: in, role: ends, regions: [es]}
+    - {polity: crown_of_aragon, side: in, role: ends, regions: [es]}
+    - {polity: spanish_monarchy, side: in, role: continues, regions: [es]}
+  sources: [wp:Nueva_Planta_decrees]
+
+- id: t_tibet_protectorate
+  type: annexation
+  date: "1720"
+  title: Qing expedition to Tibet establishes a protectorate
+  record: chinese_expedition_to_tibet
+  participants:
+    - {polity: ganden_phodrang, side: in, role: continues, regions: [cn]}
+    - {polity: qing_dynasty, side: in, role: gains, regions: [cn]}
+  sources: [wp:Chinese_expedition_to_Tibet_(1720)]
+
+- id: t_russian_empire
+  type: succession
+  date: 1721-11-02
+  title: Peter I proclaims the Russian Empire
+  participants:
+    - {polity: tsardom_of_russia, side: out, role: ends}
+    - {polity: russian_empire, side: in, role: new}
+  sources: [wp:Russian_Empire]
+
+- id: t_quito_new_granada
+  type: cession
+  date: 1739-08-20
+  title: Audiencia of Quito transferred to the re-established Viceroyalty of New Granada
+  participants:
+    - {polity: viceroyalty_of_peru, side: out, role: cedes, regions: [ec]}
+    - {polity: viceroyalty_of_new_granada, side: in, role: gains, regions: [ec]}
+  sources: [wp:Viceroyalty_of_New_Granada]
+
+- id: t_silesia
+  type: cession
+  date: 1742-06-11
+  title: Treaty of Breslau cedes most of Silesia to Prussia
+  participants:
+    - {polity: kingdom_of_bohemia, side: out, role: cedes, regions: [pl]}
+    - {polity: kingdom_of_prussia, side: in, role: gains, regions: [pl]}
+  sources: [wp:Treaty_of_Breslau]
+
+- id: t_dzungar_conquest
+  type: conquest
+  date: "1758"
+  title: Qing conquest of the Dzungar Khanate
+  record: dzungar_genocide
+  participants:
+    - {polity: dzungar_khanate, side: out, role: ends, regions: [cn]}
+    - {polity: qing_dynasty, side: in, role: gains, regions: [cn]}
+  sources: [wp:Dzungar–Qing_Wars]
+
+- id: t_first_partition
+  type: partition
+  date: 1772-08-05
+  title: First Partition of the Polish–Lithuanian Commonwealth
+  record: first_partition
+  participants:
+    - {polity: kingdom_of_poland, side: out, role: cedes, regions: [pl]}
+    - {polity: grand_duchy_of_lithuania, side: out, role: cedes, regions: [by]}
+    - {polity: polish_lithuanian_commonwealth, side: out, role: continues}
+    - {polity: russian_empire, side: in, role: gains, regions: [by]}
+    - {polity: kingdom_of_prussia, side: in, role: gains, regions: [pl]}
+    - {polity: habsburg_monarchy, side: in, role: gains, regions: [pl]}
+  sources: [wp:First_Partition_of_Poland]
+
+- id: t_rio_de_la_plata
+  type: split
+  date: 1776-08-01
+  title: Upper Peru transferred to the new Viceroyalty of the Río de la Plata
+  record: viceroyalty_rio_de_la_plata_created
+  participants:
+    - {polity: viceroyalty_of_peru, side: out, role: cedes, regions: [bo]}
+    - {polity: viceroyalty_of_rio_de_la_plata, side: in, role: new, regions: [bo]}
+  sources: [wp:Viceroyalty_of_the_Río_de_la_Plata]
+
+- id: t_french_republic
+  type: succession
+  date: 1792-09-22
+  title: Abolition of the French monarchy; First Republic proclaimed
+  participants:
+    - {polity: kingdom_of_france, side: out, role: ends, regions: [fr]}
+    - {polity: french_first_republic, side: in, role: new, regions: [fr]}
+  sources: [wp:French_First_Republic]
+
+- id: t_second_partition
+  type: partition
+  date: 1793-01-23
+  title: Second Partition of the Polish–Lithuanian Commonwealth
+  record: second_partition
+  participants:
+    - {polity: kingdom_of_poland, side: out, role: cedes, regions: [pl]}
+    - {polity: grand_duchy_of_lithuania, side: out, role: cedes, regions: [by]}
+    - {polity: polish_lithuanian_commonwealth, side: out, role: continues}
+    - {polity: russian_empire, side: in, role: gains, regions: [by]}
+    - {polity: kingdom_of_prussia, side: in, role: gains, regions: [pl]}
+  sources: [wp:Second_Partition_of_Poland]
+
+- id: t_third_partition
+  type: partition
+  date: 1795-10-24
+  title: "Third Partition: the Commonwealth ceases to exist"
+  record: third_partition
+  participants:
+    - {polity: polish_lithuanian_commonwealth, side: out, role: ends}
+    - {polity: kingdom_of_poland, side: out, role: ends, regions: [pl]}
+    - {polity: grand_duchy_of_lithuania, side: out, role: ends, regions: [lt, by]}
+    - {polity: russian_empire, side: in, role: gains, regions: [lt, by]}
+    - {polity: kingdom_of_prussia, side: in, role: gains, regions: [pl, lt]}
+    - {polity: habsburg_monarchy, side: in, role: gains, regions: [pl]}
+  sources: [wp:Third_Partition_of_Poland]

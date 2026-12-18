@@ -1,0 +1,95 @@
+# Records: Europe-wide and Western Europe (France, Spain, Portugal, UK), 1300-1800.
+# importance: hand-set override (FR-D14), 0-100. First category is primary (FR-D19).
+
+# --- Europe-wide --------------------------------------------------------------
+- {id: black_death, title: "Black Death", start: "1346", end: "1353", regions: [europe], categories: [disaster], importance: 95, sources: [wp:Black_Death]}
+- {id: great_famine_1315, title: "Great Famine of 1315–1317", start: "1315", end: "1317", regions: [western_europe], categories: [disaster, economic], importance: 50, sources: [wp:Great_Famine_of_1315–1317]}
+- {id: renaissance, title: "Renaissance", start: c. 1350, end: c. 1600, regions: [europe], categories: [cultural, science], importance: 90, sources: [wp:Renaissance]}
+- {id: western_schism, title: "Western Schism", start: "1378", end: "1417", regions: [europe], categories: [religious, political], importance: 60, sources: [wp:Western_Schism]}
+- {id: printing_press, title: "Gutenberg's printing press", date: c. 1440, regions: [europe], categories: [science, cultural], importance: 92, location: [49.99, 8.27], sources: [wp:Printing_press]}
+- {id: fall_of_constantinople, title: "Fall of Constantinople", date: 1453-05-29, regions: [europe], categories: [war, political], importance: 88, location: [41.01, 28.98], sources: [wp:Fall_of_Constantinople]}
+- {id: reformation, title: "Protestant Reformation", start: 1517-10-31, end: "1648", regions: [europe], categories: [religious, political], importance: 92, sources: [wp:Reformation]}
+- {id: copernican_revolution, title: "Scientific Revolution", start: "1543", end: "1687", regions: [europe], categories: [science], importance: 80, sources: [wp:Scientific_Revolution]}
+- {id: council_of_trent, title: "Council of Trent", start: 1545-12-13, end: 1563-12-04, regions: [europe], categories: [religious], importance: 62, sources: [wp:Council_of_Trent], related: [reformation]}
+- {id: gregorian_calendar, title: "Gregorian calendar introduced", date: 1582-10-15, regions: [europe], categories: [science, religious], importance: 55, description: "Adopted at once in Spain, Portugal, Poland–Lithuania and France; Britain followed only in 1752.", sources: [wp:Gregorian_calendar]}
+- {id: thirty_years_war, title: "Thirty Years' War", start: "1618", end: "1648", regions: [europe, fr, es], categories: [war, religious], importance: 85, sources: [wp:Thirty_Years'_War]}
+- {id: peace_of_westphalia, title: "Peace of Westphalia", date: 1648-10-24, regions: [europe], categories: [political], importance: 78, sources: [wp:Peace_of_Westphalia], part_of: thirty_years_war}
+- {id: enlightenment, title: "Age of Enlightenment", start: c. 1685, end: c. 1815, regions: [europe], categories: [cultural, science], importance: 85, sources: [wp:Age_of_Enlightenment]}
+- {id: seven_years_war, title: "Seven Years' War", start: "1756", end: "1763", regions: [europe, fr, gb, es], categories: [war], importance: 78, sources: [wp:Seven_Years'_War]}
+
+# --- Hundred Years' War -------------------------------------------------------
+- {id: hundred_years_war, title: "Hundred Years' War", start: 1337-05-24, end: 1453-10-19, regions: [fr, gb], categories: [war, political], importance: 90, sources: [wp:Hundred_Years'_War]}
+- {id: battle_of_crecy, title: "Battle of Crécy", date: 1346-08-26, regions: [fr, gb], categories: [war], importance: 65, location: [50.25, 1.88], part_of: hundred_years_war, sources: [wp:Battle_of_Crécy]}
+- {id: battle_of_poitiers, title: "Battle of Poitiers", date: 1356-09-19, regions: [fr, gb], categories: [war], importance: 55, location: [46.6, 0.35], part_of: hundred_years_war, sources: [wp:Battle_of_Poitiers]}
+- {id: jacquerie, title: "Jacquerie", start: 1358-05-28, end: 1358-06-10, regions: [fr], categories: [war, economic], importance: 38, sources: [wp:Jacquerie]}
+- {id: treaty_of_bretigny, title: "Treaty of Brétigny", date: 1360-05-08, regions: [fr, gb], categories: [political], importance: 45, part_of: hundred_years_war, sources: [wp:Treaty_of_Brétigny]}
+- {id: battle_of_agincourt, title: "Battle of Agincourt", date: 1415-10-25, regions: [fr, gb], categories: [war], importance: 72, location: [50.46, 2.14], part_of: hundred_years_war, sources: [wp:Battle_of_Agincourt]}
+- {id: treaty_of_troyes, title: "Treaty of Troyes", date: 1420-05-21, regions: [fr, gb], categories: [political], importance: 50, part_of: hundred_years_war, sources: [wp:Treaty_of_Troyes]}
+- {id: siege_of_orleans, title: "Siege of Orléans", start: 1428-10-12, end: 1429-05-08, regions: [fr], categories: [war], importance: 62, location: [47.9, 1.9], part_of: hundred_years_war, sources: [wp:Siege_of_Orléans_(1428–1429)]}
+- {id: joan_of_arc, title: "Execution of Joan of Arc", date: 1431-05-30, regions: [fr], categories: [political, religious], importance: 68, location: [49.44, 1.09], part_of: hundred_years_war, sources: [wp:Joan_of_Arc]}
+- {id: battle_of_castillon, title: "Battle of Castillon", date: 1453-07-17, regions: [fr, gb], categories: [war], importance: 52, location: [44.85, -0.03], part_of: hundred_years_war, sources: [wp:Battle_of_Castillon]}
+
+# --- France -------------------------------------------------------------------
+- {id: avignon_papacy, title: "Avignon Papacy", start: "1309", end: "1376", regions: [fr], categories: [religious, political], importance: 62, location: [43.95, 4.81], sources: [wp:Avignon_Papacy]}
+- {id: italian_wars, title: "Italian Wars", start: "1494", end: "1559", regions: [fr, es], categories: [war], importance: 62, sources: [wp:Italian_Wars]}
+- {id: battle_of_pavia, title: "Battle of Pavia", date: 1525-02-24, regions: [fr, es], categories: [war], importance: 50, location: [45.19, 9.15], part_of: italian_wars, sources: [wp:Battle_of_Pavia]}
+- {id: french_wars_of_religion, title: "French Wars of Religion", start: "1562", end: "1598", regions: [fr], categories: [war, religious], importance: 70, sources: [wp:French_Wars_of_Religion]}
+- {id: st_bartholomew, title: "St. Bartholomew's Day massacre", date: 1572-08-24, regions: [fr], categories: [religious, war], importance: 62, location: [48.86, 2.35], part_of: french_wars_of_religion, sources: [wp:St._Bartholomew's_Day_massacre]}
+- {id: edict_of_nantes, title: "Edict of Nantes", date: 1598-04-13, regions: [fr], categories: [religious, political], importance: 65, sources: [wp:Edict_of_Nantes], part_of: french_wars_of_religion}
+- {id: academie_francaise, title: "Académie française founded", date: "1635", regions: [fr], categories: [cultural], importance: 40, sources: [wp:Académie_Française]}
+- {id: louis_xiv, title: "Reign of Louis XIV", start: 1643-05-14, end: 1715-09-01, regions: [fr], categories: [political], importance: 82, sources: [wp:Louis_XIV]}
+- {id: fronde, title: "The Fronde", start: "1648", end: "1653", regions: [fr], categories: [war, political], importance: 45, sources: [wp:Fronde]}
+- {id: versailles, title: "Court moves to Versailles", date: 1682-05-06, regions: [fr], categories: [political, cultural], importance: 58, location: [48.8, 2.12], sources: [wp:Palace_of_Versailles]}
+- {id: edict_of_fontainebleau, title: "Edict of Fontainebleau", date: 1685-10-22, regions: [fr], categories: [religious], importance: 52, sources: [wp:Edict_of_Fontainebleau], related: [edict_of_nantes]}
+- {id: encyclopedie, title: "Encyclopédie published", start: "1751", end: "1772", regions: [fr], categories: [cultural, science], importance: 55, sources: [wp:Encyclopédie], related: [enlightenment]}
+- {id: french_revolution, title: "French Revolution", start: 1789-05-05, end: 1799-11-09, regions: [fr], categories: [political], importance: 96, sources: [wp:French_Revolution]}
+- {id: storming_of_the_bastille, title: "Storming of the Bastille", date: 1789-07-14, regions: [fr], categories: [political, war], importance: 75, location: [48.853, 2.369], part_of: french_revolution, sources: [wp:Storming_of_the_Bastille]}
+- {id: reign_of_terror, title: "Reign of Terror", start: 1793-09-05, end: 1794-07-27, regions: [fr], categories: [political], importance: 65, part_of: french_revolution, sources: [wp:Reign_of_Terror]}
+
+# --- Spain and Portugal -------------------------------------------------------
+- {id: battle_of_aljubarrota, title: "Battle of Aljubarrota", date: 1385-08-14, regions: [pt, es], categories: [war], importance: 50, location: [39.6, -8.92], sources: [wp:Battle_of_Aljubarrota]}
+- {id: conquest_of_ceuta, title: "Portuguese conquest of Ceuta", date: 1415-08-21, regions: [pt], categories: [war, exploration], importance: 50, location: [35.89, -5.32], sources: [wp:Conquest_of_Ceuta]}
+- {id: marriage_catholic_monarchs, title: "Marriage of Ferdinand and Isabella", date: 1469-10-19, regions: [es], categories: [political], importance: 60, location: [41.65, -4.72], sources: [wp:Catholic_Monarchs]}
+- {id: spanish_inquisition, title: "Spanish Inquisition established", date: 1478-11-01, regions: [es], categories: [religious, political], importance: 65, sources: [wp:Spanish_Inquisition]}
+- {id: bartolomeu_dias, title: "Bartolomeu Dias rounds the Cape of Good Hope", date: "1488", regions: [pt], categories: [exploration], importance: 60, sources: [wp:Bartolomeu_Dias]}
+- {id: fall_of_granada, title: "Fall of Granada", date: 1492-01-02, regions: [es], categories: [war, political, religious], importance: 80, location: [37.18, -3.6], sources: [wp:Fall_of_Granada]}
+- {id: alhambra_decree, title: "Alhambra Decree expels the Jews", date: 1492-03-31, regions: [es], categories: [religious], importance: 62, sources: [wp:Alhambra_Decree]}
+- {id: columbus_first_voyage, title: "Columbus's first voyage", start: 1492-08-03, end: 1493-03-15, regions: [es], categories: [exploration], importance: 94, location: [37.22, -6.93], sources: [wp:Voyages_of_Christopher_Columbus]}
+- {id: treaty_of_tordesillas, title: "Treaty of Tordesillas", date: 1494-06-07, regions: [es, pt], categories: [political, exploration], importance: 68, sources: [wp:Treaty_of_Tordesillas]}
+- {id: da_gama_voyage, title: "Vasco da Gama's voyage to India", start: 1497-07-08, end: "1499", regions: [pt], categories: [exploration, economic], importance: 82, sources: [wp:Vasco_da_Gama]}
+- {id: charles_v_spain, title: "Reign of Charles I of Spain (Emperor Charles V)", start: 1516-01-23, end: 1556-01-16, regions: [es], categories: [political], importance: 72, sources: ["wp:Charles_V,_Holy_Roman_Emperor"]}
+- {id: magellan_elcano, title: "Magellan–Elcano circumnavigation", start: 1519-09-20, end: 1522-09-06, regions: [es, pt], categories: [exploration], importance: 85, sources: [wp:Magellan_expedition]}
+- {id: comuneros, title: "Revolt of the Comuneros", start: "1520", end: "1521", regions: [es], categories: [war, political], importance: 40, sources: [wp:Revolt_of_the_Comuneros]}
+- {id: spanish_golden_age, title: "Spanish Golden Age (Siglo de Oro)", start: c. 1492, end: c. 1681, regions: [es], categories: [cultural], importance: 62, sources: [wp:Spanish_Golden_Age]}
+- {id: eighty_years_war, title: "Eighty Years' War", start: "1568", end: "1648", regions: [es, western_europe], categories: [war, religious], importance: 70, sources: [wp:Eighty_Years'_War]}
+- {id: iberian_union, title: "Iberian Union", start: "1580", end: 1640-12-01, regions: [es, pt], categories: [political], importance: 60, sources: [wp:Iberian_Union]}
+- {id: spanish_armada, title: "Spanish Armada", start: 1588-05-28, end: 1588-09, regions: [es, gb], categories: [war], importance: 78, sources: [wp:Spanish_Armada]}
+- {id: don_quixote, title: "Don Quixote, Part One published", date: 1605-01, regions: [es], categories: [cultural], importance: 68, sources: [wp:Don_Quixote], part_of: spanish_golden_age}
+- {id: portuguese_restoration_war, title: "Portuguese Restoration War", start: 1640-12-01, end: 1668-02-13, regions: [pt, es], categories: [war, political], importance: 55, sources: [wp:Portuguese_Restoration_War]}
+- {id: war_of_spanish_succession, title: "War of the Spanish Succession", start: "1701", end: "1714", regions: [es, fr, gb], categories: [war, political], importance: 75, sources: [wp:War_of_the_Spanish_Succession]}
+- {id: treaty_of_utrecht, title: "Peace of Utrecht", start: 1713-04, end: "1715", regions: [es, fr, gb], categories: [political], importance: 60, part_of: war_of_spanish_succession, sources: [wp:Peace_of_Utrecht]}
+- {id: nueva_planta, title: "Nueva Planta decrees", start: "1707", end: 1716-01-16, regions: [es], categories: [political], importance: 50, sources: [wp:Nueva_Planta_decrees], caused_by: [war_of_spanish_succession]}
+- {id: lisbon_earthquake, title: "Great Lisbon earthquake", date: 1755-11-01, regions: [pt], categories: [disaster], importance: 72, location: [38.72, -9.14], sources: [wp:1755_Lisbon_earthquake]}
+
+# --- United Kingdom -----------------------------------------------------------
+- {id: bannockburn, title: "Battle of Bannockburn", date: 1314-06-24, regions: [gb], categories: [war], importance: 55, location: [56.09, -3.92], sources: [wp:Battle_of_Bannockburn]}
+- {id: peasants_revolt, title: "Peasants' Revolt", start: 1381-05-30, end: "1381-11", regions: [gb], categories: [war, economic], importance: 52, sources: [wp:Peasants'_Revolt]}
+- {id: canterbury_tales, title: "Chaucer writes The Canterbury Tales", start: c. 1387, end: "1400", regions: [gb], categories: [cultural], importance: 55, sources: [wp:The_Canterbury_Tales]}
+- {id: wars_of_the_roses, title: "Wars of the Roses", start: 1455-05-22, end: 1487-06-16, regions: [gb], categories: [war, political], importance: 70, sources: [wp:Wars_of_the_Roses]}
+- {id: bosworth, title: "Battle of Bosworth Field", date: 1485-08-22, regions: [gb], categories: [war], importance: 60, location: [52.59, -1.41], part_of: wars_of_the_roses, sources: [wp:Battle_of_Bosworth_Field]}
+- {id: act_of_supremacy, title: "Act of Supremacy: English Reformation", date: "1534", regions: [gb], categories: [religious, political], importance: 66, sources: [wp:Acts_of_Supremacy], related: [reformation]}
+- {id: shakespeare, title: "Shakespeare's plays", start: c. 1589, end: "1613", regions: [gb], categories: [cultural], importance: 82, sources: [wp:William_Shakespeare]}
+- {id: east_india_company, title: "East India Company chartered", date: 1600-12-31, regions: [gb], categories: [economic, exploration], importance: 68, sources: [wp:East_India_Company]}
+- {id: union_of_the_crowns, title: "Union of the Crowns", date: 1603-03-24 OS, regions: [gb], categories: [political], importance: 55, sources: [wp:Union_of_the_Crowns]}
+- {id: english_civil_war, title: "Wars of the Three Kingdoms", start: "1639", end: "1653", regions: [gb], categories: [war, political, religious], importance: 76, sources: [wp:Wars_of_the_Three_Kingdoms]}
+- {id: execution_of_charles_i, title: "Execution of Charles I", date: 1649-01-30 OS, regions: [gb], categories: [political], importance: 62, location: [51.504, -0.126], part_of: english_civil_war, sources: [wp:Execution_of_Charles_I]}
+- {id: royal_society, title: "Royal Society founded", date: 1660-11-28 OS, regions: [gb], categories: [science], importance: 55, sources: [wp:Royal_Society]}
+- {id: great_plague_london, title: "Great Plague of London", start: "1665", end: "1666", regions: [gb], categories: [disaster], importance: 52, sources: [wp:Great_Plague_of_London]}
+- {id: great_fire_london, title: "Great Fire of London", start: 1666-09-02 OS, end: 1666-09-06 OS, regions: [gb], categories: [disaster], importance: 62, location: [51.51, -0.09], sources: [wp:Great_Fire_of_London]}
+- {id: principia, title: "Newton's Principia published", date: 1687-07-05 OS, regions: [gb], categories: [science], importance: 82, sources: [wp:Philosophiæ_Naturalis_Principia_Mathematica], part_of: copernican_revolution}
+- {id: glorious_revolution, title: "Glorious Revolution", start: "1688", end: "1689", regions: [gb], categories: [political], importance: 68, sources: [wp:Glorious_Revolution]}
+- {id: bank_of_england, title: "Bank of England founded", date: 1694-07-27 OS, regions: [gb], categories: [economic], importance: 50, sources: [wp:Bank_of_England]}
+- {id: acts_of_union_1707, title: "Acts of Union", date: 1707-05-01, regions: [gb], categories: [political], importance: 70, sources: [wp:Acts_of_Union_1707]}
+- {id: industrial_revolution, title: "Industrial Revolution", start: c. 1760, end: c. 1840, regions: [gb], categories: [economic, science], importance: 90, sources: [wp:Industrial_Revolution]}
+- {id: watt_steam_engine, title: "Watt steam engine patented", date: "1769", regions: [gb], categories: [science, economic], importance: 70, sources: [wp:Watt_steam_engine], part_of: industrial_revolution}
+- {id: wealth_of_nations, title: "Adam Smith's The Wealth of Nations", date: 1776-03-09, regions: [gb], categories: [economic, cultural], importance: 65, sources: [wp:The_Wealth_of_Nations], related: [enlightenment]}

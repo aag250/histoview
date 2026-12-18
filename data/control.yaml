@@ -1,0 +1,125 @@
+# FR-D7 control rows (origin: manual). share = rough fraction of the MODERN
+# region's area; every share here is a hand estimate (source poc-estimate) that
+# the geometry overlay (FR-P10) is meant to replace. Gaps are allowed: where no
+# row exists, the curated data simply doesn't say who held the land.
+
+# --- France -------------------------------------------------------------------
+- {polity: kingdom_of_france, region: fr, relation: direct, start: "1300", end: 1453-10-19, share: 0.65, sources: [wp:Kingdom_of_France, poc-estimate]}
+- {polity: kingdom_of_france, region: fr, relation: direct, start: 1453-10-19, end: "1532", share: 0.8, sources: [wp:Kingdom_of_France, poc-estimate]}
+- {polity: kingdom_of_france, region: fr, relation: direct, start: "1532", end: 1792-09-21, share: 0.88, sources: [wp:Kingdom_of_France, poc-estimate]}
+- {polity: french_first_republic, region: fr, relation: direct, start: 1792-09-22, end: "1800", share: 0.95, sources: [wp:French_First_Republic, poc-estimate]}
+- {polity: duchy_of_brittany, region: fr, relation: vassal, overlord: kingdom_of_france, start: "1300", end: "1532", share: 0.06, sources: [wp:Duchy_of_Brittany, poc-estimate]}
+- {polity: kingdom_of_england, region: fr, relation: direct, start: "1300", end: 1453-10-19, share: 0.08, note: "Gascony (Guyenne), held as a fief of the French crown until 1337", sources: [wp:Gascony, poc-estimate]}
+- {polity: kingdom_of_england, region: fr, relation: direct, start: 1347-08-03, end: 1558-01-07, share: 0.002, note: "Pale of Calais", sources: [wp:Pale_of_Calais]}
+- {polity: kingdom_of_england, region: fr, relation: occupied, start: 1420-05-21, end: 1450-08-12, share: 0.25, note: "Lancastrian Normandy and northern France after the Treaty of Troyes", sources: [wp:Treaty_of_Troyes, poc-estimate]}
+- {polity: kingdom_of_england, region: fr, relation: claimed, start: 1340-01-26, end: 1707-04-30, note: "English monarchs claimed the French throne from Edward III", sources: [wp:English_claims_to_the_French_throne]}
+- {polity: kingdom_of_great_britain, region: fr, relation: claimed, start: 1707-05-01, end: "1800", note: "The claim was dropped on 1 January 1801", sources: [wp:English_claims_to_the_French_throne]}
+
+# --- Spain --------------------------------------------------------------------
+- {polity: crown_of_castile, region: es, relation: direct, start: "1300", end: 1492-01-02, share: 0.6, sources: [wp:Crown_of_Castile, poc-estimate]}
+- {polity: crown_of_castile, region: es, relation: direct, start: 1492-01-02, end: 1512-07-25, share: 0.66, sources: [wp:Crown_of_Castile, poc-estimate]}
+- {polity: crown_of_castile, region: es, relation: direct, start: 1512-07-25, end: 1716-01-16, share: 0.68, sources: [wp:Crown_of_Castile, poc-estimate]}
+- {polity: crown_of_aragon, region: es, relation: direct, start: "1300", end: 1716-01-16, share: 0.2, sources: [wp:Crown_of_Aragon, poc-estimate]}
+- {polity: emirate_of_granada, region: es, relation: direct, start: "1300", end: 1492-01-02, share: 0.06, sources: [wp:Emirate_of_Granada, poc-estimate]}
+- {polity: emirate_of_granada, region: es, relation: vassal, overlord: crown_of_castile, start: "1300", end: "1491", share: 0.06, note: "Granada paid tribute to Castile for long periods (intermittently)", sources: [wp:Emirate_of_Granada]}
+- {polity: kingdom_of_navarre, region: es, relation: direct, start: "1300", end: 1512-07-25, share: 0.02, sources: [wp:Kingdom_of_Navarre, poc-estimate]}
+- {polity: spanish_monarchy, region: es, relation: direct, start: 1716-01-16, end: "1800", share: 0.98, sources: [wp:Nueva_Planta_decrees, poc-estimate]}
+
+# --- Portugal -----------------------------------------------------------------
+- {polity: kingdom_of_portugal, region: pt, relation: direct, start: "1300", end: "1800", share: 1.0, sources: [wp:Kingdom_of_Portugal]}
+- {polity: spanish_monarchy, region: pt, relation: personal_union, start: "1580", end: 1640-12-01, note: "Iberian Union under the Spanish Habsburgs", sources: [wp:Iberian_Union]}
+
+# --- United Kingdom -------------------------------------------------------------
+- {polity: kingdom_of_england, region: gb, relation: direct, start: "1300", end: 1649-01-30 OS, share: 0.6, note: "England and Wales", sources: [wp:Kingdom_of_England, poc-estimate]}
+- {polity: kingdom_of_england, region: gb, relation: occupied, start: "1300", end: 1314-06-24, share: 0.1, note: "English garrisons in Scotland during the First War of Scottish Independence", sources: [wp:First_War_of_Scottish_Independence, poc-estimate]}
+- {polity: commonwealth_of_england, region: gb, relation: direct, start: 1649-05-19, end: 1660-05-29, share: 0.6, sources: [wp:Commonwealth_of_England, poc-estimate]}
+- {polity: commonwealth_of_england, region: gb, relation: occupied, start: "1651", end: 1660-05-29, share: 0.32, note: "Cromwellian conquest and occupation of Scotland", sources: [wp:Scotland_under_the_Commonwealth]}
+- {polity: kingdom_of_england, region: gb, relation: direct, start: 1660-05-29, end: 1707-04-30, share: 0.6, sources: [wp:Kingdom_of_England, poc-estimate]}
+- {polity: kingdom_of_scotland, region: gb, relation: direct, start: "1300", end: 1707-04-30, share: 0.32, sources: [wp:Kingdom_of_Scotland, poc-estimate]}
+- {polity: kingdom_of_great_britain, region: gb, relation: direct, start: 1707-05-01, end: "1800", share: 0.94, sources: [wp:Kingdom_of_Great_Britain, poc-estimate]}
+
+# --- Poland ---------------------------------------------------------------------
+- {polity: kingdom_of_poland, region: pl, relation: direct, start: 1320-01-20, end: 1466-10-19, share: 0.5, note: "Before 1320 Poland was fragmented among Piast dukes", sources: [wp:Kingdom_of_Poland_(1385–1569), poc-estimate]}
+- {polity: kingdom_of_poland, region: pl, relation: direct, start: 1466-10-19, end: 1772-08-05, share: 0.65, sources: [wp:Crown_of_the_Kingdom_of_Poland, poc-estimate]}
+- {polity: kingdom_of_poland, region: pl, relation: direct, start: 1772-08-05, end: 1793-01-23, share: 0.5, sources: [wp:First_Partition_of_Poland, poc-estimate]}
+- {polity: kingdom_of_poland, region: pl, relation: direct, start: 1793-01-23, end: 1795-10-24, share: 0.3, sources: [wp:Second_Partition_of_Poland, poc-estimate]}
+- {polity: teutonic_order_state, region: pl, relation: direct, start: 1308-11-13, end: 1466-10-19, share: 0.12, note: "Pomerelia, Chełmno Land and southern Prussia", sources: [wp:State_of_the_Teutonic_Order, poc-estimate]}
+- {polity: teutonic_order_state, region: pl, relation: vassal, overlord: kingdom_of_poland, start: 1466-10-19, end: 1525-04-10, share: 0.05, sources: [wp:Second_Peace_of_Thorn_(1466), poc-estimate]}
+- {polity: duchy_of_prussia, region: pl, relation: vassal, overlord: kingdom_of_poland, start: 1525-04-10, end: 1657-09-19, share: 0.05, sources: [wp:Duchy_of_Prussia, poc-estimate]}
+- {polity: duchy_of_prussia, region: pl, relation: direct, start: 1657-09-19, end: 1701-01-18, share: 0.05, note: "Full sovereignty under the Treaty of Wehlau", sources: [wp:Treaty_of_Wehlau, poc-estimate]}
+- {polity: kingdom_of_prussia, region: pl, relation: direct, start: 1701-01-18, end: 1742-06-11, share: 0.05, sources: [wp:Kingdom_of_Prussia, poc-estimate]}
+- {polity: kingdom_of_prussia, region: pl, relation: direct, start: 1742-06-11, end: 1772-08-05, share: 0.17, note: "Adds Silesia", sources: [wp:Silesian_Wars, poc-estimate]}
+- {polity: kingdom_of_prussia, region: pl, relation: direct, start: 1772-08-05, end: 1793-01-23, share: 0.25, sources: [wp:First_Partition_of_Poland, poc-estimate]}
+- {polity: kingdom_of_prussia, region: pl, relation: direct, start: 1793-01-23, end: 1795-10-24, share: 0.45, sources: [wp:Second_Partition_of_Poland, poc-estimate]}
+- {polity: kingdom_of_prussia, region: pl, relation: direct, start: 1795-10-24, end: "1800", share: 0.6, sources: [wp:Third_Partition_of_Poland, poc-estimate]}
+- {polity: kingdom_of_bohemia, region: pl, relation: direct, start: 1335-08-24, end: 1742-06-11, share: 0.12, note: "Silesia, under the Bohemian crown from the Treaty of Trentschin", sources: [wp:Treaty_of_Trentschin, poc-estimate]}
+- {polity: habsburg_monarchy, region: pl, relation: direct, start: 1772-08-05, end: 1795-10-24, share: 0.15, note: "Galicia", sources: [wp:First_Partition_of_Poland, poc-estimate]}
+- {polity: habsburg_monarchy, region: pl, relation: direct, start: 1795-10-24, end: "1800", share: 0.27, note: "Galicia and West Galicia", sources: [wp:Third_Partition_of_Poland, poc-estimate]}
+
+# --- Lithuania ------------------------------------------------------------------
+- {polity: grand_duchy_of_lithuania, region: lt, relation: direct, start: "1300", end: 1398-10-12, share: 0.9, sources: [wp:Grand_Duchy_of_Lithuania, poc-estimate]}
+- {polity: grand_duchy_of_lithuania, region: lt, relation: direct, start: 1398-10-12, end: 1411-02-01, share: 0.6, sources: [wp:Treaty_of_Salynas, poc-estimate]}
+- {polity: grand_duchy_of_lithuania, region: lt, relation: direct, start: 1411-02-01, end: 1795-10-24, share: 0.9, sources: [wp:Grand_Duchy_of_Lithuania, poc-estimate]}
+- {polity: teutonic_order_state, region: lt, relation: contested, start: 1398-10-12, end: 1411-02-01, share: 0.3, note: "Samogitia, ceded by the Treaty of Salynas; it rose against the Order in 1401 and 1409", sources: [wp:Treaty_of_Salynas, wp:Samogitia, poc-estimate]}
+- {polity: kingdom_of_poland, region: lt, relation: personal_union, start: 1386-03-04, end: 1392-08-04, note: "Jogaila king of Poland and supreme duke of Lithuania, until the Ostrów Agreement made Vytautas grand duke", sources: [wp:Union_of_Krewo, wp:Ostrów_Agreement]}
+- {polity: kingdom_of_poland, region: lt, relation: personal_union, start: 1447-06-25, end: 1492-06-07, note: "Casimir IV Jagiellon", sources: [wp:Casimir_IV_Jagiellon]}
+- {polity: kingdom_of_poland, region: lt, relation: personal_union, start: 1501-12-12, end: 1569-07-01, note: "Alexander, Sigismund I and Sigismund II Augustus", sources: [wp:Polish–Lithuanian_union]}
+- {polity: tsardom_of_russia, region: lt, relation: occupied, start: 1655-08-08, end: 1661-12-02, share: 0.5, note: "Russian occupation of Vilnius and eastern Lithuania", sources: [wp:Russo-Polish_War_(1654–1667), poc-estimate]}
+- {polity: russian_empire, region: lt, relation: direct, start: 1795-10-24, end: "1800", share: 0.8, sources: [wp:Third_Partition_of_Poland, poc-estimate]}
+- {polity: kingdom_of_prussia, region: lt, relation: direct, start: 1795-10-24, end: "1800", share: 0.2, note: "New East Prussia, south-west of the Neman", sources: [wp:New_East_Prussia, poc-estimate]}
+
+# --- Belarus --------------------------------------------------------------------
+- {polity: grand_duchy_of_lithuania, region: by, relation: direct, start: "1300", end: 1772-08-05, share: 0.85, sources: [wp:Grand_Duchy_of_Lithuania, poc-estimate]}
+- {polity: grand_duchy_of_lithuania, region: by, relation: direct, start: 1772-08-05, end: 1793-01-23, share: 0.6, sources: [wp:First_Partition_of_Poland, poc-estimate]}
+- {polity: grand_duchy_of_lithuania, region: by, relation: direct, start: 1793-01-23, end: 1795-10-24, share: 0.2, sources: [wp:Second_Partition_of_Poland, poc-estimate]}
+- {polity: tsardom_of_russia, region: by, relation: occupied, start: 1654-07, end: 1667-01-30, share: 0.6, sources: [wp:Russo-Polish_War_(1654–1667), poc-estimate]}
+- {polity: russian_empire, region: by, relation: direct, start: 1772-08-05, end: 1793-01-23, share: 0.3, sources: [wp:First_Partition_of_Poland, poc-estimate]}
+- {polity: russian_empire, region: by, relation: direct, start: 1793-01-23, end: 1795-10-24, share: 0.8, sources: [wp:Second_Partition_of_Poland, poc-estimate]}
+- {polity: russian_empire, region: by, relation: direct, start: 1795-10-24, end: "1800", share: 1.0, sources: [wp:Third_Partition_of_Poland, poc-estimate]}
+
+# --- Peru -----------------------------------------------------------------------
+- {polity: kingdom_of_cusco, region: pe, relation: direct, start: "1300", end: c. 1438, share: 0.02, sources: [wp:Kingdom_of_Cusco, poc-estimate]}
+- {polity: chimu, region: pe, relation: direct, start: "1300", end: c. 1470, share: 0.1, sources: [wp:Chimú_culture, poc-estimate]}
+- {polity: inca_empire, region: pe, relation: direct, start: c. 1438, end: c. 1470, share: 0.2, sources: [wp:Inca_Empire, poc-estimate]}
+- {polity: inca_empire, region: pe, relation: direct, start: c. 1470, end: 1533-11-15, share: 0.42, note: "Highlands and coast; most of the Amazon lowlands were outside Inca rule", sources: [wp:Inca_Empire, poc-estimate]}
+- {polity: governorate_of_new_castile, region: pe, relation: occupied, start: 1532-11-16, end: 1533-11-15, share: 0.1, sources: [wp:Spanish_conquest_of_the_Inca_Empire, poc-estimate]}
+- {polity: governorate_of_new_castile, region: pe, relation: direct, start: 1533-11-15, end: 1542-11-20, share: 0.38, sources: [wp:Governorate_of_New_Castile, poc-estimate]}
+- {polity: neo_inca_state, region: pe, relation: direct, start: "1537", end: 1572-09-24, share: 0.03, sources: [wp:Neo-Inca_State, poc-estimate]}
+- {polity: viceroyalty_of_peru, region: pe, relation: direct, start: 1542-11-20, end: "1800", share: 0.4, sources: [wp:Viceroyalty_of_Peru, poc-estimate]}
+
+# --- Bolivia --------------------------------------------------------------------
+- {polity: inca_empire, region: bo, relation: direct, start: c. 1450, end: "1533", share: 0.3, note: "Altiplano and highland valleys", sources: [wp:Inca_Empire, poc-estimate]}
+- {polity: governorate_of_new_castile, region: bo, relation: direct, start: "1538", end: 1542-11-20, share: 0.25, sources: [wp:Governorate_of_New_Castile, poc-estimate]}
+- {polity: viceroyalty_of_peru, region: bo, relation: direct, start: 1542-11-20, end: 1776-08-01, share: 0.35, note: "Upper Peru (Audiencia of Charcas)", sources: [wp:Viceroyalty_of_Peru, poc-estimate]}
+- {polity: viceroyalty_of_rio_de_la_plata, region: bo, relation: direct, start: 1776-08-01, end: "1800", share: 0.35, sources: [wp:Viceroyalty_of_the_Río_de_la_Plata, poc-estimate]}
+
+# --- Ecuador --------------------------------------------------------------------
+- {polity: inca_empire, region: ec, relation: direct, start: c. 1470, end: "1533", share: 0.5, sources: [wp:Inca_Empire, poc-estimate]}
+- {polity: governorate_of_new_castile, region: ec, relation: direct, start: 1534-12-06, end: 1542-11-20, share: 0.45, sources: [wp:Governorate_of_New_Castile, poc-estimate]}
+- {polity: viceroyalty_of_peru, region: ec, relation: direct, start: 1542-11-20, end: 1739-08-20, share: 0.5, note: "Royal Audiencia of Quito from 1563", sources: [wp:Real_Audiencia_of_Quito, poc-estimate]}
+- {polity: viceroyalty_of_new_granada, region: ec, relation: direct, start: 1739-08-20, end: "1800", share: 0.5, sources: [wp:Viceroyalty_of_New_Granada, poc-estimate]}
+
+# --- Chile ----------------------------------------------------------------------
+- {polity: inca_empire, region: cl, relation: direct, start: c. 1471, end: "1533", share: 0.3, note: "North and central Chile to the Maule River", sources: [wp:Inca_Empire, poc-estimate]}
+- {polity: captaincy_general_of_chile, region: cl, relation: direct, start: 1541-02-12, end: "1800", share: 0.25, note: "South of the Biobío stayed under Mapuche control", sources: [wp:Captaincy_General_of_Chile, wp:Arauco_War, poc-estimate]}
+
+# --- China ----------------------------------------------------------------------
+- {polity: yuan_dynasty, region: cn, relation: direct, start: "1300", end: "1351", share: 0.75, sources: [wp:Yuan_dynasty, poc-estimate]}
+- {polity: yuan_dynasty, region: cn, relation: direct, start: "1351", end: "1368", share: 0.3, sources: [wp:Yuan_dynasty, poc-estimate]}
+- {polity: yuan_dynasty, region: cn, relation: contested, start: "1351", end: "1368", share: 0.45, note: "The south fell to rival rebel regimes after the Red Turban Rebellions", sources: [wp:Red_Turban_Rebellions, poc-estimate]}
+- {polity: northern_yuan, region: cn, relation: direct, start: "1368", end: "1635", share: 0.12, note: "Roughly modern Inner Mongolia", sources: [wp:Northern_Yuan, poc-estimate]}
+- {polity: ming_dynasty, region: cn, relation: direct, start: 1368-01-23, end: 1644-04-25, share: 0.5, sources: [wp:Ming_dynasty, poc-estimate]}
+- {polity: ming_dynasty, region: cn, relation: nominal, start: 1368-01-23, end: 1644-04-25, share: 0.13, note: "The nature of Ming authority over Tibet is disputed by historians", sources: [wp:Sino-Tibetan_relations_during_the_Ming_dynasty]}
+- {polity: phagmodrupa, region: cn, relation: direct, start: "1354", end: "1565", share: 0.13, note: "Central Tibet", sources: [wp:Phagmodrupa_dynasty, poc-estimate]}
+- {polity: tsangpa, region: cn, relation: direct, start: "1565", end: "1642", share: 0.13, sources: [wp:Tsangpa, poc-estimate]}
+- {polity: ganden_phodrang, region: cn, relation: direct, start: "1642", end: "1720", share: 0.13, sources: [wp:Ganden_Phodrang, poc-estimate]}
+- {polity: ganden_phodrang, region: cn, relation: protectorate, overlord: qing_dynasty, start: "1720", end: "1800", share: 0.13, sources: [wp:Tibet_under_Qing_rule, poc-estimate]}
+- {polity: later_jin, region: cn, relation: direct, start: "1616", end: "1636", share: 0.08, note: "Manchuria", sources: [wp:Later_Jin_(1616–1636), poc-estimate]}
+- {polity: qing_dynasty, region: cn, relation: direct, start: "1636", end: 1644-06-06, share: 0.2, note: "Manchuria and Inner Mongolia", sources: [wp:Qing_dynasty, poc-estimate]}
+- {polity: qing_dynasty, region: cn, relation: direct, start: 1644-06-06, end: "1662", share: 0.5, sources: [wp:Transition_from_Ming_to_Qing, poc-estimate]}
+- {polity: qing_dynasty, region: cn, relation: direct, start: "1662", end: "1759", share: 0.7, sources: [wp:Qing_dynasty, poc-estimate]}
+- {polity: qing_dynasty, region: cn, relation: direct, start: "1759", end: "1800", share: 0.87, note: "Adds Xinjiang", sources: [wp:Qing_dynasty, poc-estimate]}
+- {polity: shun_dynasty, region: cn, relation: direct, start: 1644-02-08, end: "1645", share: 0.1, sources: [wp:Shun_dynasty, poc-estimate]}
+- {polity: southern_ming, region: cn, relation: direct, start: 1644-06-19, end: "1662", share: 0.2, note: "Shrinking steadily from 1645", sources: [wp:Southern_Ming, poc-estimate]}
+- {polity: dzungar_khanate, region: cn, relation: direct, start: "1634", end: "1680", share: 0.08, note: "Dzungaria", sources: [wp:Dzungar_Khanate, poc-estimate]}
+- {polity: dzungar_khanate, region: cn, relation: direct, start: "1680", end: "1758", share: 0.17, note: "Adds the Tarim Basin", sources: [wp:Dzungar_Khanate, poc-estimate]}

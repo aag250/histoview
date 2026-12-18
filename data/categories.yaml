@@ -1,0 +1,10 @@
+# FR-D17: fixed list. Adding a category is a deliberate change here.
+# Colors are the primary-category colors in the viewer (FR-D19).
+- {id: political,   label: Political,            color: "#3b6fb6"}
+- {id: war,         label: War,                  color: "#c8423b"}
+- {id: cultural,    label: Cultural,             color: "#8b5fa8"}
+- {id: religious,   label: Religious,            color: "#b8860b"}
+- {id: science,     label: Science & technology, color: "#2e8b57"}
+- {id: economic,    label: Economic,             color: "#8a6642"}
+- {id: exploration, label: Exploration,          color: "#1f8a9e"}
+- {id: disaster,    label: Disaster,             color: "#5f5f5f"}

@@ -1,0 +1,25 @@
+# FR-D4: fixed hierarchy, named after modern geography.
+# Requirements: world region -> modern country -> admin-1. The POC stops at the
+# country level (admin-1 units are only needed once real overlay runs).
+# iso_a3 is Natural Earth's ADM0_A3 code, used by the geometry spike.
+- {id: world, name: World}
+
+- {id: europe, name: Europe, parent: world}
+- {id: western_europe, name: Western Europe, parent: europe}
+- {id: fr, name: France, parent: western_europe, iso_a3: FRA}
+- {id: es, name: Spain, parent: western_europe, iso_a3: ESP}
+- {id: pt, name: Portugal, parent: western_europe, iso_a3: PRT}
+- {id: gb, name: United Kingdom, parent: western_europe, iso_a3: GBR}
+- {id: central_eastern_europe, name: Central & Eastern Europe, parent: europe}
+- {id: pl, name: Poland, parent: central_eastern_europe, iso_a3: POL}
+- {id: lt, name: Lithuania, parent: central_eastern_europe, iso_a3: LTU}
+- {id: by, name: Belarus, parent: central_eastern_europe, iso_a3: BLR}
+
+- {id: south_america, name: South America (Andes), parent: world}
+- {id: pe, name: Peru, parent: south_america, iso_a3: PER}
+- {id: bo, name: Bolivia, parent: south_america, iso_a3: BOL}
+- {id: ec, name: Ecuador, parent: south_america, iso_a3: ECU}
+- {id: cl, name: Chile, parent: south_america, iso_a3: CHL}
+
+- {id: east_asia, name: East Asia, parent: world}
+- {id: cn, name: China, parent: east_asia, iso_a3: CHN}

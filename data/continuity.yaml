@@ -1,0 +1,17 @@
+# FR-D9: explicit, sourced judgments about polity identity across transitions.
+- {from: kingdom_of_cusco, to: inca_empire, type: successor, sources: [wp:Kingdom_of_Cusco]}
+- {from: inca_empire, to: neo_inca_state, type: claimed_successor, sources: [wp:Neo-Inca_State]}
+- {from: governorate_of_new_castile, to: viceroyalty_of_peru, type: successor, sources: [wp:Viceroyalty_of_Peru]}
+- {from: yuan_dynasty, to: northern_yuan, type: successor, sources: [wp:Northern_Yuan]}
+- {from: ming_dynasty, to: southern_ming, type: claimed_successor, sources: [wp:Southern_Ming]}
+- {from: later_jin, to: qing_dynasty, type: successor, sources: [wp:Qing_dynasty]}
+- {from: kingdom_of_england, to: kingdom_of_great_britain, type: successor, sources: [wp:Acts_of_Union_1707]}
+- {from: kingdom_of_scotland, to: kingdom_of_great_britain, type: successor, sources: [wp:Acts_of_Union_1707]}
+- {from: commonwealth_of_england, to: kingdom_of_england, type: restoration, sources: [wp:Stuart_Restoration]}
+- {from: crown_of_castile, to: spanish_monarchy, type: successor, sources: [wp:Nueva_Planta_decrees]}
+- {from: crown_of_aragon, to: spanish_monarchy, type: successor, sources: [wp:Nueva_Planta_decrees]}
+- {from: teutonic_order_state, to: duchy_of_prussia, type: successor, sources: [wp:Prussian_Homage]}
+- {from: duchy_of_prussia, to: kingdom_of_prussia, type: successor, sources: [wp:Kingdom_of_Prussia]}
+- {from: grand_duchy_of_moscow, to: tsardom_of_russia, type: successor, sources: [wp:Tsardom_of_Russia]}
+- {from: tsardom_of_russia, to: russian_empire, type: successor, sources: [wp:Russian_Empire]}
+- {from: kingdom_of_france, to: french_first_republic, type: successor, sources: [wp:French_First_Republic]}

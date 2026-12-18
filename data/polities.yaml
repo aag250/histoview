@@ -1,0 +1,371 @@
+# FR-D6 polities. Lifespans are one interval each (see docs/poc-findings.md on
+# gaps such as the English Interregnum). member_of models composite states.
+# Lifespans outside 1300-1800 are given for context only.
+
+# --- Western Europe ----------------------------------------------------------
+- id: kingdom_of_france
+  name: Kingdom of France
+  start: "987"
+  end: 1792-09-21
+  government: monarchy
+  capitals: [{name: Paris}]
+  importance: 85
+  sources: [wp:Kingdom_of_France]
+- id: french_first_republic
+  name: French First Republic
+  start: 1792-09-22
+  end: 1804-05-18
+  government: republic
+  capitals: [{name: Paris}]
+  importance: 75
+  sources: [wp:French_First_Republic]
+- id: duchy_of_brittany
+  name: Duchy of Brittany
+  start: "939"
+  end: "1532"
+  government: duchy
+  capitals: [{name: Nantes}]
+  sources: [wp:Duchy_of_Brittany]
+- id: kingdom_of_england
+  name: Kingdom of England
+  start: "927"
+  end: 1707-04-30
+  government: monarchy
+  capitals: [{name: London}]
+  importance: 80
+  sources: [wp:Kingdom_of_England]
+- id: commonwealth_of_england
+  name: Commonwealth of England
+  start: 1649-05-19
+  end: 1660-05-29
+  government: republic / protectorate
+  capitals: [{name: London}]
+  sources: [wp:Commonwealth_of_England]
+- id: kingdom_of_scotland
+  name: Kingdom of Scotland
+  start: "843"
+  end: 1707-04-30
+  government: monarchy
+  capitals: [{name: Edinburgh}]
+  importance: 65
+  sources: [wp:Kingdom_of_Scotland]
+- id: kingdom_of_great_britain
+  name: Kingdom of Great Britain
+  start: 1707-05-01
+  end: 1800-12-31
+  government: constitutional monarchy
+  capitals: [{name: London}]
+  importance: 80
+  sources: [wp:Kingdom_of_Great_Britain]
+- id: crown_of_castile
+  name: Crown of Castile
+  start: "1230"
+  end: 1716-01-16
+  government: monarchy
+  member_of: [{parent: spanish_monarchy, start: 1479-01-20, end: 1716-01-16}]
+  importance: 70
+  sources: [wp:Crown_of_Castile]
+- id: crown_of_aragon
+  name: Crown of Aragon
+  start: "1162"
+  end: 1716-01-16
+  government: monarchy
+  member_of: [{parent: spanish_monarchy, start: 1479-01-20, end: 1716-01-16}]
+  importance: 65
+  sources: [wp:Crown_of_Aragon]
+- id: emirate_of_granada
+  name: Emirate of Granada
+  start: "1238"
+  end: 1492-01-02
+  government: emirate
+  capitals: [{name: Granada}]
+  sources: [wp:Emirate_of_Granada]
+- id: kingdom_of_navarre
+  name: Kingdom of Navarre
+  start: "824"
+  end: "1841"
+  government: monarchy
+  capitals: [{name: Pamplona}]
+  sources: [wp:Kingdom_of_Navarre]
+- id: spanish_monarchy
+  name: Spanish Monarchy
+  names:
+    - {name: Spanish Monarchy (Castile and Aragon), start: 1479-01-20, end: 1716-01-16}
+    - {name: Kingdom of Spain, start: 1716-01-16}
+  start: 1479-01-20
+  government: composite monarchy, unitary after the Nueva Planta decrees
+  capitals:
+    - {name: Valladolid / itinerant court, start: 1479-01-20, end: "1561"}
+    - {name: Madrid, start: "1561"}
+  importance: 85
+  sources: [wp:Habsburg_Spain, wp:Nueva_Planta_decrees]
+- id: kingdom_of_portugal
+  name: Kingdom of Portugal
+  start: "1139"
+  end: "1910"
+  government: monarchy
+  capitals: [{name: Lisbon}]
+  importance: 70
+  sources: [wp:Kingdom_of_Portugal]
+
+# --- Central & Eastern Europe ------------------------------------------------
+- id: kingdom_of_poland
+  name: Kingdom of Poland
+  names:
+    - {name: Kingdom of Poland, start: "1025", end: 1569-07-01}
+    - {name: Crown of the Kingdom of Poland, start: 1569-07-01, end: 1795-10-24}
+  start: "1025"
+  end: 1795-10-24
+  government: monarchy (elective from 1573)
+  member_of: [{parent: polish_lithuanian_commonwealth, start: 1569-07-01, end: 1795-10-24}]
+  capitals:
+    - {name: Kraków, start: "1038", end: "1596"}
+    - {name: Warsaw, start: "1596", end: 1795-10-24}
+  importance: 75
+  sources: [wp:Kingdom_of_Poland_(1385–1569), wp:Crown_of_the_Kingdom_of_Poland]
+- id: grand_duchy_of_lithuania
+  name: Grand Duchy of Lithuania
+  start: c. 1236
+  end: 1795-10-24
+  government: monarchy
+  member_of: [{parent: polish_lithuanian_commonwealth, start: 1569-07-01, end: 1795-10-24}]
+  capitals:
+    - {name: Trakai, start: "1300", end: "1323"}
+    - {name: Vilnius, start: "1323", end: 1795-10-24}
+  importance: 70
+  sources: [wp:Grand_Duchy_of_Lithuania]
+- id: polish_lithuanian_commonwealth
+  name: Polish–Lithuanian Commonwealth
+  start: 1569-07-01
+  end: 1795-10-24
+  government: elective monarchy (federation of two states)
+  capitals:
+    - {name: Kraków, start: 1569-07-01, end: "1596"}
+    - {name: Warsaw, start: "1596", end: 1795-10-24}
+  importance: 85
+  sources: [wp:Polish–Lithuanian_Commonwealth]
+- id: teutonic_order_state
+  name: State of the Teutonic Order
+  start: "1230"
+  end: 1525-04-10
+  government: theocracy (military order)
+  capitals:
+    - {name: Marienburg (Malbork), start: "1309", end: "1457"}
+    - {name: Königsberg, start: "1457", end: 1525-04-10}
+  importance: 60
+  sources: [wp:State_of_the_Teutonic_Order]
+- id: duchy_of_prussia
+  name: Duchy of Prussia
+  start: 1525-04-10
+  end: 1701-01-18
+  government: duchy (Polish fief until 1657)
+  capitals: [{name: Königsberg}]
+  sources: [wp:Duchy_of_Prussia]
+- id: kingdom_of_prussia
+  name: Kingdom of Prussia
+  start: 1701-01-18
+  end: "1918"
+  government: monarchy
+  capitals: [{name: Berlin}]
+  importance: 75
+  sources: [wp:Kingdom_of_Prussia]
+- id: kingdom_of_bohemia
+  name: Kingdom of Bohemia
+  start: "1198"
+  end: "1918"
+  government: monarchy
+  member_of: [{parent: habsburg_monarchy, start: "1526"}]
+  capitals: [{name: Prague}]
+  sources: [wp:Kingdom_of_Bohemia]
+- id: habsburg_monarchy
+  name: Habsburg Monarchy
+  start: "1526"
+  end: 1804-08-11
+  government: composite monarchy
+  capitals: [{name: Vienna}]
+  importance: 75
+  sources: [wp:Habsburg_monarchy]
+- id: grand_duchy_of_moscow
+  name: Grand Duchy of Moscow
+  start: "1263"
+  end: 1547-01-16
+  government: monarchy
+  capitals: [{name: Moscow}]
+  sources: [wp:Grand_Duchy_of_Moscow]
+- id: tsardom_of_russia
+  name: Tsardom of Russia
+  start: 1547-01-16
+  end: 1721-11-02
+  government: autocracy
+  capitals:
+    - {name: Moscow}
+  importance: 70
+  sources: [wp:Tsardom_of_Russia]
+- id: russian_empire
+  name: Russian Empire
+  start: 1721-11-02
+  end: "1917"
+  government: autocracy
+  capitals: [{name: Saint Petersburg}]
+  importance: 80
+  sources: [wp:Russian_Empire]
+
+# --- Andes -------------------------------------------------------------------
+- id: kingdom_of_cusco
+  name: Kingdom of Cusco
+  start: c. 1200
+  end: c. 1438
+  government: chiefdom / kingdom
+  capitals: [{name: Cusco}]
+  sources: [wp:Kingdom_of_Cusco]
+- id: chimu
+  name: Chimor (Chimú)
+  start: c. 900
+  end: c. 1470
+  government: kingdom
+  capitals: [{name: Chan Chan}]
+  sources: [wp:Chimú_culture]
+- id: inca_empire
+  name: Inca Empire (Tawantinsuyu)
+  start: c. 1438
+  end: "1533"
+  government: monarchy
+  capitals: [{name: Cusco}]
+  importance: 85
+  sources: [wp:Inca_Empire]
+- id: neo_inca_state
+  name: Neo-Inca State (Vilcabamba)
+  start: "1537"
+  end: 1572-09-24
+  government: monarchy
+  capitals: [{name: Vilcabamba}]
+  sources: [wp:Neo-Inca_State]
+- id: governorate_of_new_castile
+  name: Governorate of New Castile
+  start: 1529-07-26
+  end: 1542-11-20
+  government: colonial governorate
+  member_of: [{parent: crown_of_castile}]
+  capitals: [{name: Lima, start: 1535-01-18}]
+  sources: [wp:Governorate_of_New_Castile]
+- id: viceroyalty_of_peru
+  name: Viceroyalty of Peru
+  start: 1542-11-20
+  end: "1824"
+  government: colonial viceroyalty
+  member_of:
+    - {parent: crown_of_castile, start: 1542-11-20, end: 1716-01-16}
+    - {parent: spanish_monarchy, start: 1716-01-16}
+  capitals: [{name: Lima}]
+  importance: 70
+  sources: [wp:Viceroyalty_of_Peru]
+- id: viceroyalty_of_new_granada
+  name: Viceroyalty of New Granada
+  start: 1717-05-27
+  end: "1819"
+  government: colonial viceroyalty
+  member_of: [{parent: spanish_monarchy}]
+  capitals: [{name: Santa Fe de Bogotá}]
+  sources: [wp:Viceroyalty_of_New_Granada]
+- id: viceroyalty_of_rio_de_la_plata
+  name: Viceroyalty of the Río de la Plata
+  start: 1776-08-01
+  end: "1814"
+  government: colonial viceroyalty
+  member_of: [{parent: spanish_monarchy}]
+  capitals: [{name: Buenos Aires}]
+  sources: [wp:Viceroyalty_of_the_Río_de_la_Plata]
+- id: captaincy_general_of_chile
+  name: Captaincy General of Chile
+  start: "1541"
+  end: "1818"
+  government: colonial captaincy general
+  member_of: [{parent: viceroyalty_of_peru}]
+  capitals: [{name: Santiago}]
+  sources: [wp:Captaincy_General_of_Chile]
+
+# --- China -------------------------------------------------------------------
+- id: yuan_dynasty
+  name: Yuan dynasty
+  start: 1271-12-18
+  end: "1368"
+  government: Mongol-led monarchy
+  capitals: [{name: Khanbaliq (Dadu)}]
+  importance: 80
+  sources: [wp:Yuan_dynasty]
+- id: northern_yuan
+  name: Northern Yuan
+  start: "1368"
+  end: "1635"
+  government: khanate
+  capitals: [{name: Karakorum, start: "1371"}]
+  sources: [wp:Northern_Yuan]
+- id: ming_dynasty
+  name: Ming dynasty
+  start: 1368-01-23
+  end: 1644-04-25
+  government: monarchy
+  capitals:
+    - {name: Nanjing, start: 1368-01-23, end: "1421"}
+    - {name: Beijing, start: "1421", end: 1644-04-25}
+  importance: 90
+  sources: [wp:Ming_dynasty]
+- id: shun_dynasty
+  name: Shun dynasty
+  start: 1644-02-08
+  end: "1645"
+  government: monarchy
+  capitals: [{name: Xi'an}]
+  sources: [wp:Shun_dynasty]
+- id: southern_ming
+  name: Southern Ming
+  start: 1644-06-19
+  end: "1662"
+  government: monarchy (rump state)
+  capitals: [{name: Nanjing, start: 1644-06-19, end: "1645"}]
+  sources: [wp:Southern_Ming]
+- id: later_jin
+  name: Later Jin
+  start: "1616"
+  end: "1636"
+  government: khanate
+  capitals: [{name: Mukden (Shenyang), start: "1625"}]
+  sources: [wp:Later_Jin_(1616–1636)]
+- id: qing_dynasty
+  name: Qing dynasty
+  start: "1636"
+  end: 1912-02-12
+  government: monarchy
+  capitals:
+    - {name: Mukden (Shenyang), start: "1636", end: "1644"}
+    - {name: Beijing, start: "1644"}
+  importance: 90
+  sources: [wp:Qing_dynasty]
+- id: dzungar_khanate
+  name: Dzungar Khanate
+  start: "1634"
+  end: "1758"
+  government: khanate
+  capitals: [{name: Ghulja}]
+  sources: [wp:Dzungar_Khanate]
+- id: phagmodrupa
+  name: Phagmodrupa dynasty
+  start: "1354"
+  end: "1618"
+  government: monarchy
+  capitals: [{name: Nêdong}]
+  sources: [wp:Phagmodrupa_dynasty]
+- id: tsangpa
+  name: Tsangpa dynasty
+  start: "1565"
+  end: "1642"
+  government: monarchy
+  capitals: [{name: Shigatse}]
+  sources: [wp:Tsangpa]
+- id: ganden_phodrang
+  name: Ganden Phodrang (Tibet)
+  start: "1642"
+  end: "1959"
+  government: theocracy (Dalai Lama)
+  capitals: [{name: Lhasa}]
+  sources: [wp:Ganden_Phodrang]

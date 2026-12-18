@@ -1,0 +1,47 @@
+# Records: the Andes (Peru, Bolivia, Ecuador, Chile), 1300-1800.
+# Pre-1532 Inca chronology rests on colonial-era chronicles and is uncertain;
+# hence the circa dates.
+
+- {id: chimu_peak, title: "Chimor at its height (Chan Chan)", start: c. 1300, end: c. 1470, regions: [pe], categories: [political, cultural], importance: 55, location: [-8.1, -79.07], sources: [wp:Chan_Chan, wp:Chimú_culture]}
+- {id: pachacuti, title: "Reign of Pachacuti: Cusco becomes an empire", start: c. 1438, end: c. 1471, regions: [pe], categories: [political], importance: 76, sources: [wp:Pachacuti]}
+- {id: inca_road_system, title: "Inca road system (Qhapaq Ñan) built", start: c. 1438, end: "1533", regions: [pe, bo, ec, cl], categories: [economic, science], importance: 62, sources: [wp:Inca_road_system]}
+- {id: machu_picchu, title: "Machu Picchu in use", start: c. 1450, end: c. 1572, regions: [pe], categories: [cultural, political], importance: 78, location: [-13.16, -72.55], sources: [wp:Machu_Picchu]}
+- {id: inca_conquest_chimu, title: "Inca conquest of Chimor", date: c. 1470, regions: [pe], categories: [war], importance: 50, sources: [wp:Chimú_culture]}
+- {id: topa_inca, title: "Reign of Topa Inca Yupanqui: expansion to Ecuador and Chile", start: c. 1471, end: c. 1493, regions: [pe, bo, ec, cl], categories: [political, war], importance: 58, sources: [wp:Topa_Inca_Yupanqui]}
+- {id: huayna_capac, title: "Reign of Huayna Capac", start: c. 1493, end: c. 1527, regions: [pe, ec], categories: [political], importance: 56, sources: [wp:Huayna_Capac]}
+- {id: smallpox_andes, title: "Smallpox reaches the Andes; Huayna Capac dies", date: c. 1527, regions: [pe, ec], categories: [disaster], importance: 62, sources: [wp:Huayna_Capac]}
+- {id: inca_civil_war, title: "Inca Civil War (Huáscar vs. Atahualpa)", start: c. 1529, end: "1532", regions: [pe, ec], categories: [war, political], importance: 64, sources: [wp:Inca_Civil_War], caused_by: [smallpox_andes]}
+- {id: spanish_conquest_inca, title: "Spanish conquest of the Inca Empire", start: "1532", end: "1572", regions: [pe, bo, ec, cl], categories: [war], importance: 90, sources: [wp:Spanish_conquest_of_the_Inca_Empire]}
+- {id: battle_of_cajamarca, title: "Battle of Cajamarca: Atahualpa captured", date: 1532-11-16, regions: [pe], categories: [war], importance: 76, location: [-7.16, -78.51], part_of: spanish_conquest_inca, sources: [wp:Battle_of_Cajamarca]}
+- {id: execution_atahualpa, title: "Execution of Atahualpa", date: 1533-07-26, regions: [pe], categories: [political], importance: 66, location: [-7.16, -78.51], part_of: spanish_conquest_inca, sources: [wp:Atahualpa]}
+- {id: spanish_capture_of_cusco, title: "Spanish capture of Cusco", date: 1533-11-15, regions: [pe], categories: [war], importance: 55, location: [-13.53, -71.97], part_of: spanish_conquest_inca, sources: [wp:Spanish_conquest_of_the_Inca_Empire]}
+- {id: founding_of_quito, title: "Spanish foundation of Quito", date: 1534-12-06, regions: [ec], categories: [political], importance: 45, location: [-0.22, -78.51], sources: [wp:Quito]}
+- {id: founding_of_lima, title: "Founding of Lima", date: 1535-01-18, regions: [pe], categories: [political], importance: 62, location: [-12.05, -77.04], sources: [wp:Lima]}
+- {id: siege_of_cusco, title: "Siege of Cusco (Manco Inca's rebellion)", start: 1536-05-06, end: 1537-04, regions: [pe], categories: [war], importance: 55, location: [-13.53, -71.97], part_of: spanish_conquest_inca, sources: [wp:Siege_of_Cusco]}
+- {id: arauco_war, title: "Arauco War", start: "1536", end: "1818", regions: [cl], categories: [war], importance: 62, sources: [wp:Arauco_War]}
+- {id: battle_of_las_salinas, title: "Battle of Las Salinas", date: 1538-04-26, regions: [pe], categories: [war], importance: 35, sources: [wp:Battle_of_Las_Salinas]}
+- {id: founding_of_santiago, title: "Founding of Santiago", date: 1541-02-12, regions: [cl], categories: [political], importance: 52, location: [-33.45, -70.67], sources: [wp:Santiago]}
+- {id: pizarro_assassinated, title: "Francisco Pizarro assassinated", date: 1541-06-26, regions: [pe], categories: [political], importance: 48, location: [-12.05, -77.04], sources: [wp:Francisco_Pizarro]}
+- {id: new_laws, title: "New Laws; Viceroyalty of Peru created", date: 1542-11-20, regions: [pe, bo, ec], categories: [political], importance: 58, sources: [wp:New_Laws]}
+- {id: gonzalo_pizarro_rebellion, title: "Gonzalo Pizarro's rebellion", start: "1544", end: 1548-04-10, regions: [pe], categories: [war, political], importance: 40, sources: [wp:Gonzalo_Pizarro], caused_by: [new_laws]}
+- {id: potosi_silver, title: "Silver discovered at Potosí", date: "1545", regions: [bo], categories: [economic], importance: 78, location: [-19.59, -65.75], sources: [wp:Potosí]}
+- {id: founding_of_la_paz, title: "Founding of La Paz", date: 1548-10-20, regions: [bo], categories: [political], importance: 42, location: [-16.5, -68.15], sources: [wp:La_Paz]}
+- {id: san_marcos, title: "University of San Marcos founded", date: 1551-05-12, regions: [pe], categories: [cultural, science], importance: 50, location: [-12.06, -77.08], sources: [wp:National_University_of_San_Marcos]}
+- {id: battle_of_tucapel, title: "Battle of Tucapel: Valdivia killed", date: 1553-12-25, regions: [cl], categories: [war], importance: 42, part_of: arauco_war, sources: [wp:Battle_of_Tucapel]}
+- {id: audiencia_quito, title: "Royal Audiencia of Quito established", date: 1563-08-29, regions: [ec], categories: [political], importance: 42, sources: [wp:Real_Audiencia_of_Quito]}
+- {id: taki_unquy, title: "Taki Unquy movement", start: c. 1564, end: c. 1572, regions: [pe], categories: [religious], importance: 40, sources: [wp:Taki_Unquy]}
+- {id: viceroy_toledo, title: "Viceroy Francisco de Toledo's reforms", start: "1569", end: "1581", regions: [pe, bo], categories: [political, economic], importance: 56, sources: [wp:Francisco_de_Toledo]}
+- {id: execution_tupac_amaru, title: "Fall of Vilcabamba; execution of Túpac Amaru", date: 1572-09-24, regions: [pe], categories: [political, war], importance: 58, location: [-13.52, -71.98], part_of: spanish_conquest_inca, sources: [wp:Túpac_Amaru]}
+- {id: potosi_mita, title: "Potosí mita forced-labour draft", start: "1573", end: "1812", regions: [bo, pe], categories: [economic], importance: 58, sources: [wp:Mit'a], related: [potosi_silver, viceroy_toledo]}
+- {id: destruction_seven_cities, title: "Destruction of the Seven Cities", start: "1598", end: "1604", regions: [cl], categories: [war], importance: 42, part_of: arauco_war, sources: [wp:Destruction_of_the_Seven_Cities]}
+- {id: huaynaputina, title: "Huaynaputina eruption", date: 1600-02-19, regions: [pe], categories: [disaster], importance: 55, location: [-16.61, -70.85], sources: [wp:1600_Huaynaputina_eruption]}
+- {id: comentarios_reales, title: "Garcilaso de la Vega's Comentarios Reales published", date: "1609", regions: [pe], categories: [cultural], importance: 50, sources: [wp:Comentarios_Reales_de_los_Incas]}
+- {id: guaman_poma, title: "Guaman Poma's Nueva corónica y buen gobierno", date: c. 1615, regions: [pe], categories: [cultural], importance: 46, sources: [wp:Felipe_Guaman_Poma_de_Ayala]}
+- {id: lima_earthquake_1687, title: "1687 Peru earthquake", date: 1687-10-20, regions: [pe], categories: [disaster], importance: 40, location: [-13.5, -76.5], sources: [wp:1687_Peru_earthquake]}
+- {id: french_geodesic_mission, title: "French Geodesic Mission measures the equator", start: "1735", end: "1744", regions: [ec], categories: [science, exploration], importance: 52, sources: [wp:French_Geodesic_Mission]}
+- {id: lima_callao_1746, title: "1746 Lima–Callao earthquake and tsunami", date: 1746-10-28, regions: [pe], categories: [disaster], importance: 50, location: [-11.35, -77.28], sources: [wp:1746_Lima–Callao_earthquake]}
+- {id: jesuit_expulsion, title: "Expulsion of the Jesuits from Spanish America", date: "1767", regions: [pe, bo, ec, cl], categories: [religious, political], importance: 46, sources: [wp:Suppression_of_the_Society_of_Jesus]}
+- {id: viceroyalty_rio_de_la_plata_created, title: "Viceroyalty of the Río de la Plata created (Upper Peru transferred)", date: 1776-08-01, regions: [bo], categories: [political], importance: 50, sources: [wp:Viceroyalty_of_the_Río_de_la_Plata]}
+- {id: tupac_amaru_ii, title: "Rebellion of Túpac Amaru II", start: 1780-11-04, end: "1783", regions: [pe, bo], categories: [war, political], importance: 72, sources: [wp:Rebellion_of_Túpac_Amaru_II]}
+- {id: siege_of_la_paz, title: "Siege of La Paz (Túpac Katari)", start: 1781-03-13, end: 1781-10, regions: [bo], categories: [war], importance: 48, location: [-16.5, -68.15], part_of: tupac_amaru_ii, sources: [wp:Siege_of_La_Paz]}
+- {id: riobamba_earthquake, title: "1797 Riobamba earthquake", date: 1797-02-04, regions: [ec], categories: [disaster], importance: 45, location: [-1.67, -78.65], sources: [wp:1797_Riobamba_earthquake]}

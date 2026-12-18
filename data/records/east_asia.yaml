@@ -1,0 +1,55 @@
+# Records: China (and its East Asian context), 1300-1800.
+
+- {id: yuan_examinations, title: "Yuan reinstates the imperial examinations", date: "1315", regions: [cn], categories: [political, cultural], importance: 42, sources: [wp:Imperial_examination]}
+- {id: toghon_temur, title: "Reign of Toghon Temür, last Yuan emperor in China", start: "1333", end: "1368", regions: [cn], categories: [political], importance: 45, sources: [wp:Toghon_Temür]}
+- {id: romance_three_kingdoms, title: "Romance of the Three Kingdoms written", date: 14th century, regions: [cn], categories: [cultural], importance: 70, sources: [wp:Romance_of_the_Three_Kingdoms]}
+- {id: water_margin, title: "Water Margin written", date: 14th century, regions: [cn], categories: [cultural], importance: 55, sources: [wp:Water_Margin]}
+- {id: red_turban_rebellions, title: "Red Turban Rebellions", start: "1351", end: "1368", regions: [cn], categories: [war, religious], importance: 66, sources: [wp:Red_Turban_Rebellions]}
+- {id: battle_of_lake_poyang, title: "Battle of Lake Poyang", start: 1363-08-30, end: 1363-10-04, regions: [cn], categories: [war], importance: 55, location: [29.1, 116.3], part_of: red_turban_rebellions, sources: [wp:Battle_of_Lake_Poyang]}
+- {id: ming_founding, title: "Zhu Yuanzhang proclaims the Ming dynasty", date: 1368-01-23, regions: [cn], categories: [political], importance: 86, location: [32.06, 118.8], sources: [wp:Ming_dynasty]}
+- {id: fall_of_dadu, title: "Ming armies take Dadu; Yuan court flees north", date: 1368-09, regions: [cn], categories: [war, political], importance: 58, location: [39.9, 116.4], sources: [wp:Northern_Yuan]}
+- {id: hongwu, title: "Reign of the Hongwu Emperor", start: 1368-01-23, end: 1398-06-24, regions: [cn], categories: [political], importance: 66, sources: [wp:Hongwu_Emperor]}
+- {id: jingnan, title: "Jingnan campaign", start: "1399", end: "1402", regions: [cn], categories: [war, political], importance: 50, sources: [wp:Jingnan_campaign]}
+- {id: yongle, title: "Reign of the Yongle Emperor", start: 1402-07-17, end: 1424-08-12, regions: [cn], categories: [political], importance: 68, sources: [wp:Yongle_Emperor]}
+- {id: yongle_encyclopedia, title: "Yongle Encyclopedia compiled", start: "1403", end: "1408", regions: [cn], categories: [cultural], importance: 55, sources: [wp:Yongle_Encyclopedia]}
+- {id: zheng_he, title: "Treasure voyages of Zheng He", start: "1405", end: "1433", regions: [cn, east_asia], categories: [exploration, political], importance: 86, sources: [wp:Ming_treasure_voyages]}
+- {id: forbidden_city, title: "Forbidden City built", start: "1406", end: "1420", regions: [cn], categories: [cultural, political], importance: 72, location: [39.916, 116.397], sources: [wp:Forbidden_City]}
+- {id: grand_canal_restored, title: "Grand Canal restored", start: "1411", end: "1415", regions: [cn], categories: [economic], importance: 45, sources: [wp:Grand_Canal_(China)]}
+- {id: capital_to_beijing, title: "Capital moves from Nanjing to Beijing", date: "1421", regions: [cn], categories: [political], importance: 58, location: [39.9, 116.4], sources: [wp:History_of_Beijing]}
+- {id: tumu_crisis, title: "Tumu Crisis: the Zhengtong Emperor captured by the Oirats", date: 1449-09-01, regions: [cn], categories: [war], importance: 60, location: [40.4, 115.5], sources: [wp:Tumu_Crisis]}
+- {id: ming_great_wall, title: "Ming rebuilding of the Great Wall", start: c. 1474, end: "1644", regions: [cn], categories: [war, cultural], importance: 70, sources: [wp:Great_Wall_of_China]}
+- {id: wang_yangming, title: "Wang Yangming's School of Mind", start: c. 1508, end: "1529", regions: [cn], categories: [cultural, religious], importance: 46, sources: [wp:Wang_Yangming]}
+- {id: wokou, title: "Wokou piracy on the Ming coast", start: "1540", end: "1567", regions: [cn, east_asia], categories: [war, economic], importance: 45, sources: [wp:Wokou]}
+- {id: shaanxi_earthquake, title: "1556 Shaanxi earthquake", date: 1556-01-23, regions: [cn], categories: [disaster], importance: 76, location: [34.5, 109.7], sources: [wp:1556_Shaanxi_earthquake]}
+- {id: macau, title: "Portuguese settle Macau", date: "1557", regions: [cn, pt], categories: [economic, political], importance: 56, location: [22.2, 113.55], sources: [wp:Portuguese_Macau]}
+- {id: haijin_lifted, title: "Ming relaxes the sea ban (haijin)", date: "1567", regions: [cn], categories: [economic], importance: 46, sources: [wp:Haijin], related: [wokou]}
+- {id: wanli, title: "Reign of the Wanli Emperor", start: 1572-07-19, end: 1620-08-18, regions: [cn], categories: [political], importance: 56, sources: [wp:Wanli_Emperor]}
+- {id: bencao_gangmu, title: "Li Shizhen completes the Bencao Gangmu", date: "1578", regions: [cn], categories: [science], importance: 50, sources: [wp:Bencao_gangmu]}
+- {id: single_whip, title: "Single whip tax reform", date: "1581", regions: [cn], categories: [economic], importance: 46, sources: [wp:Single_whip_law]}
+- {id: journey_to_the_west, title: "Journey to the West published", date: "1592", regions: [cn], categories: [cultural], importance: 64, sources: [wp:Journey_to_the_West]}
+- {id: imjin_war, title: "Imjin War: Ming defends Korea against Japan", start: "1592", end: "1598", regions: [cn, east_asia], categories: [war], importance: 62, sources: [wp:Japanese_invasions_of_Korea_(1592–1598)]}
+- {id: matteo_ricci, title: "Matteo Ricci reaches Beijing", date: "1601", regions: [cn], categories: [religious, science], importance: 55, location: [39.9, 116.4], sources: [wp:Matteo_Ricci]}
+- {id: nurhaci_later_jin, title: "Nurhaci proclaims the Later Jin", date: "1616", regions: [cn], categories: [political], importance: 60, sources: [wp:Nurhaci]}
+- {id: ming_qing_transition, title: "Transition from Ming to Qing", start: "1618", end: "1683", regions: [cn], categories: [war, political], importance: 86, sources: [wp:Transition_from_Ming_to_Qing]}
+- {id: battle_of_sarhu, title: "Battle of Sarhu", date: 1619-04, regions: [cn], categories: [war], importance: 50, location: [41.9, 124.2], part_of: ming_qing_transition, sources: [wp:Battle_of_Sarhū]}
+- {id: qing_proclaimed, title: "Hong Taiji proclaims the Qing dynasty", date: "1636", regions: [cn], categories: [political], importance: 58, location: [41.8, 123.43], part_of: ming_qing_transition, sources: [wp:Hong_Taiji]}
+- {id: tiangong_kaiwu, title: "Song Yingxing's Tiangong Kaiwu", date: "1637", regions: [cn], categories: [science], importance: 45, sources: [wp:Tiangong_Kaiwu]}
+- {id: fall_of_beijing, title: "Li Zicheng takes Beijing; the Chongzhen Emperor dies", date: 1644-04-25, regions: [cn], categories: [war, political], importance: 72, location: [39.9, 116.4], part_of: ming_qing_transition, sources: [wp:Chongzhen_Emperor]}
+- {id: battle_of_shanhai_pass, title: "Battle of Shanhai Pass", date: 1644-05-27, regions: [cn], categories: [war], importance: 60, location: [40.0, 119.75], part_of: ming_qing_transition, sources: [wp:Battle_of_Shanhai_Pass]}
+- {id: yangzhou_massacre, title: "Yangzhou massacre", date: 1645-05, regions: [cn], categories: [war], importance: 46, location: [32.4, 119.43], part_of: ming_qing_transition, sources: [wp:Yangzhou_massacre]}
+- {id: queue_order, title: "Queue order imposed on Han men", date: "1645", regions: [cn], categories: [political, cultural], importance: 45, part_of: ming_qing_transition, sources: [wp:Queue_(hairstyle)]}
+- {id: siege_of_zeelandia, title: "Koxinga takes Taiwan from the Dutch", start: 1661-04-30, end: 1662-02-01, regions: [east_asia], categories: [war], importance: 50, location: [23.0, 120.16], part_of: ming_qing_transition, sources: [wp:Siege_of_Fort_Zeelandia]}
+- {id: kangxi, title: "Reign of the Kangxi Emperor", start: 1661-02-05, end: 1722-12-20, regions: [cn], categories: [political], importance: 76, sources: [wp:Kangxi_Emperor]}
+- {id: three_feudatories, title: "Revolt of the Three Feudatories", start: "1673", end: "1681", regions: [cn], categories: [war], importance: 56, part_of: ming_qing_transition, sources: [wp:Revolt_of_the_Three_Feudatories]}
+- {id: treaty_of_nerchinsk, title: "Treaty of Nerchinsk with Russia", date: 1689-08-27, regions: [cn], categories: [political], importance: 56, sources: [wp:Treaty_of_Nerchinsk]}
+- {id: kangxi_dictionary, title: "Kangxi Dictionary published", date: "1716", regions: [cn], categories: [cultural], importance: 45, sources: [wp:Kangxi_Dictionary]}
+- {id: chinese_expedition_to_tibet, title: "Qing expedition to Tibet", date: "1720", regions: [cn], categories: [war, political], importance: 46, sources: [wp:Chinese_expedition_to_Tibet_(1720)]}
+- {id: qianlong, title: "Reign of the Qianlong Emperor", start: 1735-10-18, end: 1796-02-08, regions: [cn], categories: [political], importance: 72, sources: [wp:Qianlong_Emperor]}
+- {id: ten_great_campaigns, title: "Ten Great Campaigns", start: "1747", end: "1792", regions: [cn], categories: [war], importance: 46, part_of: qianlong, sources: [wp:Ten_Great_Campaigns]}
+- {id: dzungar_genocide, title: "Qing conquest of Dzungaria and the Dzungar genocide", start: "1755", end: "1758", regions: [cn], categories: [war], importance: 56, part_of: ten_great_campaigns, sources: [wp:Dzungar_genocide]}
+- {id: canton_system, title: "Canton System restricts Western trade", start: "1757", end: "1842", regions: [cn], categories: [economic], importance: 56, location: [23.13, 113.26], sources: [wp:Canton_System]}
+- {id: sino_burmese_war, title: "Sino-Burmese War", start: "1765", end: "1769", regions: [cn], categories: [war], importance: 40, part_of: ten_great_campaigns, sources: [wp:Sino-Burmese_War_(1765–1769)]}
+- {id: siku_quanshu, title: "Siku Quanshu compiled", start: "1773", end: "1782", regions: [cn], categories: [cultural], importance: 52, sources: [wp:Siku_Quanshu]}
+- {id: red_chamber, title: "Dream of the Red Chamber published", date: "1791", regions: [cn], categories: [cultural], importance: 64, sources: [wp:Dream_of_the_Red_Chamber]}
+- {id: macartney_embassy, title: "Macartney Embassy to the Qianlong Emperor", date: "1793", regions: [cn, gb], categories: [political, economic], importance: 56, sources: [wp:Macartney_Embassy]}
+- {id: white_lotus, title: "White Lotus Rebellion", start: "1794", end: "1804", regions: [cn], categories: [war, religious], importance: 52, sources: [wp:White_Lotus_Rebellion]}

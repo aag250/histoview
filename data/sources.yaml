@@ -1,0 +1,8 @@
+# Non-Wikipedia sources. Wikipedia articles are referenced inline as wp:Title.
+- id: poc-estimate
+  title: "POC estimate: rough share of the modern region's area, to be replaced by geometry overlay (FR-P10)"
+  note: Used alongside a Wikipedia source on control rows whose share is a hand estimate.
+- id: cliopatria
+  title: "Cliopatria: a geospatial database of world-wide political entities from 3400 BCE to 2024 CE (Seshat Global History Databank)"
+  url: https://github.com/Seshat-Global-History-Databank/cliopatria
+  license: unconfirmed (see requirements open question 10)
