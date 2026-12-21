@@ -84,10 +84,13 @@ def jdn_to_civil(j: int) -> tuple[int, int, int]:
     return jdn_to_gregorian(j) if j >= GREGORIAN_START_JDN else jdn_to_julian(j)
 
 
-def _days_in_month(y: int, m: int) -> int:
-    if m == 12:
-        return civil_to_jdn(y + 1, 1, 1) - civil_to_jdn(y, 12, 1)
-    return civil_to_jdn(y, m + 1, 1) - civil_to_jdn(y, m, 1)
+def _days_in_month(y: int, m: int, old_style: bool = False) -> int:
+    """Length of the month in the civil calendar, or in the Julian one for O.S.
+    dates (October 1582 has 21 civil days but 31 Julian ones)."""
+    ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+    if old_style:
+        return julian_to_jdn(ny, nm, 1) - julian_to_jdn(y, m, 1)
+    return civil_to_jdn(ny, nm, 1) - civil_to_jdn(y, m, 1)
 
 
 def year_start(y: int) -> int:
@@ -170,7 +173,7 @@ def parse(text: str | int) -> FuzzyDate:
 
     if m := _RE_DAY.match(s):
         y, mo, d = astro(int(m.group(1))), int(m.group(2)), int(m.group(3))
-        if not (1 <= mo <= 12 and 1 <= d <= _days_in_month(y, mo)):
+        if not (1 <= mo <= 12 and 1 <= d <= _days_in_month(y, mo, bool(m.group(4)))):
             raise ValueError(f"invalid day in {raw!r}")
         j = civil_to_jdn(y, mo, d, old_style=bool(m.group(4)))
         os_note = " (O.S.)" if m.group(4) else ""

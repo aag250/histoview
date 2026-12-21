@@ -194,6 +194,16 @@ def _civil_year(j: int) -> int:
     return jdn_to_civil(j)[0]
 
 
+def _dates_ok(a: str, b: str) -> bool:
+    """Wikidata has a few impossible values (29 February 1955, an end before
+    the start); our parser rejects them, so leave those items out."""
+    try:
+        s, e = parse(a), parse(b)
+    except ValueError:
+        return False
+    return s.earliest <= e.latest
+
+
 _parsed: dict[str, tuple[int, int]] = {}
 
 
@@ -314,6 +324,9 @@ def run(b: Bundle, wp_cache: dict[str, dict], wd_cache: dict[str, dict], wd_cach
             for cat in CLASSES.get(cls, []):
                 if cat not in cats:
                     cats.append(cat)
+        if not _dates_ok(start.text, end.text):
+            stats["impossible date on Wikidata"] += 1
+            continue
         rec: dict = {"id": f"wd_{q.lower()}", "title": ent["label"]}
         if start is end or start.text == end.text:
             rec["date"] = start.text
@@ -341,6 +354,11 @@ def run(b: Bundle, wp_cache: dict[str, dict], wd_cache: dict[str, dict], wd_cach
         rec["placed"] = c["how"]
         records.append((start.earliest, rec))
         stats[f"imported ({c['how']})"] += 1
+    # a part_of target may itself have been dropped above
+    kept = {rec["id"] for _, rec in records} | set(record_by_qid.values())
+    for _, rec in records:
+        if rec.get("part_of") and rec["part_of"] not in kept:
+            del rec["part_of"]
 
     # drop part_of links to records that were filtered out
     ids = {r["id"] for _, r in records} | {r.id for r in b.records}

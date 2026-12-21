@@ -101,6 +101,8 @@ export function lodThreshold(domain: [number, number], detail: number): number {
 }
 
 export const SUMMARY_BOOST = 22;
+/** A summary lane shows at least this many records when it has them. */
+export const SUMMARY_MIN = 8;
 
 export function visibleLanes(index: Index, lanes: string[], expanded: Set<string>) {
 	const out: { region: string; depth: number; isRoot: boolean }[] = [];
@@ -185,13 +187,20 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 
 		// polity control bands (leaf lanes only, FR-V6)
 		const bands: BandItem[] = [];
-		const hasCurated = (index.controlByRegion.get(v.region) ?? []).some((c) => c.origin === 'manual');
+		// the period the curated rows cover; computed rows fill in outside it
+		let cur0 = Infinity;
+		let cur1 = -Infinity;
+		for (const c of index.controlByRegion.get(v.region) ?? []) {
+			if (c.origin !== 'manual') continue;
+			cur0 = Math.min(cur0, c.start.earliest);
+			cur1 = Math.max(cur1, c.end.latest);
+		}
 		if (!summary) {
 			for (const c of index.controlByRegion.get(v.region) ?? []) {
 				if (c.end.latest < t0 || c.start.earliest > t1) continue;
 				const derived = c.origin === 'derived';
 				// computed rows: on request, or by default where nothing is curated
-				if (derived && !inp.showDerived && hasCurated) continue;
+				if (derived && !inp.showDerived && c.end.latest > cur0 && c.start.earliest < cur1) continue;
 				const x0 = scale(c.start.earliest);
 				const x1 = scale(c.end.latest);
 				const mid = (c.start.latest + c.end.earliest) / 2;
@@ -218,13 +227,30 @@ export function computeLayout(inp: LayoutInput): LaneLayout[] {
 
 		// records
 		const records: RecordItem[] = [];
+		// A summary lane always shows its few most important records in view, even
+		// when the zoom-based threshold would leave it empty (very wide spans).
+		const fillers: HistoryRecord[] = [];
+		const expandedLane = inp.expanded.has(v.region);
 		for (const { record: r, own } of laneRecords(index, v.region)) {
-			if (!recordVisible(r, own, summary, inp.expanded.has(v.region), threshold, inp.categories, inp.showImported))
+			if (!recordVisible(r, own, summary, expandedLane, threshold, inp.categories, inp.showImported)) {
+				if (summary && !expandedLane && recordVisible(r, own, summary, expandedLane, -Infinity, inp.categories, inp.showImported))
+					fillers.push(r);
 				continue;
+			}
+			addRecord(r);
+		}
+		if (summary && records.length < SUMMARY_MIN) {
+			fillers.sort((a, b) => b.importance.effective - a.importance.effective);
+			for (const r of fillers) {
+				if (records.length >= SUMMARY_MIN) break;
+				addRecord(r);
+			}
+		}
+		function addRecord(r: HistoryRecord) {
 			const x0 = scale(r.start.earliest);
 			const x1 = scale(r.end.latest);
 			const lw = labelWidth(r.title);
-			if (x1 + lw + MARKER_W < 0 || x0 > width) continue;
+			if (x1 + lw + MARKER_W < 0 || x0 > width) return;
 			const isSpan = r.kind === 'span';
 			const inside = isSpan && x1 - x0 >= lw + 6;
 			records.push({

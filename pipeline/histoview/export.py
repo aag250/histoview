@@ -312,8 +312,8 @@ def write(ds: Dataset, out: Path) -> None:
 # their buckets can be long; detail bands are only needed for narrow windows.
 BANDS: list[tuple[int, int, int | None]] = [
     (70, 101, None),
-    (50, 70, 500),
-    (35, 50, 100),
+    (50, 70, 100),
+    (35, 50, 50),
     (0, 35, 25),
 ]
 

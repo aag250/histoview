@@ -73,3 +73,8 @@ def test_circa_and_range():
 def test_bad(bad):
     with pytest.raises(ValueError):
         parse(bad)
+
+
+def test_old_style_days_in_gap_and_julian_leap_days():
+    assert parse("1582-10-26 OS").earliest == parse("1582-11-05").earliest
+    assert parse("1700-02-29 OS").earliest == parse("1700-03-11").earliest

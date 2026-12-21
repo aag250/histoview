@@ -200,6 +200,7 @@ export class AppState {
 
 	fromQuery(q: string): boolean {
 		const p = new URLSearchParams(q);
+		this.showImported = p.get('w') === '1';
 		if (!p.has('l') && !p.has('t')) return false;
 		if (p.has('l')) this.lanes = p.get('l')!.split(',').filter(Boolean);
 		this.expanded.clear();
